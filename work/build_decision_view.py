@@ -69,7 +69,7 @@ template = r"""<!doctype html>
   <div class="grid">
     <section class="card" id="decisionSummary" aria-live="polite" aria-atomic="true">
       <div class="decision"><div><span class="muted">Recommendation</span><strong id="amount"></strong><div id="decisionText" class="muted"></div></div><span id="status" class="status"></span></div>
-      <div class="metrics"><div class="metric"><span>Available proceeds</span><b id="proceeds"></b></div><div class="metric"><span>Requested-draw recovery exposure</span><b id="exposure"></b></div><div class="metric"><span>Requested-draw recovery shortfall</span><b id="shortfall"></b></div><div class="metric"><span>Recommended pro forma exposure</span><b id="proFormaExposure"></b></div><div class="metric"><span>Recommended-limit coverage surplus</span><b id="proFormaSurplus"></b></div><div class="metric"><span>Funding gate</span><b id="fundingGate" class="gate"></b></div></div>
+      <div class="metrics"><div class="metric"><span>Available proceeds</span><b id="proceeds"></b></div><div class="metric"><span>Requested-draw recovery exposure</span><b id="exposure"></b></div><div class="metric"><span>Requested-draw recovery shortfall</span><b id="shortfall"></b></div><div class="metric"><span>Recommended pro forma exposure</span><b id="proFormaExposure"></b></div><div class="metric"><span>Proceeds above recommended exposure</span><b id="proFormaSurplus"></b></div><div class="metric"><span>Funding gate</span><b id="fundingGate" class="gate"></b></div></div>
       <p class="muted" id="exposureBasis"></p>
     </section>
     <section class="card">
@@ -112,7 +112,7 @@ template = r"""<!doctype html>
       </div>
       <fieldset class="control-checks"><legend>Hard-blocker controls</legend><label><input id="labOwnership" type="checkbox"> Ownership verified</label><label><input id="labPriority" type="checkbox"> First priority verified</label><label><input id="labControl" type="checkbox"> Legal control enforceable</label><label><input id="labRoute" type="checkbox"> Repayment route available</label></fieldset>
       <div id="labResult" class="lab-result" role="status" aria-live="polite">
-        <div class="metrics"><div class="metric"><span>Recommendation</span><b id="labRecommendation"></b></div><div class="metric"><span>Available proceeds</span><b id="labProceeds"></b></div><div class="metric"><span>Collateral cap</span><b id="labCollateralCap"></b></div><div class="metric"><span>Binding constraint</span><b id="labBinding"></b></div><div class="metric"><span>Pro forma exposure</span><b id="labProForma"></b></div><div class="metric"><span>Coverage surplus</span><b id="labSurplus"></b></div></div>
+        <div class="metrics"><div class="metric"><span>Recommendation</span><b id="labRecommendation"></b></div><div class="metric"><span>Available proceeds</span><b id="labProceeds"></b></div><div class="metric"><span>Collateral cap</span><b id="labCollateralCap"></b></div><div class="metric"><span>Binding constraint</span><b id="labBinding"></b></div><div class="metric"><span>Pro forma exposure</span><b id="labProForma"></b></div><div class="metric"><span>Proceeds above exposure</span><b id="labSurplus"></b></div></div>
         <p id="labDecision"></p><p id="labBlockers" class="blockers"></p>
       </div>
       <div class="toolbar" style="margin-top:12px"><button id="resetLab" type="button">Reset lab</button><span id="labContractStatus" class="muted"></span></div>
@@ -447,7 +447,7 @@ function render(id){
  document.querySelector("#bars").setAttribute("aria-label","Four-cap comparison. "+Object.entries(caps).map(([k,v])=>k.replaceAll("_"," ")+" "+money(v)+(k===r.binding_cap?", binding":"")).join("; "));
  document.querySelector("#bars").innerHTML=Object.entries(caps).map(([k,v])=>`<div class="bar-row"><span>${k.replaceAll("_"," ")}</span><div class="track"><div class="bar ${k===r.binding_cap?"binding":""}" style="width:${100*Number(v)/max}%"></div></div><b>${money(v)}</b></div>`).join("");
  const lot=r.collateral_lots[0];
- const rows=[["Gross stressed value",lot.stressed_gross_value_usd],["Execution cost",-Number(lot.execution_cost_usd)],["Delay cost",-Number(lot.delay_cost_usd)],["Fixed cost",-Number(lot.fixed_cost_usd)],["Eligible proceeds",Number(r.available_proceeds_usd)],["Requested-draw recovery shortfall",Number(r.shortfall_usd)],["Recommended-limit coverage surplus",Number(r.recommended_pro_forma_coverage_surplus_usd)]];
+ const rows=[["Gross stressed value",lot.stressed_gross_value_usd],["Execution cost",-Number(lot.execution_cost_usd)],["Delay cost",-Number(lot.delay_cost_usd)],["Fixed cost",-Number(lot.fixed_cost_usd)],["Eligible proceeds",Number(r.available_proceeds_usd)],["Requested-draw recovery shortfall",Number(r.shortfall_usd)],["Proceeds above recommended exposure",Number(r.recommended_pro_forma_coverage_surplus_usd)]];
  document.querySelector("#waterfall").innerHTML=rows.map(([k,v])=>`<tr><td>${k}</td><td>${money(v)}</td></tr>`).join("");
  document.querySelectorAll("#scenarioMatrix tr").forEach(row=>row.classList.toggle("active",row.dataset.scenario===id));
  try { const url=new URL(window.location.href);url.searchParams.set("scenario",id);history.replaceState(null,"",url); } catch(error) { /* Static file viewers may disallow URL mutation. */ }
@@ -464,7 +464,7 @@ function renderScenarioMatrix(){
 }
 function summary(){
  const r=scenarios.find(x=>x.scenario_id===select.value);
- return [`MARA-CR-001 — ${labels[r.scenario_id]||r.scenario_id}`,`Decision: ${r.decision}; recommended ${money(r.recommended_amount_usd)}`,`Binding constraint: ${r.binding_cap.replaceAll("_"," ")}`,`Available proceeds: ${money(r.available_proceeds_usd)}`,`Requested-draw recovery shortfall: ${money(r.shortfall_usd)}`,`Recommended pro forma exposure: ${money(r.recommended_pro_forma_exposure_usd)}; coverage surplus ${money(r.recommended_pro_forma_coverage_surplus_usd)}`,`Hard blockers: ${r.hard_blockers.length?r.hard_blockers.join(", "):"none in simulated case"}`,`Review status: ${r.review_status}`].join("\n");
+ return [`MARA-CR-001 — ${labels[r.scenario_id]||r.scenario_id}`,`Decision: ${r.decision}; recommended ${money(r.recommended_amount_usd)}`,`Binding constraint: ${r.binding_cap.replaceAll("_"," ")}`,`Available proceeds: ${money(r.available_proceeds_usd)}`,`Requested-draw recovery shortfall: ${money(r.shortfall_usd)}`,`Recommended pro forma exposure: ${money(r.recommended_pro_forma_exposure_usd)}; proceeds above exposure ${money(r.recommended_pro_forma_coverage_surplus_usd)}`,`Hard blockers: ${r.hard_blockers.length?r.hard_blockers.join(", "):"none in simulated case"}`,`Review status: ${r.review_status}`].join("\n");
 }
 async function copySummary(){
  const status=document.querySelector("#actionStatus");

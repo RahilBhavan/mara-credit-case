@@ -20,7 +20,7 @@
     },
     "artifacts/committee-packet-audit.json": {
       "bytes": 632,
-      "sha256": "1dde2327f70c15e47fa63b5306002e49a35d27d659c36fdc80551e5c5373c1bd"
+      "sha256": "cd352fbff4366830129c2d0a8c18da062acbbc240788da02fe3ce25996bb118b"
     },
     "artifacts/condition-register.csv": {
       "bytes": 2004,
@@ -124,7 +124,7 @@
     },
     "artifacts/package-metrics.json": {
       "bytes": 1493,
-      "sha256": "8c02e8fa0420748d87949c64329c5b28bd00d18d2eb6fc2835c2d04fafea03fd"
+      "sha256": "be8c8bb65e255c7686c3c4a09e13a6bb4700bc2e55decbad782d6adba466839b"
     },
     "artifacts/package-metrics.md": {
       "bytes": 804,
@@ -140,11 +140,11 @@
     },
     "artifacts/readiness-report.json": {
       "bytes": 4978,
-      "sha256": "c39e3d42721f2ae03edd3656c8062d5ecbd25be39b002e620464bedf743dd74f"
+      "sha256": "24e4b1dc2eb1de429a5dbb15c08f60dd6cd7b7d7e653c9b5314b60855376c4f0"
     },
     "artifacts/readiness-report.md": {
       "bytes": 3754,
-      "sha256": "ccac9436c06ef5059624a0ef1612137c3349066667f69c6819a50df98cbd1a15"
+      "sha256": "a65ce19fabe25b96a0fb3e81321e1e1eb80054e6f63ab89091b83d6bd42e0b38"
     },
     "artifacts/reviewer-brief.md": {
       "bytes": 2731,
@@ -283,20 +283,20 @@
       "sha256": "84ecbb43218a8fe612cc466b460c611bfc7c54fe71bdd6958caea7ebdaec719a"
     },
     "outputs/committee-packet.pdf": {
-      "bytes": 26084,
-      "sha256": "10a548915fdaac9904a635a9068d6ac6ca0397cb1a29b4dcd76fe77bb362f05c"
+      "bytes": 26103,
+      "sha256": "ea1449bd2f1801d0abf3e3b49a4bb18ad38f3bc414b9fd6848b21ccd30411dc9"
     },
     "outputs/credit-memo.pdf": {
-      "bytes": 8025,
-      "sha256": "5f4866d009c3927eb07c2707e79ec08b368a72a860870326014ed69c7e1ebd78"
+      "bytes": 8037,
+      "sha256": "57380b4111c23cd74801651df5b0223d2e9d808e174d61585c38a5d38549528d"
     },
     "outputs/credit-model.xlsx": {
       "bytes": 86532,
       "sha256": "25b254e85e6d29daf0fbdad5002b7c6bcedf46a1d4868f14bce45f2c40080c00"
     },
     "outputs/decision-view.html": {
-      "bytes": 253880,
-      "sha256": "8d3ecc3a1b6f0747152df445a0cd6c362dabb8e8f0419924b3710d6a67886f8a"
+      "bytes": 253896,
+      "sha256": "d620785e19131179f8d6661377069e1ee0d72b04c7f925295cf4bb7c903957aa"
     },
     "outputs/demo.mp4": {
       "bytes": 3517709,
