@@ -28,7 +28,8 @@ def evaluate(contract: dict, inputs: dict) -> dict:
     execution_cost = gross * execution_bps / Decimal("10000")
     delay_cost = gross * delay * Decimal(contract["delay_cost_bps_per_hour"]) / Decimal("10000")
     available = ZERO if blockers else max(ZERO, gross - execution_cost - delay_cost - Decimal(contract["fixed_cost_usd"]))
-    collateral_cap = max(ZERO, available / Decimal(contract["required_coverage_ratio"]) - Decimal(contract["accrued_amount_usd"]))
+    coverage = Decimal(contract["required_coverage_ratio"])
+    collateral_cap = max(ZERO, available / coverage - Decimal(contract["accrued_amount_usd"]))
     caps = {
         "obligor": Decimal(contract["obligor_cap_usd"]),
         "collateral": collateral_cap,
@@ -48,6 +49,7 @@ def evaluate(contract: dict, inputs: dict) -> dict:
         "recommended_amount_usd": money(recommended),
         "recommended_pro_forma_exposure_usd": money(pro_forma),
         "coverage_surplus_usd": money(available - pro_forma),
+        "covenant_headroom_usd": money(available - coverage * pro_forma) if pro_forma else None,
         "binding_cap": binding,
         "hard_blockers": blockers,
         "decision": "decline" if blockers or recommended == ZERO else "approve" if recommended >= Decimal(contract["requested_commitment_usd"]) else "approve_reduced",

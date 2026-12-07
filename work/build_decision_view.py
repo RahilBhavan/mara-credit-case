@@ -69,7 +69,7 @@ template = r"""<!doctype html>
   <div class="grid">
     <section class="card" id="decisionSummary" aria-live="polite" aria-atomic="true">
       <div class="decision"><div><span class="muted">Recommendation</span><strong id="amount"></strong><div id="decisionText" class="muted"></div></div><span id="status" class="status"></span></div>
-      <div class="metrics"><div class="metric"><span>Available proceeds</span><b id="proceeds"></b></div><div class="metric"><span>Requested-draw recovery exposure</span><b id="exposure"></b></div><div class="metric"><span>Requested-draw recovery shortfall</span><b id="shortfall"></b></div><div class="metric"><span>Recommended pro forma exposure</span><b id="proFormaExposure"></b></div><div class="metric"><span>Proceeds above recommended exposure</span><b id="proFormaSurplus"></b></div><div class="metric"><span>Funding gate</span><b id="fundingGate" class="gate"></b></div></div>
+      <div class="metrics"><div class="metric"><span>Available proceeds</span><b id="proceeds"></b></div><div class="metric"><span>Requested-draw recovery exposure</span><b id="exposure"></b></div><div class="metric"><span>Requested-draw recovery shortfall</span><b id="shortfall"></b></div><div class="metric"><span>Recommended pro forma exposure</span><b id="proFormaExposure"></b></div><div class="metric"><span>Proceeds above recommended exposure</span><b id="proFormaSurplus"></b></div><div class="metric"><span>Headroom above required coverage</span><b id="proFormaHeadroom"></b></div><div class="metric"><span>Funding gate</span><b id="fundingGate" class="gate"></b></div></div>
       <p class="muted" id="exposureBasis"></p>
     </section>
     <section class="card">
@@ -112,7 +112,7 @@ template = r"""<!doctype html>
       </div>
       <fieldset class="control-checks"><legend>Hard-blocker controls</legend><label><input id="labOwnership" type="checkbox"> Ownership verified</label><label><input id="labPriority" type="checkbox"> First priority verified</label><label><input id="labControl" type="checkbox"> Legal control enforceable</label><label><input id="labRoute" type="checkbox"> Repayment route available</label></fieldset>
       <div id="labResult" class="lab-result" role="status" aria-live="polite">
-        <div class="metrics"><div class="metric"><span>Recommendation</span><b id="labRecommendation"></b></div><div class="metric"><span>Available proceeds</span><b id="labProceeds"></b></div><div class="metric"><span>Collateral cap</span><b id="labCollateralCap"></b></div><div class="metric"><span>Binding constraint</span><b id="labBinding"></b></div><div class="metric"><span>Pro forma exposure</span><b id="labProForma"></b></div><div class="metric"><span>Proceeds above exposure</span><b id="labSurplus"></b></div></div>
+        <div class="metrics"><div class="metric"><span>Recommendation</span><b id="labRecommendation"></b></div><div class="metric"><span>Available proceeds</span><b id="labProceeds"></b></div><div class="metric"><span>Collateral cap</span><b id="labCollateralCap"></b></div><div class="metric"><span>Binding constraint</span><b id="labBinding"></b></div><div class="metric"><span>Pro forma exposure</span><b id="labProForma"></b></div><div class="metric"><span>Proceeds above exposure</span><b id="labSurplus"></b></div><div class="metric"><span>Headroom above required coverage</span><b id="labHeadroom"></b></div></div>
         <p id="labDecision"></p><p id="labBlockers" class="blockers"></p>
       </div>
       <div class="toolbar" style="margin-top:12px"><button id="resetLab" type="button">Reset lab</button><span id="labContractStatus" class="muted"></span></div>
@@ -389,6 +389,7 @@ function renderSensitivity(){
 const labFields={quantity_usdc:"labQuantity",price_stress_pct:"labStress",additional_route_delay_hours:"labDelay",execution_cost_bps:"labExecution"};
 const controlFields={ownership:"labOwnership",first_priority:"labPriority",legal_control:"labControl",route_available:"labRoute"};
 function labInputs(){return {quantity_usdc:document.querySelector("#labQuantity").value,price_stress_pct:document.querySelector("#labStress").value,additional_route_delay_hours:document.querySelector("#labDelay").value,execution_cost_bps:document.querySelector("#labExecution").value,controls:Object.fromEntries(Object.entries(controlFields).map(([key,id])=>[key,document.querySelector("#"+id).checked]))}}
+const headroomText=value=>value===null?"Not applicable":money(value);
 function evaluateWhatIf(inputs){
  const blockers=Object.entries(inputs.controls).filter(([,verified])=>!verified).map(([name])=>name).sort();
  const quantity=Number(inputs.quantity_usdc),stress=Number(inputs.price_stress_pct),delay=Number(inputs.additional_route_delay_hours)+Number(whatIf.base_route_delay_hours),executionBps=Number(inputs.execution_cost_bps);
@@ -401,7 +402,7 @@ function evaluateWhatIf(inputs){
  const raw=blockers.length?0:Math.min(Number(whatIf.requested_commitment_usd),...Object.values(caps));
  const increment=Number(whatIf.recommendation_increment_usd),recommended=raw===0?0:Math.floor((raw+1e-7)/increment)*increment;
  const proForma=recommended>0?recommended+Number(whatIf.accrued_amount_usd):0;
- return {available_proceeds_usd:available,collateral_cap_usd:caps.collateral,recommended_amount_usd:recommended,recommended_pro_forma_exposure_usd:proForma,coverage_surplus_usd:available-proForma,binding_cap:binding,hard_blockers:blockers,decision:blockers.length||recommended===0?"decline":recommended>=Number(whatIf.requested_commitment_usd)?"approve":"approve_reduced"};
+ return {available_proceeds_usd:available,collateral_cap_usd:caps.collateral,recommended_amount_usd:recommended,recommended_pro_forma_exposure_usd:proForma,coverage_surplus_usd:available-proForma,covenant_headroom_usd:proForma?available-Number(whatIf.required_coverage_ratio)*proForma:null,binding_cap:binding,hard_blockers:blockers,decision:blockers.length||recommended===0?"decline":recommended>=Number(whatIf.requested_commitment_usd)?"approve":"approve_reduced"};
 }
 function renderLab(){
  const inputs=labInputs(),result=evaluateWhatIf(inputs);
@@ -410,6 +411,7 @@ function renderLab(){
  document.querySelector("#labDelayValue").textContent=inputs.additional_route_delay_hours+" hours";
  document.querySelector("#labExecutionValue").textContent=inputs.execution_cost_bps+" bps";
  document.querySelector("#labRecommendation").textContent=money(result.recommended_amount_usd);document.querySelector("#labProceeds").textContent=money(result.available_proceeds_usd);document.querySelector("#labCollateralCap").textContent=money(result.collateral_cap_usd);document.querySelector("#labBinding").textContent=result.binding_cap.replaceAll("_"," ");document.querySelector("#labProForma").textContent=money(result.recommended_pro_forma_exposure_usd);document.querySelector("#labSurplus").textContent=money(result.coverage_surplus_usd);
+ document.querySelector("#labHeadroom").textContent=headroomText(result.covenant_headroom_usd);
  document.querySelector("#labDecision").textContent=result.decision==="decline"?"Decline under these simulated inputs.":"Conditional recommendation under these simulated inputs; the funding gate remains separate.";
  document.querySelector("#labBlockers").textContent=result.hard_blockers.length?"Hard blockers: "+result.hard_blockers.join(", "):"No simulated hard blocker.";
  document.querySelector("#labBlockers").classList.toggle("clear",!result.hard_blockers.length);
@@ -422,7 +424,7 @@ function resetLab(){
 }
 function verifyWhatIfContract(){
  const moneyFields=["available_proceeds_usd","collateral_cap_usd","recommended_amount_usd","recommended_pro_forma_exposure_usd","coverage_surplus_usd"];
- const failures=[];for(const vector of whatIf.test_vectors){const actual=evaluateWhatIf(vector.inputs),expected=vector.expected;if(moneyFields.some(key=>Math.abs(actual[key]-Number(expected[key]))>.011)||actual.binding_cap!==expected.binding_cap||actual.decision!==expected.decision||actual.hard_blockers.join("|")!==expected.hard_blockers.join("|"))failures.push(vector.vector_id)}
+ const failures=[];for(const vector of whatIf.test_vectors){const actual=evaluateWhatIf(vector.inputs),expected=vector.expected;if(moneyFields.some(key=>Math.abs(actual[key]-Number(expected[key]))>.011)||(expected.covenant_headroom_usd===null?actual.covenant_headroom_usd!==null:!Number.isFinite(actual.covenant_headroom_usd)||Math.abs(actual.covenant_headroom_usd-Number(expected.covenant_headroom_usd))>.011)||actual.binding_cap!==expected.binding_cap||actual.decision!==expected.decision||actual.hard_blockers.join("|")!==expected.hard_blockers.join("|"))failures.push(vector.vector_id)}
  if(failures.length)throw new Error("What-if contract mismatch: "+failures.join(", "));document.querySelector("#labContractStatus").textContent="4 engine-derived boundary cases reconciled.";
 }
 for(const row of scenarios){const o=document.createElement("option");o.value=row.scenario_id;o.textContent=labels[row.scenario_id]||row.scenario_id;select.appendChild(o)}
@@ -438,6 +440,7 @@ function render(id){
  document.querySelector("#shortfall").textContent=money(r.shortfall_usd);
  document.querySelector("#proFormaExposure").textContent=money(r.recommended_pro_forma_exposure_usd);
  document.querySelector("#proFormaSurplus").textContent=money(r.recommended_pro_forma_coverage_surplus_usd);
+ document.querySelector("#proFormaHeadroom").textContent=headroomText(r.recommended_pro_forma_covenant_headroom_usd);
  document.querySelector("#exposureBasis").textContent="Recovery exposure basis: "+r.exposure_basis+".";
  document.querySelector("#fundingGate").textContent=r.funding_gate_status.replaceAll("_"," ");
  document.querySelector("#binding").textContent=r.binding_cap.replaceAll("_"," ");
@@ -464,7 +467,7 @@ function renderScenarioMatrix(){
 }
 function summary(){
  const r=scenarios.find(x=>x.scenario_id===select.value);
- return [`MARA-CR-001 — ${labels[r.scenario_id]||r.scenario_id}`,`Decision: ${r.decision}; recommended ${money(r.recommended_amount_usd)}`,`Binding constraint: ${r.binding_cap.replaceAll("_"," ")}`,`Available proceeds: ${money(r.available_proceeds_usd)}`,`Requested-draw recovery shortfall: ${money(r.shortfall_usd)}`,`Recommended pro forma exposure: ${money(r.recommended_pro_forma_exposure_usd)}; proceeds above exposure ${money(r.recommended_pro_forma_coverage_surplus_usd)}`,`Hard blockers: ${r.hard_blockers.length?r.hard_blockers.join(", "):"none in simulated case"}`,`Review status: ${r.review_status}`].join("\n");
+ return [`MARA-CR-001 — ${labels[r.scenario_id]||r.scenario_id}`,`Decision: ${r.decision}; recommended ${money(r.recommended_amount_usd)}`,`Binding constraint: ${r.binding_cap.replaceAll("_"," ")}`,`Available proceeds: ${money(r.available_proceeds_usd)}`,`Requested-draw recovery shortfall: ${money(r.shortfall_usd)}`,`Recommended pro forma exposure: ${money(r.recommended_pro_forma_exposure_usd)}; proceeds above exposure ${money(r.recommended_pro_forma_coverage_surplus_usd)}; headroom above required coverage ${headroomText(r.recommended_pro_forma_covenant_headroom_usd)}`,`Hard blockers: ${r.hard_blockers.length?r.hard_blockers.join(", "):"none in simulated case"}`,`Review status: ${r.review_status}`].join("\n");
 }
 async function copySummary(){
  const status=document.querySelector("#actionStatus");

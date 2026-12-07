@@ -6,6 +6,7 @@ from __future__ import annotations
 from io import BytesIO
 import hashlib
 import json
+from decimal import Decimal
 from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
@@ -31,6 +32,10 @@ def cover_pdf() -> bytes:
     thresholds = json.loads((ROOT / "artifacts" / "threshold-analysis.json").read_text(encoding="utf-8"))
     monitoring = json.loads((ROOT / "artifacts" / "monitoring-plan.json").read_text(encoding="utf-8"))
     liquidity = json.loads((ROOT / "artifacts" / "liquidity-analysis.json").read_text(encoding="utf-8"))
+    decision_record = json.loads((ROOT / "artifacts" / "decision-record.json").read_text(encoding="utf-8"))
+    cushion = Decimal(decision_record["recommended_pro_forma_coverage_surplus_usd"])
+    headroom = Decimal(decision_record["recommended_pro_forma_covenant_headroom_usd"])
+    coverage = Decimal(decision_record["calculation_trace"]["required_coverage_ratio"])
     buffer = BytesIO()
     doc = SimpleDocTemplate(
         buffer,
@@ -56,7 +61,7 @@ def cover_pdf() -> bytes:
             [Paragraph("Recommendation", heading), Paragraph("$3.0 million conditional limit", ParagraphStyle("decision", parent=heading, fontSize=15, textColor=BLUE))],
             [Paragraph("Requested", body), Paragraph("$5.0 million / 12 months", body)],
             [Paragraph("Binding constraint", body), Paragraph("Collateral cap: $3,046,480 before rounding", body)],
-            [Paragraph("Exposure views", body), Paragraph("Full-request recovery: $5.05m exposure / $1.1794m shortfall. Recommended limit: $3.05m pro forma exposure / $0.8206m of proceeds above exposure.", body)],
+            [Paragraph("Exposure views", body), Paragraph(f"Full request: $1.1794m recovery shortfall. Recommended limit: ${cushion:,.0f} of proceeds above exposure and ${headroom:,.0f} of headroom above {coverage}x coverage.", body)],
             [Paragraph("Hard-stop rule", body), Paragraph("Decline if ownership, priority, enforceable control, price freshness, or the repayment route is unavailable.", body)],
             [Paragraph("Monitoring state", body), Paragraph(f"{monitoring['summary']['pass_projection_count']} projected passes; {monitoring['summary']['pre_funding_blocked_count']} pre-funding blocker; {monitoring['summary']['not_measured_count']} private-evidence measures not measured", body)],
             [Paragraph("Liquidity screen", body), Paragraph(f"${float(liquidity['residual_before_potential_put_usd']) / 1_000_000:.2f}m before and negative ${abs(float(liquidity['residual_after_potential_put_usd'])) / 1_000_000:.2f}m after the potential holder put; not a forecast", body)],

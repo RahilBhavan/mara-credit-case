@@ -1,8 +1,8 @@
 {
   "artifact_sha256": {
-    "outputs/committee-packet.pdf": "ea1449bd2f1801d0abf3e3b49a4bb18ad38f3bc414b9fd6848b21ccd30411dc9",
+    "outputs/committee-packet.pdf": "582a0f11d7e6bfbe4efdb36ee43078cbdab8c3a26156b0a7cb3daf35bb6c1662",
     "outputs/credit-model.xlsx": "25b254e85e6d29daf0fbdad5002b7c6bcedf46a1d4868f14bce45f2c40080c00",
-    "outputs/decision-view.html": "d620785e19131179f8d6661377069e1ee0d72b04c7f925295cf4bb7c903957aa",
+    "outputs/decision-view.html": "3790c5833b9bbcad557626619a87c76de2f16bb4b95904d12ec3cb212fcbac7e",
     "outputs/reviewer-scorecard.pdf": "5f4c8e4c90219aa1b3d487d0366f66bf1411f8196d9a8917ffd89f3407cd3525"
   },
   "case_id": "MARA-CR-001",
@@ -20,7 +20,7 @@
   "decision_view": {
     "collateral_call_row_count": 7,
     "control_chain_count": 8,
-    "required_id_count": 79,
+    "required_id_count": 81,
     "runtime_failure_count": 0,
     "what_if_vector_count": 4
   },
@@ -36,7 +36,7 @@
     "local_criteria_count": 10,
     "local_criteria_verified": 10,
     "ready_to_share": false,
-    "regression_test_count": 65,
+    "regression_test_count": 66,
     "reviewer_scorecard_pages": 4
   },
   "schema_version": "1.0",
