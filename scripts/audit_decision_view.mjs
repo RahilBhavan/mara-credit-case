@@ -31,6 +31,11 @@ const moneyFields = ["available_proceeds_usd", "collateral_cap_usd", "recommende
 const vectorResults = context.result.map(({ vector_id, actual, expected }) => {
   const errors = [];
   for (const field of moneyFields) if (Math.abs(Number(actual[field]) - Number(expected[field])) > 0.011) errors.push(`${field}: ${actual[field]} != ${expected[field]}`);
+  const actualHeadroom = actual.covenant_headroom_usd;
+  const expectedHeadroom = expected.covenant_headroom_usd;
+  if (expectedHeadroom === null ? actualHeadroom !== null : !Number.isFinite(actualHeadroom) || Math.abs(actualHeadroom - Number(expectedHeadroom)) > 0.011) {
+    errors.push(`covenant_headroom_usd: ${actualHeadroom} != ${expectedHeadroom}`);
+  }
   for (const field of ["binding_cap", "decision"]) if (actual[field] !== expected[field]) errors.push(`${field}: ${actual[field]} != ${expected[field]}`);
   if (actual.hard_blockers.join("|") !== expected.hard_blockers.join("|")) errors.push("hard_blockers differ");
   return { vector_id, status: errors.length ? "FAIL" : "PASS", errors };
@@ -39,7 +44,7 @@ const vectorResults = context.result.map(({ vector_id, actual, expected }) => {
 const requiredIds = [
   "whatIfLab", "labQuantity", "labStress", "labDelay", "labExecution", "labOwnership",
   "labPriority", "labControl", "labRoute", "labRecommendation", "labProceeds",
-  "labCollateralCap", "labBinding", "labProForma", "labSurplus", "labDecision",
+  "labCollateralCap", "labBinding", "labProForma", "labSurplus", "labHeadroom", "proFormaHeadroom", "labDecision",
   "labBlockers", "labContractStatus", "resetLab", "whatIfLimit",
   "attributionCount", "attributionReduced", "attributionDeclines", "attributionBlockers", "attributionLimit",
   "lineageNodes", "lineageLinks", "lineageReported", "lineageAssumed", "lineageTable", "lineageLimit",

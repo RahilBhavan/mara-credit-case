@@ -243,6 +243,9 @@ def evaluate_case(case_dir: str | Path, scenario_id: str = "base") -> dict[str, 
         "exposure_basis": "requested fully drawn recovery case plus accrued amount; not the recommended pro forma exposure",
         "recommended_pro_forma_exposure_usd": str(_money(pro_forma_exposure)),
         "recommended_pro_forma_coverage_surplus_usd": str(_money(pro_forma_surplus)),
+        "recommended_pro_forma_covenant_headroom_usd": (
+            str(_money(available - coverage * pro_forma_exposure)) if pro_forma_exposure else None
+        ),
         "hard_blockers": blockers,
         "conditions": list(facility.get("conditions", [])),
         "condition_register": condition_register,
@@ -322,6 +325,7 @@ def write_scenario_csv(results: list[dict[str, Any]], path: str | Path) -> None:
         "shortfall_usd",
         "recommended_pro_forma_exposure_usd",
         "recommended_pro_forma_coverage_surplus_usd",
+        "recommended_pro_forma_covenant_headroom_usd",
         "binding_cap",
         "hard_blockers",
     ]

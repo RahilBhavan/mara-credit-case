@@ -52,6 +52,17 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(result["recommended_amount_usd"], "0.00")
         self.assertIn("SIM-USDC-BASE-01:legal_control_not_enforceable", result["hard_blockers"])
 
+    def test_covenant_headroom_distinguishes_recovery_cushion_and_decline(self):
+        for scenario, cushion, headroom in (
+            ("base", "820600.00", "58100.00"),
+            ("collateral_down_30", "609000.00", "71500.00"),
+            ("missing_ownership_evidence", "0.00", None),
+        ):
+            with self.subTest(scenario=scenario):
+                result = evaluate_case(CASE_DIR, scenario)
+                self.assertEqual(result["recommended_pro_forma_coverage_surplus_usd"], cushion)
+                self.assertEqual(result["recommended_pro_forma_covenant_headroom_usd"], headroom)
+
     def test_declared_scenario_suite_is_complete_and_directional(self):
         results = {row["scenario_id"]: row for row in evaluate_all(CASE_DIR)}
         self.assertEqual(len(results), 11)

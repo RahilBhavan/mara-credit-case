@@ -7,13 +7,13 @@ Generated from the current package artifacts. Do not edit these counts by hand.
 | Workbook sheets | 16 |
 | Workbook formulas | 265 |
 | Workbook audit checks passed | 171 / 171 |
-| Regression tests discovered | 65 |
+| Regression tests discovered | 66 |
 | Scenarios | 11 |
 | Registered sources | 12 |
 | Blocking conditions | 9 |
 | Governed model risks | 8 |
 | Control mappings | 8 |
-| Decision-view required IDs | 79 |
+| Decision-view required IDs | 81 |
 | Decision-view runtime failures | 0 |
 | Committee packet pages / bookmarks | 7 / 6 |
 | Local criteria verified | 10 / 10 |

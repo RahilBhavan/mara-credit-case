@@ -6,6 +6,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 import json
+from decimal import Decimal
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
@@ -208,6 +209,10 @@ def build_credit_memo():
     path = OUTPUTS / "credit-memo.pdf"
     monitoring = json.loads((ROOT / "artifacts" / "monitoring-plan.json").read_text(encoding="utf-8"))
     liquidity = json.loads((ROOT / "artifacts" / "liquidity-analysis.json").read_text(encoding="utf-8"))
+    decision_record = json.loads((ROOT / "artifacts" / "decision-record.json").read_text(encoding="utf-8"))
+    cushion = Decimal(decision_record["recommended_pro_forma_coverage_surplus_usd"])
+    headroom = Decimal(decision_record["recommended_pro_forma_covenant_headroom_usd"])
+    coverage = Decimal(decision_record["calculation_trace"]["required_coverage_ratio"])
     monitoring_rows = [["Metric", "Threshold / state", "Breach action"]] + [
         [row["metric"], f"{row['threshold']}; {row['current_value']}", row["breach_action"]]
         for row in monitoring["rules"]
@@ -235,7 +240,7 @@ def build_credit_memo():
         p("MARA reported about $2.4 billion of debt after note repurchases. Identified near-term items included a $150 million line of credit, $48.1 million of December 2026 notes, and $291.6 million classified current because holders can require repurchase in June 2027 (SRC-001). The 2025 Form 10-K reported $802.7 million of net operating cash use (SRC-002)."),
         p(f"A static public-data bridge leaves <b>${float(liquidity['residual_before_potential_put_usd']) / 1_000_000:.2f} million</b> after designated cash, the line of credit, and December 2026 notes. Adding the June 2027 holder-put sensitivity produces <b>negative ${abs(float(liquidity['residual_after_potential_put_usd'])) / 1_000_000:.2f} million</b>. This is not a borrowing-entity forecast and does not assert that the put will be exercised."),
         p("The primary repayment source remains unproven. The draft assumes unrestricted operating liquidity and working-capital cash generation, not collateral liquidation. Funding requires a current cash forecast, facility purpose, legal-entity cash map, and debt-service schedule."),
-        p("The recovery view and approval view use different exposure bases. If the full $5.0 million request were drawn, the $5.05 million exposure including accrued amount would exceed base eligible proceeds by <b>$1,179,400</b>. The recommended $3.0 million limit implies $3.05 million of pro forma exposure and <b>$820,600 of proceeds above exposure</b>. This distinction prevents the full-request shortfall from being read as the exposure created by the smaller recommendation."),
+        p(f"The recovery view and approval view use different exposure bases. If the full $5.0 million request were drawn, the $5.05 million exposure including accrued amount would exceed base eligible proceeds by <b>$1,179,400</b>. The recommended $3.0 million limit implies $3.05 million of pro forma exposure and <b>${cushion:,.0f} of proceeds above exposure</b>. Headroom above the {coverage}x required coverage is <b>${headroom:,.0f}</b>."),
         h("Illustrative collateral waterfall"),
         data_table(
             [

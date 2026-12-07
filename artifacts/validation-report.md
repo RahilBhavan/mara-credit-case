@@ -25,7 +25,7 @@ Summary: 49 PASS, 0 FAIL, 0 SKIP
 | X-06 | PASS | Condition register preserves the pre-funding evidence gate | Nine uniquely identified pre-funding conditions remain blocking and outstanding in synchronized CSV and JSON artifacts. | artifacts/condition-register.json |
 | X-10 | PASS | Covenant package is complete, synchronized, and bounded | Eight draft-only covenants map one-to-one to monitoring rules with explicit cure and breach consequences. | artifacts/covenant-plan.json |
 | X-11 | PASS | Escalation playbook is synchronized, actionable, and bounded | Eight response playbooks map one-to-one across monitoring and covenants with explicit timing, authority, evidence, and exit criteria. | artifacts/escalation-playbook.json |
-| X-12 | PASS | Interactive what-if contract is bounded and reconciled | Four engine-derived boundary vectors, seven collateral-call rows, eight control chains, eight filterable model risks, and three governed human gates (3 outstanding) reconcile in the shipped JavaScript; all 79 interactive IDs are unique. | artifacts/what-if-contract.json |
+| X-12 | PASS | Interactive what-if contract is bounded and reconciled | Four engine-derived boundary vectors, seven collateral-call rows, eight control chains, eight filterable model risks, and three governed human gates (3 outstanding) reconcile in the shipped JavaScript; all 81 interactive IDs are unique. | artifacts/what-if-contract.json |
 | X-13 | PASS | Scenario attribution is complete, quantified, and bounded | All eleven scenarios carry quantified base deltas, unique severity ranks, binding drivers, and resolution evidence without adding a new decision rule. | artifacts/scenario-attribution.json |
 | X-14 | PASS | Decision lineage is complete, resolvable, and evidence-bounded | Eleven committee claims resolve through 32 evidence links to current values, rules, artifacts, workbook cells, owners, and limitations. | artifacts/decision-lineage.json |
 | X-15 | PASS | Diligence plan is complete, acyclic, and decision-linked | Nine blocking conditions form four parallel lanes, eight wave-one tasks, and one explicit ownership-and-lien dependency before control execution. | artifacts/diligence-plan.json |
@@ -43,8 +43,8 @@ Summary: 49 PASS, 0 FAIL, 0 SKIP
 | X-24 | PASS | Narrated demo audit matches the distributed MP4 | Six-slide narrated demo is 147.646s with audio and video streams; SHA-256 matches. | artifacts/demo-audit.json |
 | X-05 | PASS | Readiness report separates local verification from human gates | CR-01 through CR-10 are locally verified; governed evidence records 0 of 3 human gates passed. | artifacts/readiness-report.json |
 | X-21 | PASS | Generated package metrics match current artifacts | Generated metrics reconcile to current workbook audit, scenarios, decision-view audit, and primary-output hashes. | artifacts/package-metrics.json |
-| O-01 | PASS | Artifact available: credit-memo.pdf | Valid non-empty PDF container (8,037 bytes). | outputs/credit-memo.pdf |
-| O-02 | PASS | Artifact available: committee-packet.pdf | Valid non-empty PDF container (26,103 bytes). | outputs/committee-packet.pdf |
+| O-01 | PASS | Artifact available: credit-memo.pdf | Valid non-empty PDF container (7,988 bytes). | outputs/credit-memo.pdf |
+| O-02 | PASS | Artifact available: committee-packet.pdf | Valid non-empty PDF container (26,057 bytes). | outputs/committee-packet.pdf |
 | O-03 | PASS | Artifact available: opposing-memo.pdf | Valid non-empty PDF container (3,689 bytes). | outputs/opposing-memo.pdf |
 | O-04 | PASS | Artifact available: credit-model.xlsx | Valid non-empty XLSX ZIP package with 27 members. | outputs/credit-model.xlsx |
 | O-05 | PASS | Artifact available: source-register.csv | Present and non-empty. | artifacts/source-register.csv |
@@ -54,7 +54,7 @@ Summary: 49 PASS, 0 FAIL, 0 SKIP
 | O-09 | PASS | Artifact available: reviewer-scorecard.pdf | Valid non-empty PDF container (9,534 bytes). | outputs/reviewer-scorecard.pdf |
 | O-10 | PASS | Artifact available: feedback-log.md | Present and non-empty. | artifacts/feedback-log.md |
 | O-11 | PASS | Artifact available: reproducibility.md | Present and non-empty. | artifacts/reproducibility.md |
-| O-12 | PASS | Artifact available: decision-view.html | Self-contained HTML present (253,887 characters). | outputs/decision-view.html |
+| O-12 | PASS | Artifact available: decision-view.html | Self-contained HTML present (255,563 characters). | outputs/decision-view.html |
 | L-01 | PASS | Built narrative artifacts label the case hypothetical | Found an explicit label in 5 text artifact(s). | artifacts |
 | C-01 | PASS | Scenario schema and arithmetic consistency | Validated 11 scenario row(s). | artifacts/scenario-results.csv |
 
