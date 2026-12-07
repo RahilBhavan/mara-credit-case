@@ -1,6 +1,6 @@
 # Validation report
 
-Executed: 2026-09-25
+Executed: 2026-12-07
 Reviewer: automated local validator (`scripts/validate_package.py`)
 Method: deterministic Python standard-library checks; no network access
 
@@ -18,7 +18,7 @@ Summary: 49 PASS, 0 FAIL, 0 SKIP
 | E-06 | PASS | Package integrity manifest matches review files | Verified SHA-256 and byte length for 78 package file(s). | artifacts/package-integrity.json |
 | E-07 | PASS | Threshold analysis is internally consistent | Verified four break-even targets, the $4m concentration ceiling, and a monotonic 40-cell decision surface. | artifacts/threshold-analysis.json |
 | D-01 | PASS | Project CSV files parse with unique headers | Parsed 20 CSV file(s). | . |
-| D-02 | PASS | Project JSON files parse | Parsed 45 JSON file(s). | . |
+| D-02 | PASS | Project JSON files parse | Parsed 49 JSON file(s). | . |
 | X-01 | PASS | Case inputs agree with registered evidence and project decision | Issuer source is registered, facility is fictional, and requested commitment is $5,000,000. | data/case |
 | X-02 | PASS | Executable collateral case agrees with reproducibility guide | Case ID and collateral asset agree. | artifacts/reproducibility.md |
 | X-03 | PASS | Decision record satisfies the declared output contract | Decision record includes governance fields and a reconciled calculation trace. | artifacts/decision-record.json |
@@ -43,8 +43,8 @@ Summary: 49 PASS, 0 FAIL, 0 SKIP
 | X-24 | PASS | Narrated demo audit matches the distributed MP4 | Six-slide narrated demo is 147.646s with audio and video streams; SHA-256 matches. | artifacts/demo-audit.json |
 | X-05 | PASS | Readiness report separates local verification from human gates | CR-01 through CR-10 are locally verified; governed evidence records 0 of 3 human gates passed. | artifacts/readiness-report.json |
 | X-21 | PASS | Generated package metrics match current artifacts | Generated metrics reconcile to current workbook audit, scenarios, decision-view audit, and primary-output hashes. | artifacts/package-metrics.json |
-| O-01 | PASS | Artifact available: credit-memo.pdf | Valid non-empty PDF container (8,025 bytes). | outputs/credit-memo.pdf |
-| O-02 | PASS | Artifact available: committee-packet.pdf | Valid non-empty PDF container (26,084 bytes). | outputs/committee-packet.pdf |
+| O-01 | PASS | Artifact available: credit-memo.pdf | Valid non-empty PDF container (8,037 bytes). | outputs/credit-memo.pdf |
+| O-02 | PASS | Artifact available: committee-packet.pdf | Valid non-empty PDF container (26,103 bytes). | outputs/committee-packet.pdf |
 | O-03 | PASS | Artifact available: opposing-memo.pdf | Valid non-empty PDF container (3,689 bytes). | outputs/opposing-memo.pdf |
 | O-04 | PASS | Artifact available: credit-model.xlsx | Valid non-empty XLSX ZIP package with 27 members. | outputs/credit-model.xlsx |
 | O-05 | PASS | Artifact available: source-register.csv | Present and non-empty. | artifacts/source-register.csv |
@@ -54,7 +54,7 @@ Summary: 49 PASS, 0 FAIL, 0 SKIP
 | O-09 | PASS | Artifact available: reviewer-scorecard.pdf | Valid non-empty PDF container (9,534 bytes). | outputs/reviewer-scorecard.pdf |
 | O-10 | PASS | Artifact available: feedback-log.md | Present and non-empty. | artifacts/feedback-log.md |
 | O-11 | PASS | Artifact available: reproducibility.md | Present and non-empty. | artifacts/reproducibility.md |
-| O-12 | PASS | Artifact available: decision-view.html | Self-contained HTML present (253,871 characters). | outputs/decision-view.html |
+| O-12 | PASS | Artifact available: decision-view.html | Self-contained HTML present (253,887 characters). | outputs/decision-view.html |
 | L-01 | PASS | Built narrative artifacts label the case hypothetical | Found an explicit label in 5 text artifact(s). | artifacts |
 | C-01 | PASS | Scenario schema and arithmetic consistency | Validated 11 scenario row(s). | artifacts/scenario-results.csv |
 
