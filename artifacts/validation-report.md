@@ -18,7 +18,7 @@ Summary: 49 PASS, 0 FAIL, 0 SKIP
 | E-06 | PASS | Package integrity manifest matches review files | Verified SHA-256 and byte length for 78 package file(s). | artifacts/package-integrity.json |
 | E-07 | PASS | Threshold analysis is internally consistent | Verified four break-even targets, the $4m concentration ceiling, and a monotonic 40-cell decision surface. | artifacts/threshold-analysis.json |
 | D-01 | PASS | Project CSV files parse with unique headers | Parsed 20 CSV file(s). | . |
-| D-02 | PASS | Project JSON files parse | Parsed 48 JSON file(s). | . |
+| D-02 | PASS | Project JSON files parse | Parsed 46 JSON file(s). | . |
 | X-01 | PASS | Case inputs agree with registered evidence and project decision | Issuer source is registered, facility is fictional, and requested commitment is $5,000,000. | data/case |
 | X-02 | PASS | Executable collateral case agrees with reproducibility guide | Case ID and collateral asset agree. | artifacts/reproducibility.md |
 | X-03 | PASS | Decision record satisfies the declared output contract | Decision record includes governance fields and a reconciled calculation trace. | artifacts/decision-record.json |
