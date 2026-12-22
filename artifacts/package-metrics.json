@@ -1,8 +1,8 @@
 {
   "artifact_sha256": {
-    "outputs/committee-packet.pdf": "582a0f11d7e6bfbe4efdb36ee43078cbdab8c3a26156b0a7cb3daf35bb6c1662",
-    "outputs/credit-model.xlsx": "25b254e85e6d29daf0fbdad5002b7c6bcedf46a1d4868f14bce45f2c40080c00",
-    "outputs/decision-view.html": "3790c5833b9bbcad557626619a87c76de2f16bb4b95904d12ec3cb212fcbac7e",
+    "outputs/committee-packet.pdf": "d5d7a3bec20230419a6a614e6b3ff2e4ba860c641ed736d6e7fa7774466d58f6",
+    "outputs/credit-model.xlsx": "8b079abc9e4b8374c11ca5e3aeae90fb005c0bce3248a030afac0ab34b94d44d",
+    "outputs/decision-view.html": "0ee9b0c37e3c8f8bb929c028d25e67a791a3c1470134b2a28df883c3d87e72bb",
     "outputs/reviewer-scorecard.pdf": "5f4c8e4c90219aa1b3d487d0366f66bf1411f8196d9a8917ffd89f3407cd3525"
   },
   "case_id": "MARA-CR-001",

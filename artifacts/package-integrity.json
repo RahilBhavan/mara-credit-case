@@ -20,7 +20,7 @@
     },
     "artifacts/committee-packet-audit.json": {
       "bytes": 632,
-      "sha256": "f8c18104dc374457b70ba2886dc26674aa8ddafcefceae13d913785d4aa65233"
+      "sha256": "a38cd145b41515449da7c7bb734564c553bdb91d14214a4da958e192a98f3fec"
     },
     "artifacts/condition-register.csv": {
       "bytes": 2004,
@@ -47,16 +47,16 @@
       "sha256": "cedf7a0efe5b0ff0001db3e76219894cb92ae3c1c1ce44ef141ced70c45cf024"
     },
     "artifacts/credit-memo.md": {
-      "bytes": 7966,
-      "sha256": "98b28c2af9fb0adc2e94319d352dfba96183d394534236e1b74e26c545a7f8aa"
+      "bytes": 8279,
+      "sha256": "dc1c7a5d40ba27cafd3a7e80130201af94df5ea027a5c79033b0339923b5268a"
     },
     "artifacts/decision-lineage.csv": {
-      "bytes": 3519,
-      "sha256": "b7fc9f77c3f0322ea20c1451e46ddb62a9d7bccb95cb49e1d49e37e4be4965ce"
+      "bytes": 3518,
+      "sha256": "193e9dec80ce40a3c5aaabda6cb8e304d375405bc33f4116f512cae4791a34b2"
     },
     "artifacts/decision-lineage.json": {
-      "bytes": 8390,
-      "sha256": "aaaf93789d8cdbd489a233791d04a96c9536bff3204f70a76d5071ef11313e6d"
+      "bytes": 8389,
+      "sha256": "f98668f468be3d07f108027ef4208f3a693f73d9338759a73910641094cfdf2d"
     },
     "artifacts/decision-record.json": {
       "bytes": 11639,
@@ -91,16 +91,16 @@
       "sha256": "2ddcea01df37806e7331c397e7082469fcf86e2744a9da4796fd4d4b5fc6431a"
     },
     "artifacts/issuer-fact-ledger.csv": {
-      "bytes": 3004,
-      "sha256": "3a8a828e36ef47e9bdbdd966fe7befd7cbff8aad2e149b89dfa4103f2aa5f841"
+      "bytes": 3042,
+      "sha256": "d7a58772e8c6eac584287797b9e77cdd30bff6cae8285d147c56c9471f9efe74"
     },
     "artifacts/liquidity-analysis.csv": {
-      "bytes": 829,
-      "sha256": "0ee81b33a08bc78be47d6a5c3c351eebee04d2de51c1a1e8e60f7a6a7d82e665"
+      "bytes": 850,
+      "sha256": "11bbfaa9cdbeafff6064850e7e80b0be025ef51d46bf6bdf0572b082665b6759"
     },
     "artifacts/liquidity-analysis.json": {
-      "bytes": 2419,
-      "sha256": "d2c6beb3960a406200ab13b8f3e0f9476c1aa5a75d14aa599b0fabb23e18e31e"
+      "bytes": 2440,
+      "sha256": "a5e9fc0c8622db84ea88eacb9a133dd7d1f0773a2af8feb78a1b1ea35425a208"
     },
     "artifacts/model-risk-register.csv": {
       "bytes": 3615,
@@ -119,12 +119,12 @@
       "sha256": "15eaa2af0d9de499b038ae23cc3ce816cc7ab4fe210eb07816f71c08c55e9638"
     },
     "artifacts/opposing-memo.md": {
-      "bytes": 2948,
-      "sha256": "18f361023bbf63cd4f586ed95b57ee29279fd3820577a163641331e34d4a785c"
+      "bytes": 2939,
+      "sha256": "ba995dd9d4e32808133a415e1fe71e2a7ae7ce88e654504030d1bd6650190fa4"
     },
     "artifacts/package-metrics.json": {
       "bytes": 1493,
-      "sha256": "0ac82463ac42cf743f0774c75e3450b94276830977205d102a8183ee551a61b8"
+      "sha256": "4023cd7213ed1e8a79c10b6137113fc4faf2c7bb6138ffad077d5e190b7bdd2c"
     },
     "artifacts/package-metrics.md": {
       "bytes": 804,
@@ -140,15 +140,15 @@
     },
     "artifacts/readiness-report.json": {
       "bytes": 4978,
-      "sha256": "24e4b1dc2eb1de429a5dbb15c08f60dd6cd7b7d7e653c9b5314b60855376c4f0"
+      "sha256": "08237be0e7813e718862503d87095061044e14ee972565e120b7f2f2c58c342c"
     },
     "artifacts/readiness-report.md": {
       "bytes": 3754,
-      "sha256": "a65ce19fabe25b96a0fb3e81321e1e1eb80054e6f63ab89091b83d6bd42e0b38"
+      "sha256": "6bfc2ac084e555436358cc11f5641f5d24378fb2803db42ec7f75394143583b7"
     },
     "artifacts/reviewer-brief.md": {
-      "bytes": 2731,
-      "sha256": "c5803ea0369679df3c41e15663ba042bb5c64761c33b5a85d79251a73a9e9a99"
+      "bytes": 2722,
+      "sha256": "47c263bd93d09e324e97cec16e3bfc849e764f6134235a6222f28391fa8e5272"
     },
     "artifacts/reviewer-scorecard-audit.json": {
       "bytes": 486,
@@ -183,8 +183,8 @@
       "sha256": "a107d1068dd6b00270c40a81f6a590d453967b359b37d0e5758e8286d7fedf3e"
     },
     "artifacts/source-register.csv": {
-      "bytes": 4125,
-      "sha256": "b8528e5988120c248cd450c0d176d81e531ce533d103df3c3e9c50bad0605c69"
+      "bytes": 4156,
+      "sha256": "06db2a45cabca5bbc218746a6a561125dca3e74d0a803e1225d50fe9a07dbdc2"
     },
     "artifacts/threshold-analysis.csv": {
       "bytes": 3591,
@@ -199,8 +199,8 @@
       "sha256": "6f7c632f7f49129b368bcc6b73bb371fb978bbf10f3949ccb4b04e6582ebdc62"
     },
     "artifacts/workbook-audit.csv": {
-      "bytes": 33239,
-      "sha256": "a9102f6892bdc1d36852311e87d7ed53eab9433accd7fd5199bb3827c5dd0779"
+      "bytes": 33208,
+      "sha256": "c48d182f12049e9c1a746efe8a55f0b4a396334b6c50790d3d32f623fe25f20d"
     },
     "data/case/assumption_governance.json": {
       "bytes": 3912,
@@ -244,7 +244,7 @@
     },
     "data/case/issuer_facts.json": {
       "bytes": 248,
-      "sha256": "1ecbde205204fb0fc17b172e57b52a4fd3156db7d65e9749332fa7df608b7832"
+      "sha256": "11646da98443ca214d1ce88339fd2b8e9902b59ca4e55207adfffab17044586f"
     },
     "data/case/lineage.json": {
       "bytes": 5667,
@@ -283,32 +283,32 @@
       "sha256": "84ecbb43218a8fe612cc466b460c611bfc7c54fe71bdd6958caea7ebdaec719a"
     },
     "outputs/committee-packet.pdf": {
-      "bytes": 26057,
-      "sha256": "582a0f11d7e6bfbe4efdb36ee43078cbdab8c3a26156b0a7cb3daf35bb6c1662"
+      "bytes": 26211,
+      "sha256": "d5d7a3bec20230419a6a614e6b3ff2e4ba860c641ed736d6e7fa7774466d58f6"
     },
     "outputs/credit-memo.pdf": {
-      "bytes": 7988,
-      "sha256": "604112b35ffb6fd1114c6d01a79252d412b042c5968d9b04c823d66058596997"
+      "bytes": 8128,
+      "sha256": "1a73dd16bad46a705b28be29388d50ad35e147c1cba90413c11af562b83aed33"
     },
     "outputs/credit-model.xlsx": {
-      "bytes": 86532,
-      "sha256": "25b254e85e6d29daf0fbdad5002b7c6bcedf46a1d4868f14bce45f2c40080c00"
+      "bytes": 86599,
+      "sha256": "8b079abc9e4b8374c11ca5e3aeae90fb005c0bce3248a030afac0ab34b94d44d"
     },
     "outputs/decision-view.html": {
-      "bytes": 255572,
-      "sha256": "3790c5833b9bbcad557626619a87c76de2f16bb4b95904d12ec3cb212fcbac7e"
+      "bytes": 255597,
+      "sha256": "0ee9b0c37e3c8f8bb929c028d25e67a791a3c1470134b2a28df883c3d87e72bb"
     },
     "outputs/demo.mp4": {
       "bytes": 3517709,
       "sha256": "31ff5abff32360fd5ca8668005e21a7a5cdbca4418db2287781e4806c8439ab7"
     },
     "outputs/opposing-memo.pdf": {
-      "bytes": 3689,
-      "sha256": "1f68febc1ebf0bea0f063a12744310e85768349aa1fb6354c1909528d5deeef9"
+      "bytes": 3709,
+      "sha256": "2268691534ba51f84212c6696f7c5e7be308c3b80c9f08aff9dc0bb5d78fff05"
     },
     "outputs/reviewer-brief.pdf": {
-      "bytes": 3923,
-      "sha256": "8bce0a4691092b7946bcd79570e62120f23f2a6bdc4d9ac78dca4da9d4a184a9"
+      "bytes": 3915,
+      "sha256": "9d45dddf71b5a1e234de8d7869ee8de4ee5ce381cbe0d354b81114076d3267a7"
     },
     "outputs/reviewer-scorecard.pdf": {
       "bytes": 9534,
