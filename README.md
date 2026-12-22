@@ -64,7 +64,7 @@ python3 scripts/validate_package.py
 python3 scripts/build_package.py
 ```
 
-On 15 Nov 2026 with Python 3.14, all 65 tests passed and the validator reported 49 PASS, 0 FAIL, 0 SKIP. `scripts/build_package.py` rewrites every artifact in dependency order, then runs the tests and the validator. That run also finished without errors.
+On 22 Dec 2026 with Python 3.14, all 66 tests passed and the validator reported 49 PASS, 0 FAIL, 0 SKIP. `scripts/build_package.py` rewrites every artifact in dependency order, then runs the tests and the validator. That run also finished without errors.
 
 The workbook builder is not in this repository, so `build_package.py` skips that step and keeps the committed `outputs/credit-model.xlsx`. The validator and `scripts/audit_workbook.py` check its formulas and values. The decision-view audit needs Node.js. On macOS with `ffmpeg`, add `--with-demo` to rebuild the narrated video. No step needs credentials or paid data.
 

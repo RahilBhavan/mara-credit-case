@@ -449,6 +449,7 @@ def check_decision_record() -> list[Result]:
         "condition_register", "outstanding_blocking_conditions", "funding_gate_status",
         "rating_score", "rating_factors", "rating_scale", "rating_method_limit",
         "exposure_basis", "recommended_pro_forma_exposure_usd", "recommended_pro_forma_coverage_surplus_usd",
+        "recommended_pro_forma_covenant_headroom_usd",
     }
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
@@ -481,6 +482,10 @@ def check_decision_record() -> list[Result]:
         expected_surplus = decimal(payload.get("available_proceeds_usd", "0")) - pro_forma
         if decimal(payload.get("recommended_pro_forma_coverage_surplus_usd", "0")) != expected_surplus:
             problems.append("recommended pro forma coverage surplus does not reconcile")
+        headroom = payload.get("recommended_pro_forma_covenant_headroom_usd")
+        expected_headroom = decimal(payload["available_proceeds_usd"]) - decimal(facility["required_coverage_ratio"]) * pro_forma
+        if (pro_forma and (headroom is None or decimal(headroom) != expected_headroom)) or (not pro_forma and headroom is not None):
+            problems.append("recommended pro forma covenant headroom does not reconcile")
         factors = payload.get("rating_factors", [])
         contributions = sum((decimal(row["weighted_contribution"]) for row in factors), Decimal("0"))
         if len(factors) != 5 or contributions != decimal(payload.get("rating_score", "0")):
@@ -690,10 +695,10 @@ def check_what_if_contract() -> list[Result]:
         limit = payload.get("method_limit", "")
         if "not a credit approval" not in limit or "authority to fund" not in limit:
             problems.append("simulator method limit omits approval or funding boundaries")
-        if runtime_audit.get("summary") != {"vector_count": 4, "collateral_call_row_count": 7, "control_matrix_row_count": 8, "model_risk_row_count": 8, "human_gate_count": 3, "required_id_count": 79, "failure_count": 0}:
+        if runtime_audit.get("summary") != {"vector_count": 4, "collateral_call_row_count": 7, "control_matrix_row_count": 8, "model_risk_row_count": 8, "human_gate_count": 3, "required_id_count": 81, "failure_count": 0}:
             problems.append("shipped JavaScript runtime audit is missing or failed")
         outstanding_count = runtime_audit.get("readiness_result", {}).get("outstanding_count")
-        actual = "; ".join(problems) if problems else f"Four engine-derived boundary vectors, seven collateral-call rows, eight control chains, eight filterable model risks, and three governed human gates ({outstanding_count} outstanding) reconcile in the shipped JavaScript; all 79 interactive IDs are unique."
+        actual = "; ".join(problems) if problems else f"Four engine-derived boundary vectors, seven collateral-call rows, eight control chains, eight filterable model risks, and three governed human gates ({outstanding_count} outstanding) reconcile in the shipped JavaScript; all 81 interactive IDs are unique."
         return [result("X-12", "FAIL" if problems else "PASS", "Interactive what-if contract is bounded and reconciled", actual, path)]
     except (OSError, UnicodeError, json.JSONDecodeError, TypeError, IndexError) as exc:
         return [result("X-12", "FAIL", "Interactive what-if contract is bounded and reconciled", f"Cannot validate what-if contract: {exc}", path)]

@@ -100,6 +100,16 @@
       "status": "PASS"
     },
     {
+      "id": "labHeadroom",
+      "count": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "proFormaHeadroom",
+      "count": 1,
+      "status": "PASS"
+    },
+    {
       "id": "labDecision",
       "count": 1,
       "status": "PASS"
@@ -456,7 +466,7 @@
     "control_matrix_row_count": 8,
     "model_risk_row_count": 8,
     "human_gate_count": 3,
-    "required_id_count": 79,
+    "required_id_count": 81,
     "failure_count": 0
   }
 }

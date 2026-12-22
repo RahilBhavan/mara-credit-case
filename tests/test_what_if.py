@@ -16,6 +16,12 @@ class WhatIfContractTests(unittest.TestCase):
         self.assertEqual(vectors["base"]["recommended_amount_usd"], "3000000.00")
         self.assertEqual(vectors["ownership_blocker"]["recommended_amount_usd"], "0.00")
         self.assertEqual(vectors["ownership_blocker"]["binding_cap"], "hard_blocker")
+        self.assertEqual(vectors["base"]["covenant_headroom_usd"], "58100.00")
+        self.assertIsNone(vectors["ownership_blocker"]["covenant_headroom_usd"])
+        stressed = evaluate(contract, {**contract["defaults"], "price_stress_pct": "0.30"})
+        self.assertEqual(stressed["recommended_amount_usd"], "2100000.00")
+        self.assertEqual(stressed["coverage_surplus_usd"], "609000.00")
+        self.assertEqual(stressed["covenant_headroom_usd"], "71500.00")
 
     def test_bounds_and_method_limit_are_explicit(self):
         contract = build()

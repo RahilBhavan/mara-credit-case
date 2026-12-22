@@ -20,7 +20,7 @@
     },
     "artifacts/committee-packet-audit.json": {
       "bytes": 632,
-      "sha256": "7dcc0dd683a732aae5d7ef64a6a9cf33e4c1a7f5d3e92f7897060c80eae28efc"
+      "sha256": "a38cd145b41515449da7c7bb734564c553bdb91d14214a4da958e192a98f3fec"
     },
     "artifacts/condition-register.csv": {
       "bytes": 2004,
@@ -59,12 +59,12 @@
       "sha256": "f98668f468be3d07f108027ef4208f3a693f73d9338759a73910641094cfdf2d"
     },
     "artifacts/decision-record.json": {
-      "bytes": 11578,
-      "sha256": "8fa2586967a091ffda491ad40cf69f9bd5786243a3df527f2bb2c2bdd9f0c400"
+      "bytes": 11639,
+      "sha256": "0b4b96d06ca540cbeff6dcdc7f2594e78d81defe6aa0e216ef14e12e21ceda31"
     },
     "artifacts/decision-view-audit.json": {
-      "bytes": 8050,
-      "sha256": "71373889118c73cf825bc472ed56c190af11837fa96fd34355c43ed9873f49e3"
+      "bytes": 8217,
+      "sha256": "ca8b66d120b7377a0d5032cdea169a5188e483b396342e62c5f1d4a0a336d3a2"
     },
     "artifacts/demo-audit.json": {
       "bytes": 267,
@@ -124,11 +124,11 @@
     },
     "artifacts/package-metrics.json": {
       "bytes": 1493,
-      "sha256": "a627eca308d474cdb75d315b719339a6b2a8ab32dc76ff7420d0856e18ec291d"
+      "sha256": "4023cd7213ed1e8a79c10b6137113fc4faf2c7bb6138ffad077d5e190b7bdd2c"
     },
     "artifacts/package-metrics.md": {
       "bytes": 804,
-      "sha256": "50ae31598cfc9cf25c65f9fe586f63befc621cb0e1cb689a8f5518bce07929b9"
+      "sha256": "86c97f920ede2b0f91ec5364914430923ca110146fedb03eac5a5a20e29e2aaf"
     },
     "artifacts/rating-analysis.csv": {
       "bytes": 1784,
@@ -140,11 +140,11 @@
     },
     "artifacts/readiness-report.json": {
       "bytes": 4978,
-      "sha256": "e8b522008b9f92a301934560189b0f1b41e5aa2d56c6d45903610201c9f1e9f4"
+      "sha256": "08237be0e7813e718862503d87095061044e14ee972565e120b7f2f2c58c342c"
     },
     "artifacts/readiness-report.md": {
       "bytes": 3754,
-      "sha256": "f181ca16d3c943a7bfbd069e02871da61762aa6a935c4a2280d9e3b5f49cd8dc"
+      "sha256": "6bfc2ac084e555436358cc11f5641f5d24378fb2803db42ec7f75394143583b7"
     },
     "artifacts/reviewer-brief.md": {
       "bytes": 2722,
@@ -175,12 +175,12 @@
       "sha256": "ae37a5cab857512cc8d1f4df4c7bc587ff9b209c9baacefb58b2d56799a96ae2"
     },
     "artifacts/scenario-results.csv": {
-      "bytes": 1573,
-      "sha256": "93981d95f3bd4310cb8908a9b067bdc4121763074b90e7df863db05643b08fe6"
+      "bytes": 1688,
+      "sha256": "92d800044daceb60e0871450b9c524459af3586b9c0ba6ede85374a31d3c44c5"
     },
     "artifacts/scenario-results.json": {
-      "bytes": 134410,
-      "sha256": "ddb9003e7e90fe2355a495e441be4d0fda5f2d91002c9248779b7c4b0c1a2758"
+      "bytes": 135083,
+      "sha256": "a107d1068dd6b00270c40a81f6a590d453967b359b37d0e5758e8286d7fedf3e"
     },
     "artifacts/source-register.csv": {
       "bytes": 4156,
@@ -195,8 +195,8 @@
       "sha256": "cc092083e05da3b816a6ab6f32f55d2cade42ec322d60084615c595c3583cced"
     },
     "artifacts/what-if-contract.json": {
-      "bytes": 4473,
-      "sha256": "e90d74212935b9524d49b9d3586185ca088e99f935fbdd50c982e0151e1a8a0a"
+      "bytes": 4647,
+      "sha256": "6f7c632f7f49129b368bcc6b73bb371fb978bbf10f3949ccb4b04e6582ebdc62"
     },
     "artifacts/workbook-audit.csv": {
       "bytes": 33208,
@@ -283,20 +283,20 @@
       "sha256": "84ecbb43218a8fe612cc466b460c611bfc7c54fe71bdd6958caea7ebdaec719a"
     },
     "outputs/committee-packet.pdf": {
-      "bytes": 26230,
-      "sha256": "327dfbead017574d8c7ef977a75c153a45c6787641bf924f7474b499c2dbe32e"
+      "bytes": 26211,
+      "sha256": "d5d7a3bec20230419a6a614e6b3ff2e4ba860c641ed736d6e7fa7774466d58f6"
     },
     "outputs/credit-memo.pdf": {
-      "bytes": 8157,
-      "sha256": "c8df64e0ede602d0f4acf42bcb0757937968713e3cc3495135999f421a54c12c"
+      "bytes": 8128,
+      "sha256": "1a73dd16bad46a705b28be29388d50ad35e147c1cba90413c11af562b83aed33"
     },
     "outputs/credit-model.xlsx": {
       "bytes": 86599,
       "sha256": "8b079abc9e4b8374c11ca5e3aeae90fb005c0bce3248a030afac0ab34b94d44d"
     },
     "outputs/decision-view.html": {
-      "bytes": 253905,
-      "sha256": "4e90774721f86e0d1c650eb298b503f812ea80e86ab9cfbbb2186e58a51e2cc8"
+      "bytes": 255597,
+      "sha256": "0ee9b0c37e3c8f8bb929c028d25e67a791a3c1470134b2a28df883c3d87e72bb"
     },
     "outputs/demo.mp4": {
       "bytes": 3517709,
