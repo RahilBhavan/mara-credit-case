@@ -20,7 +20,7 @@
     },
     "artifacts/committee-packet-audit.json": {
       "bytes": 632,
-      "sha256": "746c94232cd0fbdbb3feb829d3cbb167ddd8993a2588614c8fd99aa5a107a143"
+      "sha256": "1a44104dc6252137f0b79c9d23fd8dc3811511e1ed45d3d17cc2b6d5ac7ff3b3"
     },
     "artifacts/condition-register.csv": {
       "bytes": 2004,
@@ -47,8 +47,8 @@
       "sha256": "cedf7a0efe5b0ff0001db3e76219894cb92ae3c1c1ce44ef141ced70c45cf024"
     },
     "artifacts/credit-memo.md": {
-      "bytes": 9457,
-      "sha256": "b6616286318dbe78ad22cba56c725fc51ad8592829a4f4953559c0ff614684c3"
+      "bytes": 9725,
+      "sha256": "3d7f6db49c679533a44026f1f2945bb94e4654822f3fce92fa07a8ce65ce3fce"
     },
     "artifacts/decision-lineage.csv": {
       "bytes": 3518,
@@ -59,16 +59,16 @@
       "sha256": "f98668f468be3d07f108027ef4208f3a693f73d9338759a73910641094cfdf2d"
     },
     "artifacts/decision-record.json": {
-      "bytes": 11639,
-      "sha256": "01913477330cde9a88b0867089ccfbdb3e045ee1d64b5424333d8444eeacd690"
+      "bytes": 11648,
+      "sha256": "3bb16b54ee21a30089b1e2a690604c8cd86904f9fd7fafd9f720b3d181b04c0b"
     },
     "artifacts/decision-view-audit.json": {
       "bytes": 8217,
       "sha256": "ca8b66d120b7377a0d5032cdea169a5188e483b396342e62c5f1d4a0a336d3a2"
     },
     "artifacts/demo-audit.json": {
-      "bytes": 267,
-      "sha256": "21ee371096688132f2a2899d9a6406b6c5e0a0dc509d9bad50ae0a089d5ebd4b"
+      "bytes": 306,
+      "sha256": "354f6a1b6fc1e5abda9c18395643f19431440e2c1489d5c08015bc808f42c67e"
     },
     "artifacts/diligence-plan.csv": {
       "bytes": 3834,
@@ -91,8 +91,8 @@
       "sha256": "2ddcea01df37806e7331c397e7082469fcf86e2744a9da4796fd4d4b5fc6431a"
     },
     "artifacts/issuer-fact-ledger.csv": {
-      "bytes": 6430,
-      "sha256": "05cd64ad8fd1a06560c680e8659ff65de6ec10927fe07395f4079e6902c2f51e"
+      "bytes": 7207,
+      "sha256": "f4be9d3a7985d86edbdd21171309c0e8ec4054e2185f0bc2d954119d3c97c52c"
     },
     "artifacts/liquidity-analysis.csv": {
       "bytes": 850,
@@ -124,11 +124,11 @@
     },
     "artifacts/package-metrics.json": {
       "bytes": 1493,
-      "sha256": "02dfe366bccd63a30d19258ff5b99a56d027f962f050162692d24e4d34f30c4a"
+      "sha256": "a4305f86997b647752b8b073a818def59e50add789ca6615b31850f9bfc1add0"
     },
     "artifacts/package-metrics.md": {
       "bytes": 804,
-      "sha256": "411076b6b245849bf4bb6eabbeb1ca921519efdb3b4782f92efda4b57bc68268"
+      "sha256": "eba71cbd124a18765a4a721c0ef36cc83f9e24533b3cdfa8c19f36396bc61d01"
     },
     "artifacts/rating-analysis.csv": {
       "bytes": 1784,
@@ -139,12 +139,12 @@
       "sha256": "4cd01b1016be38ad44d56b79354c2cfcb3948035917c2e959c87b6a5e2750367"
     },
     "artifacts/readiness-report.json": {
-      "bytes": 4978,
-      "sha256": "0e69b2e957ea7c1330f0c929310bb15ef236848b2412af29b2f9f5f21d68d7fb"
+      "bytes": 4967,
+      "sha256": "f407457d0c716339b7142494d9913e37de9b3e56f17ddcf40f6f549591094bd0"
     },
     "artifacts/readiness-report.md": {
-      "bytes": 3754,
-      "sha256": "94ac8be47ae2e77e1e216014d959cf9af81798091954ec9a3cd1c1e372853593"
+      "bytes": 3743,
+      "sha256": "e9a443a357a6a40abedaf1bf38019a3f1eab208823241f0bf8eb8c649605cf2f"
     },
     "artifacts/reviewer-brief.md": {
       "bytes": 2722,
@@ -179,12 +179,12 @@
       "sha256": "92d800044daceb60e0871450b9c524459af3586b9c0ba6ede85374a31d3c44c5"
     },
     "artifacts/scenario-results.json": {
-      "bytes": 135083,
-      "sha256": "883271d5951844583eea790866f36c4c5e95f28bcdf109de700255f619e3100e"
+      "bytes": 135182,
+      "sha256": "16f6e7224216c28bb8410b6287e3d04b0e96febce1f0488f8bc9f7d59b914d1e"
     },
     "artifacts/source-register.csv": {
-      "bytes": 4161,
-      "sha256": "30da7aa3cdb750c8c064d0f4f3d9b038e0fac74a8e262864ecfd47f43df6ccca"
+      "bytes": 4597,
+      "sha256": "0ba2089138e59796cd7b337c2973c37cb3043dfa479357e0cb208ec08dd4675e"
     },
     "artifacts/threshold-analysis.csv": {
       "bytes": 3591,
@@ -239,8 +239,8 @@
       "sha256": "4226c6aa39784c0b1e80b88109e7fa4bc93d2168dd7ab5929eea48c4138d634c"
     },
     "data/case/governance.json": {
-      "bytes": 955,
-      "sha256": "ae52762aa80c39a10e14f77aab5fb789e99f251168840c76acfb28889f022e59"
+      "bytes": 964,
+      "sha256": "6a4f91adfb9b1707df5c3e5bf2aeafd0aa961449437617f7e665e70c284d9e26"
     },
     "data/case/issuer_facts.json": {
       "bytes": 248,
@@ -283,32 +283,32 @@
       "sha256": "84ecbb43218a8fe612cc466b460c611bfc7c54fe71bdd6958caea7ebdaec719a"
     },
     "outputs/committee-packet.pdf": {
-      "bytes": 26402,
-      "sha256": "ee90127e63726acd558a2df6d9d35e51b27ae23d6e118bafb1cdea6804ab6d2a"
+      "bytes": 26444,
+      "sha256": "dbc77edb6d6b4670472790cecf5f09cf4206fc81af2bcf7402f6a4aa69840c2a"
     },
     "outputs/credit-memo.pdf": {
-      "bytes": 8292,
-      "sha256": "e9bb7903ac8c73bd3f94d01930e167c86faad50cb907e726a3e7db6b7f849a85"
+      "bytes": 8341,
+      "sha256": "a2ce2e03073de3449b991b874d5e60bba8926726efb0e270439d52901ccf84bd"
     },
     "outputs/credit-model.xlsx": {
       "bytes": 86607,
       "sha256": "2c2cbc2e6a5f69d9e62d86be3bbc3074475b2476ea82543b2220a4a8dcec9c40"
     },
     "outputs/decision-view.html": {
-      "bytes": 255597,
-      "sha256": "504e84b813c798a94e42059e60dd24f5e865ac0a8bc578bc9a75f87bae153366"
+      "bytes": 255694,
+      "sha256": "1dc576da3ab46f4cf218a13777838a4c4b0b0e48bce89f2a542f4f73398a5a27"
     },
     "outputs/demo.mp4": {
       "bytes": 3517709,
       "sha256": "31ff5abff32360fd5ca8668005e21a7a5cdbca4418db2287781e4806c8439ab7"
     },
     "outputs/opposing-memo.pdf": {
-      "bytes": 3721,
-      "sha256": "839dbf916e48c3b9ad7c6ca15ab5f2160bc83b85acb90f6178adc0a4c39fb356"
+      "bytes": 3716,
+      "sha256": "656b42d924e7b5be509bea7093107ad8c56a903f548be9acf1a5c9d5dc7966e2"
     },
     "outputs/reviewer-brief.pdf": {
       "bytes": 3925,
-      "sha256": "5c8f02050a0657443beb27ad74348d338d7ef0dc1290bbfcb47e2ad719d93fbe"
+      "sha256": "1974f880bd0311ce4ecc7009e3f9c1197fefaa775aa1cd9126b6ad7c91f89d4e"
     },
     "outputs/reviewer-scorecard.pdf": {
       "bytes": 9534,

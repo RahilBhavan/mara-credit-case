@@ -15,6 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOTS = ROOT / "02-research" / "snapshots" / "2026-09-20"  # 10-K (SRC-002)
 Q3_SNAPSHOTS = ROOT / "02-research" / "snapshots" / "2026-11-15"  # Sept 30, 2026 10-Q (SRC-001)
+CLOSING_SNAPSHOTS = ROOT / "02-research" / "snapshots" / "2026-12-26"  # Nov 27, 2026 closing 8-K (SRC-006)
+SNAPSHOT_DATES = {"SRC-001": "2026-11-15", "SRC-002": "2026-09-20", "SRC-006": "2026-12-26"}
 OUTPUT = ROOT / "artifacts" / "issuer-fact-ledger.csv"
 
 
@@ -96,6 +98,8 @@ def build_facts() -> list[Fact]:
     q_raw = (Q3_SNAPSHOTS / q_name).read_text(encoding="utf-8", errors="replace")
     k_raw = (SNAPSHOTS / k_name).read_text(encoding="utf-8", errors="replace")
     q_text, k_text = text_content(q_raw), text_content(k_raw)
+    c_name = "mara-20261127-8k.html"
+    c_text = text_content((CLOSING_SNAPSHOTS / c_name).read_text(encoding="utf-8", errors="replace"))
     model = load_model_values()
     return [
         Fact("FIN-001", "cash_and_equivalents_usd", "SRC-001", q_name, "2026-09-30", "xbrl", "us-gaap:CashAndCashEquivalentsAtCarryingValue context c-3 scale 3", xbrl_value(q_raw, "us-gaap:CashAndCashEquivalentsAtCarryingValue", "c-3"), model["cash_and_equivalents_usd"], Decimal("50000"), "USD", "rounded to nearest $0.1m in model"),
@@ -124,6 +128,9 @@ def build_facts() -> list[Fact]:
         Fact("FIN-024", "bitcoin_collateralized_loans_repaid_after_quarter_end_usd", "SRC-001", q_name, "2026-11-09", "xbrl", "us-gaap:RepaymentsOfSecuredDebt context c-297 scale 6", xbrl_value(q_raw, "us-gaap:RepaymentsOfSecuredDebt", "c-297"), Decimal("750000000"), Decimal("0"), "USD", "reported amount, October 1 to November 9, 2026"),
         Fact("FIN-025", "long_ridge_assumed_debt_limit_usd", "SRC-001", q_name, "2026-09-30", "narrative", "assumption of Long Ridge's existing indebtedness of up to approximately $([0-9.]+) million", narrative_value(q_text, r"existing indebtedness of up to approximately \$([0-9.]+) million") * Decimal("1000000"), Decimal("900000000"), Decimal("0"), "USD", "reported upper limit, pending acquisition"),
         Fact("FIN-026", "share_repurchase_authorization_usd", "SRC-001", q_name, "2026-11-09", "narrative", "may repurchase up to $([0-9.]+) million of the Company's common stock", narrative_value(q_text, r"may repurchase up to \$ ?([0-9.]+) million of the Company.s common stock") * Decimal("1000000"), Decimal("500000000"), Decimal("0"), "USD", "reported authorization, November 9, 2026"),
+        Fact("FIN-027", "long_ridge_new_notes_usd", "SRC-006", c_name, "2026-11-27", "narrative", "offering of $([0-9.]+) million aggregate principal amount", narrative_value(c_text, r"completed its previously announced offering of \$([0-9.]+) million aggregate principal amount") * Decimal("1000000"), Decimal("185000000"), Decimal("0"), "USD", "reported amount"),
+        Fact("FIN-028", "long_ridge_existing_notes_usd", "SRC-006", c_name, "2026-11-27", "narrative", "previously issued $([0-9.]+) million aggregate principal amount", narrative_value(c_text, r"previously issued \$([0-9.]+) million aggregate principal amount") * Decimal("1000000"), Decimal("600000000"), Decimal("0"), "USD", "reported amount"),
+        Fact("FIN-029", "long_ridge_canam_facility_usd", "SRC-006", c_name, "2026-09-30", "narrative", "approximately $([0-9.]+) million of borrowings were outstanding under the CanAm Facility", narrative_value(c_text, r"approximately \$([0-9.]+) million of borrowings were outstanding under the CanAm Facility") * Decimal("1000000"), Decimal("115200000"), Decimal("0"), "USD", "reported approximate amount, all still outstanding after closing"),
     ]
 
 
@@ -143,7 +150,7 @@ def main() -> int:
                 "fact_id": fact.fact_id,
                 "metric": fact.metric,
                 "source_id": fact.source_id,
-                "snapshot_path": f"02-research/snapshots/{'2026-11-15' if fact.source_id == 'SRC-001' else '2026-09-20'}/{fact.filename}",
+                "snapshot_path": f"02-research/snapshots/{SNAPSHOT_DATES[fact.source_id]}/{fact.filename}",
                 "period_end": fact.period_end,
                 "extraction": fact.extraction,
                 "locator": fact.locator,

@@ -51,10 +51,10 @@ June 30 figures come from the previous 10-Q (`02-research/snapshots/2026-09-20/`
 | Illustrative rating | 3 / Watchful | 3 / Watchful | No |
 
 - **The near-term shortfall is gone on this screen, mainly because MARA borrowed.** It took $600.0 million of new bitcoin-collateralized loans in August 2026. Operations were not the source: they used $642.7 million in the nine months to September 30.
-- **The screen leaves out a large pending purchase.** MARA agreed to buy Long Ridge for an enterprise value of about $1.5 billion, including up to about $900.0 million of assumed debt. The difference is about $600 million (calculated, before price adjustments), which is more than the $502.69 million surplus. On November 9, MARA expected to close in the coming weeks. It also authorized up to $500.0 million of share repurchases.
-- **The position moved again after quarter end.** By November 9, MARA had sold 13,597 bitcoin for about $1.1 billion and used $750.0 million of that to repay its bitcoin-collateralized loans. The lenders returned the pledged bitcoin. Debt principal of $3,047.2 million less that repayment is $2,297.2 million (calculated, before any Long Ridge debt or other change).
-- **The limit could not move.** The caps and rating scores are assumed inputs, and none is calculated from MARA's balance sheet. The scores were not reassessed for this update.
-- **Not checked:** whether Long Ridge has closed, or whether the $48.1 million of notes due December 1, 2026 were repaid. Both come after the filing.
+- **The screen leaves out a large purchase that has since closed.** On November 27, 2026 MARA bought Long Ridge for about $1.5 billion, paid with cash, bitcoin sales and debt. The [closing 8-K](https://www.sec.gov/Archives/edgar/data/1507605/000095014226003169/eh260859260_8k.htm) reports $185 million of new notes and $600 million of existing notes. The rolled CanAm facility had $115.2 million outstanding at September 30. The filing does not quantify the cash contribution. On November 9, MARA also authorized up to $500.0 million of share repurchases.
+- **The position moved again after quarter end.** By November 9, MARA had sold 13,597 bitcoin for about $1.1 billion and used $750.0 million of that to repay its bitcoin-collateralized loans. The lenders returned the pledged bitcoin. Debt principal of $3,047.2 million less that repayment is $2,297.2 million (calculated). This calculation excludes Long Ridge and other subsequent changes.
+- **The limit could not move.** The caps and rating scores are assumed inputs, and none is calculated from MARA's balance sheet. The scores were rechecked on December 26, 2026 and kept, which is a model's judgment. One point worse on liquidity or on leverage gives 3.35, still 3 / Watchful. One point worse on both gives 3.60, which is 4 / Weak.
+- **Still unknown:** MARA's cash and bitcoin after the purchase, and whether the $48.1 million of notes due December 1, 2026 were repaid. The filings reviewed through the November 30 closing report do not confirm either. The SEC submissions list checked December 26 showed no later 10-Q or 8-K.
 
 ## Outputs
 
@@ -70,7 +70,7 @@ The package outputs are in `outputs/`:
 ## How it works
 
 - **Engine** (`src/credit_risk/engine.py`): standard-library Python with `Decimal` arithmetic. It reads the case inputs in `data/case/`, runs the collateral waterfall and the four caps for each scenario, and writes `artifacts/decision-record.json` and `artifacts/scenario-results.*`.
-- **Evidence**: five public sources are frozen with SHA-256 hashes under `02-research/snapshots/`. `scripts/extract_filing_facts.py` pulls the issuer facts from the filing XBRL and reconciles them to the memo values.
+- **Evidence**: six public sources are frozen with SHA-256 hashes under `02-research/snapshots/`. `scripts/extract_filing_facts.py` pulls the issuer facts from the filing XBRL and reconciles them to the memo values.
 - **Builders**: the scripts in `scripts/` and `work/` generate the registers, PDFs, decision view and review bundle from the engine output.
 - **Tests** (`tests/`): 69 unit tests. They include monotonicity checks (more stress never raises the limit) and hard-blocker checks.
 - **Validator** (`scripts/validate_package.py`): 49 checks that reconcile the engine, workbook, memos, hashes and outputs. Each check reports PASS, FAIL or SKIP.
@@ -120,9 +120,10 @@ PYTHONPATH=src python3 -m credit_risk --case-dir data/case --scenario collateral
 
 ## Sources
 
-The source register is `02-research/source-register.csv`. Four sources were retrieved on 20 Sep 2026 and frozen as HTML snapshots under `02-research/snapshots/2026-09-20/`; the MARA 10-Q was refreshed to the 30 Sep 2026 filing and frozen on 15 Nov 2026 under `02-research/snapshots/2026-11-15/`, each with a SHA-256 hash that the validator checks.
+The source register is `02-research/source-register.csv`. Four sources were retrieved on 20 Sep 2026 and frozen as HTML snapshots under `02-research/snapshots/2026-09-20/`; the MARA 10-Q was refreshed to the 30 Sep 2026 filing and frozen on 15 Nov 2026 under `02-research/snapshots/2026-11-15/`. The November 30 closing 8-K is under `02-research/snapshots/2026-12-26/`. The validator checks all six hashes.
 
 - MARA Holdings Form 10-Q for the period ended 30 September 2026 (SEC EDGAR).
+- MARA Holdings Form 8-K on the Long Ridge closing, filed 30 November 2026 (SEC EDGAR).
 - MARA Holdings Form 10-K for the year ended 31 December 2025 (SEC EDGAR).
 - Coinbase Exchange API documentation for product candles and the product book.
 - Base protocol documentation on derivation and finality.

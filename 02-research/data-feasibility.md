@@ -55,7 +55,7 @@ Base documentation distinguishes unsafe, safe, and finalized L2 states. It also 
 
 ## Frozen evidence package
 
-Four of the five cited public pages were retrieved on September 20, 2026 and preserved under `snapshots/2026-09-20/`. The September 30 Form 10-Q was retrieved on November 15, 2026 and preserved under `snapshots/2026-11-15/`. The canonical source register records each local path and SHA-256 digest. Package validation recomputes those hashes and rejects missing or modified snapshots. Live URLs remain in the register for provenance, but reproduction no longer depends on those pages remaining unchanged.
+Four of the six cited public pages were retrieved on September 20, 2026 and preserved under `snapshots/2026-09-20/`. The September 30 Form 10-Q was retrieved on November 15, 2026 and preserved under `snapshots/2026-11-15/`. The Form 8-K on the Long Ridge closing was retrieved on December 26, 2026 and preserved under `snapshots/2026-12-26/`. The canonical source register records each local path and SHA-256 digest. Package validation recomputes those hashes and rejects missing or modified snapshots. Live URLs remain in the register for provenance, but reproduction no longer depends on those pages remaining unchanged.
 
 ## Fallbacks
 
@@ -67,6 +67,7 @@ Four of the five cited public pages were retrieved on September 20, 2026 and pre
 ## Sources reviewed
 
 - [MARA September 30, 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1507605/000150760526000028/mara-20260930.htm)
+- [MARA Long Ridge closing Form 8-K](https://www.sec.gov/Archives/edgar/data/1507605/000095014226003169/eh260859260_8k.htm)
 - [MARA 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1507605/000150760526000007/mara-20251231.htm)
 - [Coinbase Exchange product candles](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles)
 - [Coinbase Exchange product book](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-book)

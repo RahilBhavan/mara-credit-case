@@ -2,7 +2,8 @@
 
 **Status:** Draft for self-review; not externally reviewed  
 **Case version:** MARA-CR-001  
-**Information date:** September 30, 2026  
+**Quarter ended** September 30, 2026. Subsequent event from the November 30 Form 8-K.
+
 **Decision:** Conditionally approve a maximum **$3.0 million** commitment, subject to the pre-funding conditions below; otherwise decline.
 
 > This is a hypothetical exercise using public issuer information. MARA is not represented as a Coinbase customer. The facility, collateral, Base location, covenants, portfolio, policy limits, and internal rating are fictional. The results below are illustrative calculations, not outputs of a completed or tested model.
@@ -35,9 +36,9 @@ The **primary repayment source is not yet established**. For this draft, it is a
 
 The after-put screen moved from a $194.79 million shortfall to a $502.69 million surplus, mainly because MARA took $600.0 million of new bitcoin-collateralized loans in August 2026. Operations used $642.7 million in the nine months to September 30, so they were not the source (SRC-001). Reported debt rose from $2.4 billion to $3.0 billion.
 
-The surplus does not settle the liquidity question. MARA has agreed to buy Long Ridge for an enterprise value of about $1.5 billion, including up to about $900.0 million of assumed debt, and on November 9 expected to close in the coming weeks (SRC-001). The difference of about $600 million (calculated, before price adjustments) exceeds the surplus. MARA also authorized up to $500.0 million of share repurchases (SRC-001). Whether Long Ridge has closed was not checked.
+The surplus does not settle the liquidity question. On November 27, 2026 MARA completed its purchase of Long Ridge for about $1.5 billion, paid with cash, bitcoin sales and debt. New and rolled notes totaled $785 million (calculated). The rolled CanAm facility had $115.2 million outstanding at September 30 (SRC-006). The filing does not quantify the cash contribution. MARA also authorized up to $500.0 million of share repurchases (SRC-001). The closing filing gives no updated cash or bitcoin balance.
 
-The $3.0 million limit, the binding collateral cap and the 3 / Watchful grade are unchanged because they rest on assumed inputs. The grade's scores were not reassessed.
+The $3.0 million limit, the binding collateral cap and the 3 / Watchful grade are unchanged because they rest on assumed inputs. The model retains the quarter-end scores as an illustrative judgment. In a sensitivity test, one point worse on either liquidity or leverage leaves the grade unchanged, and one point worse on both moves it to 4 / Weak (ASM-C004).
 
 ## Illustrative collateral waterfall
 

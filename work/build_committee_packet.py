@@ -60,7 +60,7 @@ def cover_pdf() -> bytes:
     small = ParagraphStyle("small", parent=body, fontSize=7.7, leading=10, textColor=MUTED)
     story = [
         Paragraph("MARA-CR-001", title),
-        Paragraph("Hypothetical credit committee packet | Information date: September 30, 2026", subtitle),
+        Paragraph("Hypothetical credit committee packet | Quarter ended September 30, 2026", subtitle),
     ]
     decision = Table(
         [

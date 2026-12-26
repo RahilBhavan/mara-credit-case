@@ -80,6 +80,8 @@ START_HERE_TEMPLATE = """# Start here: MARA-CR-001 reviewer package
 
 This is a hypothetical credit-risk case. MARA is not represented as a Coinbase customer. The facility, collateral, policy limits, Base route, rating, and portfolio are fictional.
 
+**Walkthrough date.** `outputs/demo.mp4` shows {demo_date} figures. Use the credit memo for September 30 balances and the November 27 Long Ridge closing.
+
 ## Recommended review path
 
 1. Open `outputs/committee-packet.pdf` for the decision, strongest opposing view, and reviewer question.
@@ -121,6 +123,7 @@ def build_start_here(readiness: dict[str, object]) -> str:
     if passed_count + outstanding_count != len(gates):
         raise ValueError("readiness contains an unsupported human-gate status")
     return START_HERE_TEMPLATE.format(
+        demo_date=json.loads((ROOT / "artifacts/demo-audit.json").read_text(encoding="utf-8"))["information_date"],
         passed_count=passed_count,
         outstanding_count=outstanding_count,
         gate_count=len(gates),

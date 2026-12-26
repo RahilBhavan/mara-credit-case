@@ -183,6 +183,7 @@ if stream_types != {"audio", "video"} or not 90 <= duration <= 180:
     raise RuntimeError(f"narrated demo verification failed: streams={sorted(stream_types)}, duration={duration}")
 AUDIT.write_text(json.dumps({
     "schema_version": "1.0", "artifact": "outputs/demo.mp4", "slide_count": len(slides),
+    "information_date": "September 30, 2026",
     "duration_seconds": round(duration, 3), "stream_types": sorted(stream_types),
     "sha256": hashlib.sha256(OUTPUT.read_bytes()).hexdigest(), "failure_count": 0,
 }, indent=2, sort_keys=True) + "\n", encoding="utf-8")

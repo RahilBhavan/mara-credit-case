@@ -72,7 +72,8 @@ def main() -> int:
         ("package metrics", [py, "scripts/build_package_metrics.py"]),
     ]
     if args.with_demo:
-        steps.append(("narrated demo", [py, "work/build_demo.py"]))
+        # Tests and readiness read the video audit. Generate it before both.
+        steps.insert(0, ("narrated demo", [py, "work/build_demo.py"]))
     steps.extend([
         ("integrity manifest", [py, "scripts/write_integrity_manifest.py"]),
         ("package validation", [py, "scripts/validate_package.py", "--write-report"]),

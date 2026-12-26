@@ -12,6 +12,9 @@ class DemoAuditTests(unittest.TestCase):
         video = ROOT / "outputs" / "demo.mp4"
         audit = json.loads((ROOT / "artifacts" / "demo-audit.json").read_text(encoding="utf-8"))
         self.assertEqual(audit["artifact"], "outputs/demo.mp4")
+        # Date visible on the first slide of the original recording.
+        if audit["sha256"] == "31ff5abff32360fd5ca8668005e21a7a5cdbca4418db2287781e4806c8439ab7":
+            self.assertEqual(audit["information_date"], "June 30, 2026")
         self.assertEqual(audit["slide_count"], 6)
         self.assertEqual(audit["stream_types"], ["audio", "video"])
         self.assertEqual(audit["failure_count"], 0)

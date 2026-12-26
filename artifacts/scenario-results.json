@@ -292,7 +292,7 @@
     "scenario_id": "base",
     "shortfall_usd": "1179400.00",
     "source_coverage_rate": "1.0",
-    "source_coverage_scope": "All 26 material public filing facts used in the model and memo map to SRC-001 or SRC-002; this rate does not measure private-diligence completeness."
+    "source_coverage_scope": "All 29 material public filing facts used in the model and memo map to SRC-001, SRC-002 or SRC-006; this rate does not measure private-diligence completeness."
   },
   {
     "available_proceeds_usd": "2759000.00",
@@ -587,7 +587,7 @@
     "scenario_id": "collateral_down_30",
     "shortfall_usd": "2291000.00",
     "source_coverage_rate": "1.0",
-    "source_coverage_scope": "All 26 material public filing facts used in the model and memo map to SRC-001 or SRC-002; this rate does not measure private-diligence completeness."
+    "source_coverage_scope": "All 29 material public filing facts used in the model and memo map to SRC-001, SRC-002 or SRC-006; this rate does not measure private-diligence completeness."
   },
   {
     "available_proceeds_usd": "1965000.00",
@@ -882,7 +882,7 @@
     "scenario_id": "collateral_down_50",
     "shortfall_usd": "3085000.00",
     "source_coverage_rate": "1.0",
-    "source_coverage_scope": "All 26 material public filing facts used in the model and memo map to SRC-001 or SRC-002; this rate does not measure private-diligence completeness."
+    "source_coverage_scope": "All 29 material public filing facts used in the model and memo map to SRC-001, SRC-002 or SRC-006; this rate does not measure private-diligence completeness."
   },
   {
     "available_proceeds_usd": "0.00",
@@ -1186,7 +1186,7 @@
     "scenario_id": "stale_price",
     "shortfall_usd": "5050000.00",
     "source_coverage_rate": "1.0",
-    "source_coverage_scope": "All 26 material public filing facts used in the model and memo map to SRC-001 or SRC-002; this rate does not measure private-diligence completeness."
+    "source_coverage_scope": "All 29 material public filing facts used in the model and memo map to SRC-001, SRC-002 or SRC-006; this rate does not measure private-diligence completeness."
   },
   {
     "available_proceeds_usd": "0.00",
@@ -1482,7 +1482,7 @@
     "scenario_id": "zero_collateral",
     "shortfall_usd": "5050000.00",
     "source_coverage_rate": "1.0",
-    "source_coverage_scope": "All 26 material public filing facts used in the model and memo map to SRC-001 or SRC-002; this rate does not measure private-diligence completeness."
+    "source_coverage_scope": "All 29 material public filing facts used in the model and memo map to SRC-001, SRC-002 or SRC-006; this rate does not measure private-diligence completeness."
   },
   {
     "available_proceeds_usd": "3830000.00",
@@ -1777,7 +1777,7 @@
     "scenario_id": "route_delay_24h",
     "shortfall_usd": "1220000.00",
     "source_coverage_rate": "1.0",
-    "source_coverage_scope": "All 26 material public filing facts used in the model and memo map to SRC-001 or SRC-002; this rate does not measure private-diligence completeness."
+    "source_coverage_scope": "All 29 material public filing facts used in the model and memo map to SRC-001, SRC-002 or SRC-006; this rate does not measure private-diligence completeness."
   },
   {
     "available_proceeds_usd": "3110000.00",
@@ -2072,7 +2072,7 @@
     "scenario_id": "canonical_withdrawal_168h",
     "shortfall_usd": "1940000.00",
     "source_coverage_rate": "1.0",
-    "source_coverage_scope": "All 26 material public filing facts used in the model and memo map to SRC-001 or SRC-002; this rate does not measure private-diligence completeness."
+    "source_coverage_scope": "All 29 material public filing facts used in the model and memo map to SRC-001, SRC-002 or SRC-006; this rate does not measure private-diligence completeness."
   },
   {
     "available_proceeds_usd": "0.00",
@@ -2373,7 +2373,7 @@
     "scenario_id": "route_failure",
     "shortfall_usd": "5050000.00",
     "source_coverage_rate": "1.0",
-    "source_coverage_scope": "All 26 material public filing facts used in the model and memo map to SRC-001 or SRC-002; this rate does not measure private-diligence completeness."
+    "source_coverage_scope": "All 29 material public filing facts used in the model and memo map to SRC-001, SRC-002 or SRC-006; this rate does not measure private-diligence completeness."
   },
   {
     "available_proceeds_usd": "0.00",
@@ -2677,7 +2677,7 @@
     "scenario_id": "missing_ownership_evidence",
     "shortfall_usd": "5050000.00",
     "source_coverage_rate": "1.0",
-    "source_coverage_scope": "All 26 material public filing facts used in the model and memo map to SRC-001 or SRC-002; this rate does not measure private-diligence completeness."
+    "source_coverage_scope": "All 29 material public filing facts used in the model and memo map to SRC-001, SRC-002 or SRC-006; this rate does not measure private-diligence completeness."
   },
   {
     "available_proceeds_usd": "3870600.00",
@@ -2973,7 +2973,7 @@
     "scenario_id": "borrower_cash_stress",
     "shortfall_usd": "1179400.00",
     "source_coverage_rate": "1.0",
-    "source_coverage_scope": "All 26 material public filing facts used in the model and memo map to SRC-001 or SRC-002; this rate does not measure private-diligence completeness."
+    "source_coverage_scope": "All 29 material public filing facts used in the model and memo map to SRC-001, SRC-002 or SRC-006; this rate does not measure private-diligence completeness."
   },
   {
     "available_proceeds_usd": "2661000.00",
@@ -3270,6 +3270,6 @@
     "scenario_id": "correlated_portfolio_stress",
     "shortfall_usd": "2389000.00",
     "source_coverage_rate": "1.0",
-    "source_coverage_scope": "All 26 material public filing facts used in the model and memo map to SRC-001 or SRC-002; this rate does not measure private-diligence completeness."
+    "source_coverage_scope": "All 29 material public filing facts used in the model and memo map to SRC-001, SRC-002 or SRC-006; this rate does not measure private-diligence completeness."
   }
 ]

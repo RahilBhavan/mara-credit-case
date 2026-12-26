@@ -6,7 +6,7 @@
 
 ## Exact inputs used
 
-Public issuer facts are listed as SRC-001 and SRC-002 in [source-register.csv](source-register.csv). The Base timing statement is SRC-005. All deal and policy inputs are ASM-C001 through ASM-C007. Do not replace an assumption with a fact in place; create a new case version.
+Public issuer facts are listed as SRC-001, SRC-002 and SRC-006 in [source-register.csv](source-register.csv). The Base timing statement is SRC-005. All deal and policy inputs are ASM-C001 through ASM-C007. Do not replace an assumption with a fact in place; create a new case version.
 
 The current hand-worked collateral case uses:
 
@@ -92,7 +92,7 @@ The resulting `workbook-audit.csv` records one row per check and the SHA-256 of 
 
 The three PDFs in `../outputs/` are built by `../work/build_pdfs.py`. The build uses ReportLab. The verification pass extracts text from every page, renders each page with Poppler, and visually checks the PNG output.
 
-The narrated, captioned walkthrough is `../outputs/demo.mp4`. Rebuild its slides, local narration assets, and video container with Python 3:
+The committed video uses June 30, 2026 figures. The builder now uses September 30 figures, so rebuilding changes the content. The narrated, captioned walkthrough is `../outputs/demo.mp4`. Rebuild its slides, local narration assets, and video container with Python 3:
 
 ```bash
 python3 work/build_demo.py
@@ -102,7 +102,7 @@ The builder uses macOS speech synthesis plus `ffmpeg` to create six narrated 108
 
 ## Evidence controls for the next version
 
-Five cited public sources are frozen: the September 30 Form 10-Q under `../02-research/snapshots/2026-11-15/`, and the other four under `../02-research/snapshots/2026-09-20/`. Their project-relative paths and SHA-256 hashes are registered in both copies of `source-register.csv`; the validator recomputes every declared hash and requires the two registers to match byte-for-byte. Keep issuer facts in separate rows from fictional terms and create a new dated snapshot rather than overwriting an existing source.
+Six cited public sources are frozen: the November 27 closing Form 8-K under `../02-research/snapshots/2026-12-26/`, the September 30 Form 10-Q under `../02-research/snapshots/2026-11-15/`, and the other four under `../02-research/snapshots/2026-09-20/`. Their project-relative paths and SHA-256 hashes are registered in both copies of `source-register.csv`; the validator recomputes every declared hash and requires the two registers to match byte-for-byte. Keep issuer facts in separate rows from fictional terms and create a new dated snapshot rather than overwriting an existing source.
 
 If market data is added, fetch BTC-USD candles in explicit non-overlapping windows of at most 300 records, record missing buckets, and retain the raw responses. A level-2 book is one point-in-time observation and must not be represented as historical executable depth. Neither market dataset is needed to reproduce the current USDC illustration.
 

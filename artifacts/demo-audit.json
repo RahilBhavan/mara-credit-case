@@ -2,6 +2,7 @@
   "artifact": "outputs/demo.mp4",
   "duration_seconds": 147.646,
   "failure_count": 0,
+  "information_date": "June 30, 2026",
   "schema_version": "1.0",
   "sha256": "31ff5abff32360fd5ca8668005e21a7a5cdbca4418db2287781e4806c8439ab7",
   "slide_count": 6,

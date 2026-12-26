@@ -39,6 +39,8 @@ class IssuerRefreshTests(unittest.TestCase):
             with self.subTest(document=name):
                 self.assertIn("13,597 bitcoin", text)
                 self.assertIn("Long Ridge", text)
+                self.assertIn("November 27, 2026", text)
+                self.assertNotIn("pending Long Ridge", text)
                 self.assertNotRegex(text, r"does not (say|state) how it was funded")
 
     def test_no_pdf_is_dated_before_the_information_it_reports(self):
