@@ -14,7 +14,7 @@ The validator currently checks:
 
 - required project directories and core planning documents;
 - source-register schema, unique IDs, evidence classes, public-versus-fictional separation, frozen snapshots, and SHA-256 integrity;
-- reconciliation of 24 filing facts against model and memo presentation values with declared rounding tolerances;
+- reconciliation of 26 filing facts against model and memo presentation values with declared rounding tolerances;
 - the generated workbook-audit suite covering formulas, case inputs, filing inputs, cached results, engine agreement, sensitivity-grid reconciliation, assumption governance, covenant-to-monitoring linkage, escalation-playbook linkage, model-risk governance, and workbook-hash freshness;
 - parseability and unique headers for project CSV files;
 - parseability of JSON files when any exist;

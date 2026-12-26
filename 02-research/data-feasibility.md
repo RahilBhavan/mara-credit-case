@@ -1,7 +1,7 @@
 # MARA case evidence is feasible with strict limits
 
 Status: cited public sources acquired and hash-frozen; market-data acquisition not run  
-Evidence review date: September 20, 2026
+Evidence review date: September 20, 2026; MARA Form 10-Q replaced November 15, 2026
 
 ## Selected public issuer
 

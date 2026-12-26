@@ -1,7 +1,7 @@
 # Artifact manifest
 
 Status: locally verified package manifest; human review gates remain governed separately  
-Updated: September 20, 2026
+Updated: December 26, 2026
 
 | Artifact | Status | Current file | Build dependency |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Updated: September 20, 2026
 | Credit model | Verified locally | `../outputs/credit-model.xlsx` | External spreadsheet-engine review remains |
 | Workbook audit | Verified locally | `workbook-audit.csv` | Formula, input, engine-output, collateral-call, control-matrix, model-risk, liquidity, rating, condition-gate, monitoring, and source-value checks tied to workbook hash; current count is generated in `package-metrics.json` |
 | Source register | Verified locally | `source-register.csv` | Five public-source snapshots frozen with registered SHA-256 hashes |
-| Issuer fact ledger | Verified locally | `issuer-fact-ledger.csv` | Twenty-four filing facts extracted and reconciled within explicit tolerances |
+| Issuer fact ledger | Verified locally | `issuer-fact-ledger.csv` | Twenty-six filing facts extracted and reconciled within explicit tolerances |
 | Liquidity analysis | Verified locally | `liquidity-analysis.csv` / `liquidity-analysis.json` | Nine-row public-data bridge with pre-put and post-put residuals and explicit forecast limitations |
 | Scenario results | Verified locally | `scenario-results.csv` | Eleven declared cases; stress inputs remain illustrative |
 | Threshold analysis | Verified locally | `threshold-analysis.csv` / `threshold-analysis.json` | Break-even price and collateral requirements hold other drivers constant |

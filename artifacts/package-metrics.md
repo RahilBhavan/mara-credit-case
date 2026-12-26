@@ -6,7 +6,7 @@ Generated from the current package artifacts. Do not edit these counts by hand.
 |---|---:|
 | Workbook sheets | 16 |
 | Workbook formulas | 265 |
-| Workbook audit checks passed | 171 / 171 |
+| Workbook audit checks passed | 189 / 189 |
 | Regression tests discovered | 69 |
 | Scenarios | 11 |
 | Registered sources | 12 |

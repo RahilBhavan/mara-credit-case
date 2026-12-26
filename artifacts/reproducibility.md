@@ -102,7 +102,7 @@ The builder uses macOS speech synthesis plus `ffmpeg` to create six narrated 108
 
 ## Evidence controls for the next version
 
-Five cited public sources are frozen under `../02-research/snapshots/2026-09-20/`. Their project-relative paths and SHA-256 hashes are registered in both copies of `source-register.csv`; the validator recomputes every declared hash and requires the two registers to match byte-for-byte. Keep issuer facts in separate rows from fictional terms and create a new dated snapshot rather than overwriting an existing source.
+Five cited public sources are frozen: the September 30 Form 10-Q under `../02-research/snapshots/2026-11-15/`, and the other four under `../02-research/snapshots/2026-09-20/`. Their project-relative paths and SHA-256 hashes are registered in both copies of `source-register.csv`; the validator recomputes every declared hash and requires the two registers to match byte-for-byte. Keep issuer facts in separate rows from fictional terms and create a new dated snapshot rather than overwriting an existing source.
 
 If market data is added, fetch BTC-USD candles in explicit non-overlapping windows of at most 300 records, record missing buckets, and retain the raw responses. A level-2 book is one point-in-time observation and must not be represented as historical executable depth. Neither market dataset is needed to reproduce the current USDC illustration.
 

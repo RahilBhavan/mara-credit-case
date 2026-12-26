@@ -50,11 +50,11 @@ June 30 figures come from the previous 10-Q (`02-research/snapshots/2026-09-20/`
 | Recommendation | $3.0M, conditional | $3.0M, conditional | No |
 | Illustrative rating | 3 / Watchful | 3 / Watchful | No |
 
-- **The near-term shortfall argument no longer holds on this screen.** The case for caution now rests on debt, operating cash use and missing private diligence.
-- **The extra cash did not come from operations.** In the nine months to September 30, operations used $642.7 million, while MARA sold about 26,984 bitcoin for $1.9 billion.
-- **The position moved again after quarter end.** By November 9, MARA had sold 13,597 bitcoin for about $1.1 billion and used $750.0 million of that to repay its bitcoin-collateralized loans. The lenders returned the pledged bitcoin. Debt principal of $3,047.2 million less that repayment is $2,297.2 million (calculated, ignoring any other change).
+- **The near-term shortfall is gone on this screen, mainly because MARA borrowed.** It took $600.0 million of new bitcoin-collateralized loans in August 2026. Operations were not the source: they used $642.7 million in the nine months to September 30.
+- **The screen leaves out a large pending purchase.** MARA agreed to buy Long Ridge for an enterprise value of about $1.5 billion, including up to about $900.0 million of assumed debt. The difference is about $600 million (calculated, before price adjustments), which is more than the $502.69 million surplus. On November 9, MARA expected to close in the coming weeks. It also authorized up to $500.0 million of share repurchases.
+- **The position moved again after quarter end.** By November 9, MARA had sold 13,597 bitcoin for about $1.1 billion and used $750.0 million of that to repay its bitcoin-collateralized loans. The lenders returned the pledged bitcoin. Debt principal of $3,047.2 million less that repayment is $2,297.2 million (calculated, before any Long Ridge debt or other change).
 - **The limit could not move.** The caps and rating scores are assumed inputs, and none is calculated from MARA's balance sheet. The scores were not reassessed for this update.
-- **Not checked:** whether the $48.1 million of notes due December 1, 2026 were repaid. That date is after the filing.
+- **Not checked:** whether Long Ridge has closed, or whether the $48.1 million of notes due December 1, 2026 were repaid. Both come after the filing.
 
 ## Outputs
 
@@ -63,7 +63,7 @@ The package outputs are in `outputs/`:
 - [Credit memo (PDF)](outputs/credit-memo.pdf): the two-page committee recommendation.
 - [Opposing memo (PDF)](outputs/opposing-memo.pdf): the strongest case against the recommendation.
 - [Committee packet (PDF)](outputs/committee-packet.pdf): the decision, thresholds, conditions, controls and model risks.
-- [Credit model workbook (XLSX)](outputs/credit-model.xlsx): 16 sheets of live formulas, audited cell by cell against the engine.
+- [Credit model workbook (XLSX)](outputs/credit-model.xlsx): 16 sheets of live formulas, with inputs and key results audited against the engine and the filing facts.
 - [Decision view (HTML)](https://mara.rahilbhavan.com/): the 11 scenarios, a collateral what-if lab, the decision surface and the condition register.
 - [Review package (ZIP)](outputs/review-package.zip): every output, a start-here guide and a SHA-256 manifest.
 
@@ -131,7 +131,7 @@ The repository license covers this project's code and writing. It does not cover
 
 ## Scope and limits
 
-- This is an independent, hypothetical case. It is not affiliated with or endorsed by MARA Holdings or Coinbase, and it does not claim that MARA is a Coinbase customer. The 10-Q does report a real loan: Coinbase Credit, Inc. lent MARA $450.0 million in August 2026, repaid after quarter end. This case has no connection to that loan.
+- This is an independent, hypothetical case. It is not affiliated with or endorsed by MARA Holdings or Coinbase, and it does not claim that MARA is a Coinbase customer. The 10-Q does report a real loan: Coinbase Credit, Inc. made MARA a $450.0 million term loan in August 2026 ($300.0 million new, $150.0 million refinanced), repaid after quarter end. This case has no connection to that loan.
 - It is not a lending recommendation. The facility, collateral, Base route, covenants, policy limits, rating and portfolio are fictional.
 - No private borrower data, facility documents, lien search, legal opinion or wallet evidence was reviewed.
 - The caps and costs are illustrative, not calibrated credit policy.

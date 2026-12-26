@@ -24,7 +24,7 @@
       "status": "VERIFIED_LOCAL"
     },
     {
-      "detail": "Workbook exists; 171/171 audit rows pass, including funding-gate and condition-register reconciliation.",
+      "detail": "Workbook exists; 189/189 audit rows pass, including funding-gate and condition-register reconciliation.",
       "evidence": [
         "outputs/credit-model.xlsx",
         "artifacts/workbook-audit.csv"

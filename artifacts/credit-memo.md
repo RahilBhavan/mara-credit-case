@@ -33,7 +33,11 @@ The **primary repayment source is not yet established**. For this draft, it is a
 
 ## What changed from the June 30 information
 
-The after-put screen moved from a $194.79 million shortfall to a $502.69 million surplus, so near-term maturities alone no longer argue against the request. The extra cash did not come from operations, which used $642.7 million in the nine months to September 30 while MARA sold about 26,984 bitcoin for $1.9 billion (SRC-001). Reported debt rose from $2.4 billion to $3.0 billion. The $3.0 million limit, the binding collateral cap and the 3 / Watchful grade are unchanged because they rest on assumed inputs. The grade's scores were not reassessed.
+The after-put screen moved from a $194.79 million shortfall to a $502.69 million surplus, mainly because MARA took $600.0 million of new bitcoin-collateralized loans in August 2026. Operations used $642.7 million in the nine months to September 30, so they were not the source (SRC-001). Reported debt rose from $2.4 billion to $3.0 billion.
+
+The surplus does not settle the liquidity question. MARA has agreed to buy Long Ridge for an enterprise value of about $1.5 billion, including up to about $900.0 million of assumed debt, and on November 9 expected to close in the coming weeks (SRC-001). The difference of about $600 million (calculated, before price adjustments) exceeds the surplus. MARA also authorized up to $500.0 million of share repurchases (SRC-001). Whether Long Ridge has closed was not checked.
+
+The $3.0 million limit, the binding collateral cap and the 3 / Watchful grade are unchanged because they rest on assumed inputs. The grade's scores were not reassessed.
 
 ## Illustrative collateral waterfall
 

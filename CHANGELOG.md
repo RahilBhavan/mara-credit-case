@@ -4,8 +4,10 @@
 
 - Issuer facts now come from the Form 10-Q for September 30, 2026. The README lists which conclusions changed.
 - The committee packet no longer prints "negative" before a positive after-put liquidity figure.
+- The workbook's period dates, source row and three saved results now match the September 30 filing, and the workbook audit checks them.
+- The memos now name the pending Long Ridge acquisition.
 - The memos now say that MARA repaid its bitcoin-collateralized loans from bitcoin sales, as Note 18 of the filing states.
-- The fact ledger grew from 13 to 24 filing facts. PDF footers show the information date.
+- The fact ledger grew from 13 to 26 filing facts. PDF footers show the information date.
 - `outputs/demo.mp4` has not been re-recorded and still shows June 30 figures.
 
 ## v1.1.0 (2026-09-23)
