@@ -25,7 +25,7 @@ class FilingEvidenceTests(unittest.TestCase):
 
     def test_all_declared_filing_reconciliations_pass(self):
         facts = extract_filing_facts.build_facts()
-        self.assertEqual(len(facts), 13)
+        self.assertEqual(len(facts), 24)
         self.assertEqual(len({fact.fact_id for fact in facts}), len(facts))
         for fact in facts:
             with self.subTest(fact_id=fact.fact_id):

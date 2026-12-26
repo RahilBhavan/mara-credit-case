@@ -30,11 +30,33 @@ The limit is the lowest of four caps, rounded down to the nearest $100,000:
 The borrower facts come from MARA's Form 10-Q for the period ended 30 September 2026 (filed 9 November 2026) (`artifacts/issuer-fact-ledger.csv`, `artifacts/liquidity-analysis.csv`):
 
 - $946.5 million of cash and cash equivalents. About 11% sits in a majority-owned subsidiary and is designated for its operations.
-- 34,012 bitcoin with a $2.8 billion fair value. 1,408 were loaned and 17,852 pledged, which leaves 14,752 unrestricted. After quarter end MARA repaid its $750.0 million of bitcoin-collateralized loans, and 17,477 pledged bitcoin were returned.
+- 34,012 bitcoin with a $2.8 billion fair value. 1,408 were loaned and 17,852 pledged, which leaves 14,752 unrestricted. After quarter end MARA sold 13,597 bitcoin and repaid its $750.0 million of bitcoin-collateralized loans, and 17,477 pledged bitcoin were returned.
 - $3.0 billion of debt. This includes $750.0 million of bitcoin-collateralized loans due August 2028 (repaid after quarter end), $48.1 million of December 2026 notes and $291.6 million of notes that holders can put in June 2027. No borrowings remained under the 2026 line of credit.
-- A static liquidity screen leaves $794.3 million after designated cash and near-term debt. If holders exercise the June 2027 put, the screen falls to $502.7 million. It does not net the $750.0 million repaid after quarter end, because the filing does not say how it was funded.
+- A static liquidity screen leaves $794.3 million after designated cash and near-term debt. If holders exercise the June 2027 put, the screen falls to $502.7 million. It leaves out the bitcoin sales and loan repayment after quarter end, described below.
 
 The case does not treat MARA's reported bitcoin as collateral for this facility.
+
+## What the September 30 filing changed
+
+June 30 figures come from the previous 10-Q (`02-research/snapshots/2026-09-20/`). September 30 figures are in `artifacts/issuer-fact-ledger.csv`.
+
+| Conclusion | June 30 | September 30 | Changed? |
+|---|---:|---:|---|
+| Liquidity screen before the June 2027 put | $96.81M | $794.29M | Yes |
+| Liquidity screen after the put | -$194.79M | $502.69M | Yes: a shortfall became a surplus |
+| Reported debt | $2.4B | $3.0B | Yes: higher |
+| Unrestricted bitcoin | 26,307 | 14,752 | Yes: lower |
+| Binding cap | Collateral, $3.05M | Collateral, $3.05M | No |
+| Recommendation | $3.0M, conditional | $3.0M, conditional | No |
+| Illustrative rating | 3 / Watchful | 3 / Watchful | No |
+
+- **The near-term shortfall argument no longer holds on this screen.** The case for caution now rests on debt, operating cash use and missing private diligence.
+- **The extra cash did not come from operations.** In the nine months to September 30, operations used $642.7 million, while MARA sold about 26,984 bitcoin for $1.9 billion.
+- **The position moved again after quarter end.** By November 9, MARA had sold 13,597 bitcoin for about $1.1 billion and used $750.0 million of that to repay its bitcoin-collateralized loans. The lenders returned the pledged bitcoin. Debt principal of $3,047.2 million less that repayment is $2,297.2 million (calculated, ignoring any other change).
+- **The limit could not move.** The caps and rating scores are assumed inputs, and none is calculated from MARA's balance sheet. The scores were not reassessed for this update.
+- **Not checked:** whether the $48.1 million of notes due December 1, 2026 were repaid. That date is after the filing.
+
+## Outputs
 
 The package outputs are in `outputs/`:
 
@@ -50,7 +72,7 @@ The package outputs are in `outputs/`:
 - **Engine** (`src/credit_risk/engine.py`): standard-library Python with `Decimal` arithmetic. It reads the case inputs in `data/case/`, runs the collateral waterfall and the four caps for each scenario, and writes `artifacts/decision-record.json` and `artifacts/scenario-results.*`.
 - **Evidence**: five public sources are frozen with SHA-256 hashes under `02-research/snapshots/`. `scripts/extract_filing_facts.py` pulls the issuer facts from the filing XBRL and reconciles them to the memo values.
 - **Builders**: the scripts in `scripts/` and `work/` generate the registers, PDFs, decision view and review bundle from the engine output.
-- **Tests** (`tests/`): 65 unit tests. They include monotonicity checks (more stress never raises the limit) and hard-blocker checks.
+- **Tests** (`tests/`): 69 unit tests. They include monotonicity checks (more stress never raises the limit) and hard-blocker checks.
 - **Validator** (`scripts/validate_package.py`): 49 checks that reconcile the engine, workbook, memos, hashes and outputs. Each check reports PASS, FAIL or SKIP.
 
 ## Run it
@@ -64,7 +86,7 @@ python3 scripts/validate_package.py
 python3 scripts/build_package.py
 ```
 
-On 22 Dec 2026 with Python 3.13, all 66 tests passed and the validator reported 49 PASS, 0 FAIL, 0 SKIP. `scripts/build_package.py` rewrites every artifact in dependency order, then runs the tests and the validator. That run also finished without errors.
+On 26 Dec 2026 with Python 3.11, all 69 tests passed and the validator reported 49 PASS, 0 FAIL, 0 SKIP. `scripts/build_package.py` rewrites every artifact in dependency order, then runs the tests and the validator. That run also finished without errors.
 
 The workbook builder is not in this repository, so `build_package.py` skips that step and keeps the committed `outputs/credit-model.xlsx`. The validator and `scripts/audit_workbook.py` check its formulas and values. The decision-view audit needs Node.js. On macOS with `ffmpeg`, add `--with-demo` to rebuild the narrated video. No step needs credentials or paid data.
 
@@ -80,7 +102,7 @@ PYTHONPATH=src python3 -m credit_risk --case-dir data/case --scenario collateral
 - `artifacts/`: generated registers, analyses, audits and reports.
 - `data/case/`: case inputs for the facility, collateral, policy, scenarios and issuer facts.
 - `docs/`: the README screenshot and the social card.
-- `outputs/`: the memos, workbook, decision view, demo video and review package.
+- `outputs/`: the memos, workbook, decision view, demo video and review package. The demo video still shows June 30 figures.
 - `scripts/`: the artifact builders, the filing-fact extractor, the audits and the validator.
 - `src/credit_risk/`: the decision engine and its command-line entry point.
 - `tests/`: the unit tests.
@@ -109,7 +131,7 @@ The repository license covers this project's code and writing. It does not cover
 
 ## Scope and limits
 
-- This is an independent, hypothetical case. It is not affiliated with or endorsed by MARA Holdings or Coinbase, and it does not claim that MARA is a Coinbase customer.
+- This is an independent, hypothetical case. It is not affiliated with or endorsed by MARA Holdings or Coinbase, and it does not claim that MARA is a Coinbase customer. The 10-Q does report a real loan: Coinbase Credit, Inc. lent MARA $450.0 million in August 2026, repaid after quarter end. This case has no connection to that loan.
 - It is not a lending recommendation. The facility, collateral, Base route, covenants, policy limits, rating and portfolio are fictional.
 - No private borrower data, facility documents, lien search, legal opinion or wallet evidence was reviewed.
 - The caps and costs are illustrative, not calibrated credit policy.

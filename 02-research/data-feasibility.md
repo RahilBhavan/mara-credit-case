@@ -11,12 +11,12 @@ MARA Holdings, Inc. is the selected case because its current SEC filings expose 
 - about 11% of cash and cash equivalents held by majority-owned Exaion and designated for its operations for the next year;
 - 34,012 bitcoin with a reported fair value of $2.8 billion at about $83,556 per bitcoin;
 - 1,408 bitcoin loaned to third parties, 17,852 pledged as collateral, and 14,752 reported as unrestricted;
-- $3.0 billion of debt, including $750.0 million of bitcoin-collateralized loans that were repaid in full after quarter end;
+- $3.0 billion of debt, including $750.0 million of bitcoin-collateralized loans that were repaid in full after quarter end from bitcoin sales;
 - no borrowings outstanding under the 2026 line of credit, $48.1 million of December 2026 notes, and $291.6 million classified current because holders can require repurchase in June 2027.
 
 These facts are enough to study financial capacity and asset availability. They are not enough to approve a real loan. The filing does not establish which assets a new lender could take, where the assets are held, whether liens exist beyond disclosed pledges, or whether a security interest would be enforceable.
 
-The December 31, 2025 Form 10-K adds an audited annual baseline. It reports $802.7 million of net cash used in operating activities and $3.6 billion of debt at year end. The June 2026 filing must control for current balances, while the annual filing supports trend and accounting analysis.
+The December 31, 2025 Form 10-K adds an audited annual baseline. It reports $802.7 million of net cash used in operating activities and $3.6 billion of debt at year end. The September 2026 filing must control for current balances, while the annual filing supports trend and accounting analysis.
 
 ## Concrete data package
 
@@ -25,7 +25,7 @@ The first build needs five small inputs:
 | Dataset | Source | Planned rows | Use | Feasibility |
 |---|---|---:|---|---|
 | Annual financials | MARA 2025 Form 10-K | 2 fiscal years plus footnotes | earnings quality, cash use, debt baseline | High |
-| Interim financials | MARA June 2026 Form 10-Q | current and prior interim periods | current liquidity and maturities | High |
+| Interim financials | MARA September 2026 Form 10-Q | current and prior interim periods | current liquidity and maturities | High |
 | BTC-USD daily candles | Coinbase Exchange public candles endpoint | 365 to 730 daily observations | transparent price-stress anchors | Medium-high |
 | One timestamped BTC-USD level-2 book snapshot | Coinbase Exchange public book endpoint | one raw response plus metadata | illustrate point-in-time executable depth | Medium |
 | Fictional case inputs | versioned CSV created by the builder | fewer than 50 rows | facility, collateral location, portfolio, policy | High |
@@ -55,7 +55,7 @@ Base documentation distinguishes unsafe, safe, and finalized L2 states. It also 
 
 ## Frozen evidence package
 
-The five cited public pages were retrieved on September 20, 2026 and preserved under `snapshots/2026-09-20/`. The canonical source register records each local path and SHA-256 digest. Package validation recomputes those hashes and rejects missing or modified snapshots. Live URLs remain in the register for provenance, but reproduction no longer depends on those pages remaining unchanged.
+Four of the five cited public pages were retrieved on September 20, 2026 and preserved under `snapshots/2026-09-20/`. The September 30 Form 10-Q was retrieved on November 15, 2026 and preserved under `snapshots/2026-11-15/`. The canonical source register records each local path and SHA-256 digest. Package validation recomputes those hashes and rejects missing or modified snapshots. Live URLs remain in the register for provenance, but reproduction no longer depends on those pages remaining unchanged.
 
 ## Fallbacks
 

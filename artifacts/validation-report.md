@@ -1,6 +1,6 @@
 # Validation report
 
-Executed: 2026-12-22
+Executed: 2026-12-26
 Reviewer: automated local validator (`scripts/validate_package.py`)
 Method: deterministic Python standard-library checks; no network access
 
@@ -13,7 +13,7 @@ Summary: 49 PASS, 0 FAIL, 0 SKIP
 | E-01 | PASS | Source register schema and evidence separation | Parsed 12 rows with unique IDs and separated fact/fiction locators. | 02-research/source-register.csv |
 | E-02 | PASS | Frozen source snapshots match registered hashes | Verified 5 immutable source snapshot(s). | 02-research/snapshots |
 | E-03 | PASS | Design and artifact source registers are identical | Registers match byte-for-byte. | artifacts/source-register.csv |
-| E-04 | PASS | Frozen filing facts reconcile to model and memo values | Reconciled 13 extracted filing facts; all model differences are within declared tolerances. | artifacts/issuer-fact-ledger.csv |
+| E-04 | PASS | Frozen filing facts reconcile to model and memo values | Reconciled 24 extracted filing facts; all model differences are within declared tolerances. | artifacts/issuer-fact-ledger.csv |
 | E-05 | PASS | Workbook audit matches the current workbook | Verified 171 passing checks against workbook SHA-256 8b079abc9e4b8374c11ca5e3aeae90fb005c0bce3248a030afac0ab34b94d44d. | artifacts/workbook-audit.csv |
 | E-06 | PASS | Package integrity manifest matches review files | Verified SHA-256 and byte length for 78 package file(s). | artifacts/package-integrity.json |
 | E-07 | PASS | Threshold analysis is internally consistent | Verified four break-even targets, the $4m concentration ceiling, and a monotonic 40-cell decision surface. | artifacts/threshold-analysis.json |
@@ -43,14 +43,14 @@ Summary: 49 PASS, 0 FAIL, 0 SKIP
 | X-24 | PASS | Narrated demo audit matches the distributed MP4 | Six-slide narrated demo is 147.646s with audio and video streams; SHA-256 matches. | artifacts/demo-audit.json |
 | X-05 | PASS | Readiness report separates local verification from human gates | CR-01 through CR-10 are locally verified; governed evidence records 0 of 3 human gates passed. | artifacts/readiness-report.json |
 | X-21 | PASS | Generated package metrics match current artifacts | Generated metrics reconcile to current workbook audit, scenarios, decision-view audit, and primary-output hashes. | artifacts/package-metrics.json |
-| O-01 | PASS | Artifact available: credit-memo.pdf | Valid non-empty PDF container (8,128 bytes). | outputs/credit-memo.pdf |
-| O-02 | PASS | Artifact available: committee-packet.pdf | Valid non-empty PDF container (26,211 bytes). | outputs/committee-packet.pdf |
-| O-03 | PASS | Artifact available: opposing-memo.pdf | Valid non-empty PDF container (3,709 bytes). | outputs/opposing-memo.pdf |
+| O-01 | PASS | Artifact available: credit-memo.pdf | Valid non-empty PDF container (8,158 bytes). | outputs/credit-memo.pdf |
+| O-02 | PASS | Artifact available: committee-packet.pdf | Valid non-empty PDF container (26,268 bytes). | outputs/committee-packet.pdf |
+| O-03 | PASS | Artifact available: opposing-memo.pdf | Valid non-empty PDF container (3,721 bytes). | outputs/opposing-memo.pdf |
 | O-04 | PASS | Artifact available: credit-model.xlsx | Valid non-empty XLSX ZIP package with 27 members. | outputs/credit-model.xlsx |
 | O-05 | PASS | Artifact available: source-register.csv | Present and non-empty. | artifacts/source-register.csv |
 | O-06 | PASS | Artifact available: scenario-results.csv | Present and non-empty. | artifacts/scenario-results.csv |
 | O-07 | PASS | Artifact available: demo.mp4 | Valid non-empty ISO media container (3,517,709 bytes). | outputs/demo.mp4 |
-| O-08 | PASS | Artifact available: reviewer-brief.pdf | Valid non-empty PDF container (3,915 bytes). | outputs/reviewer-brief.pdf |
+| O-08 | PASS | Artifact available: reviewer-brief.pdf | Valid non-empty PDF container (3,925 bytes). | outputs/reviewer-brief.pdf |
 | O-09 | PASS | Artifact available: reviewer-scorecard.pdf | Valid non-empty PDF container (9,534 bytes). | outputs/reviewer-scorecard.pdf |
 | O-10 | PASS | Artifact available: feedback-log.md | Present and non-empty. | artifacts/feedback-log.md |
 | O-11 | PASS | Artifact available: reproducibility.md | Present and non-empty. | artifacts/reproducibility.md |

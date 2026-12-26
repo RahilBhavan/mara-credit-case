@@ -1,8 +1,8 @@
 {
   "artifact_sha256": {
-    "outputs/committee-packet.pdf": "d5d7a3bec20230419a6a614e6b3ff2e4ba860c641ed736d6e7fa7774466d58f6",
+    "outputs/committee-packet.pdf": "e4f365c80e644b1b8c36aa0466c774af8ab741091b39e16a885d194dd092e0b5",
     "outputs/credit-model.xlsx": "8b079abc9e4b8374c11ca5e3aeae90fb005c0bce3248a030afac0ab34b94d44d",
-    "outputs/decision-view.html": "0ee9b0c37e3c8f8bb929c028d25e67a791a3c1470134b2a28df883c3d87e72bb",
+    "outputs/decision-view.html": "5b22aa20f306cadd865a69d624d614a873bbbfacadd32cf0b5362a79a5780b55",
     "outputs/reviewer-scorecard.pdf": "5f4c8e4c90219aa1b3d487d0366f66bf1411f8196d9a8917ffd89f3407cd3525"
   },
   "case_id": "MARA-CR-001",
@@ -36,7 +36,7 @@
     "local_criteria_count": 10,
     "local_criteria_verified": 10,
     "ready_to_share": false,
-    "regression_test_count": 66,
+    "regression_test_count": 69,
     "reviewer_scorecard_pages": 4
   },
   "schema_version": "1.0",

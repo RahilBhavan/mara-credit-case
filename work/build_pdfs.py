@@ -6,7 +6,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 import json
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
@@ -101,13 +101,18 @@ CALLOUT = ParagraphStyle(
 )
 
 
+def millions(value: str) -> str:
+    amount = (Decimal(value) / 1_000_000).quantize(Decimal("0.01"), ROUND_HALF_UP)
+    return f"{'-' if amount < 0 else ''}${abs(amount)}"
+
+
 def footer(canvas, doc):
     canvas.saveState()
     canvas.setStrokeColor(LIGHT_GRAY)
     canvas.line(0.55 * inch, 0.47 * inch, 7.95 * inch, 0.47 * inch)
     canvas.setFont("Helvetica", 7)
     canvas.setFillColor(MID_GRAY)
-    canvas.drawString(0.55 * inch, 0.30 * inch, "MARA-CR-001 | Hypothetical case | September 20, 2026")
+    canvas.drawString(0.55 * inch, 0.30 * inch, "MARA-CR-001 | Hypothetical case | Information date: September 30, 2026")
     canvas.drawRightString(7.95 * inch, 0.30 * inch, f"Page {doc.page}")
     canvas.restoreState()
 
@@ -238,7 +243,7 @@ def build_credit_memo():
         h("Credit view"),
         p("MARA reported $946.5 million of cash and cash equivalents at September 30, 2026. About 11% was held by majority-owned Exaion and designated for its operations over the following year. MARA also reported 34,012 bitcoin with a $2.8 billion fair value: 1,408 loaned, 17,852 pledged, and 14,752 described as unrestricted (SRC-001). None is assumed to secure this facility."),
         p("MARA reported $3.0 billion of debt at September 30, 2026, including $750.0 million of bitcoin-collateralized loans maturing in August 2028; it repaid all $750.0 million after quarter end. Identified near-term items were $48.1 million of December 2026 notes and $291.6 million classified current because holders can require repurchase in June 2027; no borrowings remained outstanding under the 2026 line of credit (SRC-001). The 2025 Form 10-K reported $802.7 million of net operating cash use (SRC-002)."),
-        p(f"A static public-data bridge leaves <b>${float(liquidity['residual_before_potential_put_usd']) / 1_000_000:.2f} million</b> after designated cash, the line of credit (none outstanding), and December 2026 notes. Deducting the June 2027 holder-put sensitivity leaves <b>${float(liquidity['residual_after_potential_put_usd']) / 1_000_000:.2f} million</b>. The bridge does not net the $750.0 million repaid after quarter end, because the filing does not state how it was funded. This is not a borrowing-entity forecast and does not assert that the put will be exercised."),
+        p(f"A static public-data bridge leaves <b>{millions(liquidity['residual_before_potential_put_usd'])} million</b> after designated cash, the line of credit (none outstanding), and December 2026 notes. Deducting the June 2027 holder-put sensitivity leaves <b>{millions(liquidity['residual_after_potential_put_usd'])} million</b>. The bridge leaves out events after quarter end, when MARA sold 13,597 bitcoin for about $1.1 billion and used $750.0 million of the proceeds to repay its bitcoin-collateralized loans. This is not a borrowing-entity forecast and does not assert that the put will be exercised."),
         p("The primary repayment source remains unproven. The draft assumes unrestricted operating liquidity and working-capital cash generation, not collateral liquidation. Funding requires a current cash forecast, facility purpose, legal-entity cash map, and debt-service schedule."),
         p(f"The recovery view and approval view use different exposure bases. If the full $5.0 million request were drawn, the $5.05 million exposure including accrued amount would exceed base eligible proceeds by <b>$1,179,400</b>. The recommended $3.0 million limit implies $3.05 million of pro forma exposure and <b>${cushion:,.0f} of proceeds above exposure</b>. Headroom above the {coverage}x required coverage is <b>${headroom:,.0f}</b>."),
         h("Illustrative collateral waterfall"),

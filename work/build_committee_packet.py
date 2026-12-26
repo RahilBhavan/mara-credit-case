@@ -6,7 +6,7 @@ from __future__ import annotations
 from io import BytesIO
 import hashlib
 import json
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
@@ -26,6 +26,12 @@ LINE = colors.HexColor("#D8E0E8")
 AMBER = colors.HexColor("#FFF2CC")
 PALE_RED = colors.HexColor("#FCE4D6")
 AUDIT = ROOT / "artifacts" / "committee-packet-audit.json"
+
+
+def signed_millions(value: str) -> str:
+    amount = Decimal(value)
+    millions = (abs(amount) / 1_000_000).quantize(Decimal("0.01"), ROUND_HALF_UP)
+    return f"{'negative ' if amount < 0 else ''}${millions}m"
 
 
 def cover_pdf() -> bytes:
@@ -54,7 +60,7 @@ def cover_pdf() -> bytes:
     small = ParagraphStyle("small", parent=body, fontSize=7.7, leading=10, textColor=MUTED)
     story = [
         Paragraph("MARA-CR-001", title),
-        Paragraph("Hypothetical credit committee packet | September 20, 2026", subtitle),
+        Paragraph("Hypothetical credit committee packet | Information date: September 30, 2026", subtitle),
     ]
     decision = Table(
         [
@@ -64,7 +70,7 @@ def cover_pdf() -> bytes:
             [Paragraph("Exposure views", body), Paragraph(f"Full request: $1.1794m recovery shortfall. Recommended limit: ${cushion:,.0f} of proceeds above exposure and ${headroom:,.0f} of headroom above {coverage}x coverage.", body)],
             [Paragraph("Hard-stop rule", body), Paragraph("Decline if ownership, priority, enforceable control, price freshness, or the repayment route is unavailable.", body)],
             [Paragraph("Monitoring state", body), Paragraph(f"{monitoring['summary']['pass_projection_count']} projected passes; {monitoring['summary']['pre_funding_blocked_count']} pre-funding blocker; {monitoring['summary']['not_measured_count']} private-evidence measures not measured", body)],
-            [Paragraph("Liquidity screen", body), Paragraph(f"${float(liquidity['residual_before_potential_put_usd']) / 1_000_000:.2f}m before and negative ${abs(float(liquidity['residual_after_potential_put_usd'])) / 1_000_000:.2f}m after the potential holder put; not a forecast", body)],
+            [Paragraph("Liquidity screen", body), Paragraph(f"{signed_millions(liquidity['residual_before_potential_put_usd'])} before and {signed_millions(liquidity['residual_after_potential_put_usd'])} after the potential holder put; not a forecast", body)],
         ],
         colWidths=[1.65 * inch, 5.05 * inch],
     )

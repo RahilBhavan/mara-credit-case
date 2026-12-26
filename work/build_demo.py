@@ -103,7 +103,7 @@ slides = [
             "It also reported $3.0 billion of debt and $802.7 million of 2025 operating cash use.",
             "Reported bitcoin is never treated as collateral for this fictional facility.",
         ], [("Cash", "$946.5m", NAVY), ("Debt", "$3.0bn", RED), ("2025 operating cash use", "$802.7m", RED)]),
-        "The analysis starts with the borrower, not the collateral. MARA reported four hundred twenty one point three million dollars of cash and about two point one billion dollars of bitcoin fair value. But debt was roughly two point four billion dollars, and the prior year used more than eight hundred million dollars of operating cash. Public statements cannot establish which cash belongs to the borrowing entity or which assets a lender can control.",
+        "The analysis starts with the borrower, not the collateral. MARA reported nine hundred forty six point five million dollars of cash and about two point eight billion dollars of bitcoin fair value. But debt was roughly three billion dollars, and the prior year used more than eight hundred million dollars of operating cash. Public statements cannot establish which cash belongs to the borrowing entity or which assets a lender can control.",
     ),
     (
         slide(3, "Make collateral availability explicit", "The same quoted value can produce a different credit result", [

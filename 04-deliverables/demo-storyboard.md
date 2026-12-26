@@ -5,7 +5,7 @@ Status: built and locally verified; independent presentation assessment remains 
 | Time | Screen | Spoken point | Proof on screen |
 |---|---|---|---|
 | 0:00-0:20 | Decision card | “This is a hypothetical $5 million facility using MARA public filings. My recommendation is driven by the lowest of four caps and any hard blocker.” | Hypothetical label, requested amount, recommendation, binding cap |
-| 0:20-0:50 | Obligor page | Explain primary repayment before collateral. State the current liquidity, debt, and cash-use tension without implying all assets are available. | June 2026 source rows and 2025 cash-flow row |
+| 0:20-0:50 | Obligor page | Explain primary repayment before collateral. State the current liquidity, debt, and cash-use tension without implying all assets are available. | September 2026 source rows and 2025 cash-flow row |
 | 0:50-1:20 | Collateral waterfall | Keep quoted value constant. Show which fictional lots fail ownership, lien, control, or timing tests. | Eligible quantity, stressed price, each cost, available proceeds |
 | 1:20-1:50 | Base availability switch | Change the repayment rail or earliest usable time. Show whether the collateral cap changes. | Before and after decision records; no wallet or transaction |
 | 1:50-2:15 | Portfolio view | Add two fictional exposures. Show a shared Bitcoin, custody, or route concentration cap bind. | Concentration numerator, denominator, threshold, result |
