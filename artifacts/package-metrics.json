@@ -1,8 +1,8 @@
 {
   "artifact_sha256": {
-    "outputs/committee-packet.pdf": "582a0f11d7e6bfbe4efdb36ee43078cbdab8c3a26156b0a7cb3daf35bb6c1662",
-    "outputs/credit-model.xlsx": "25b254e85e6d29daf0fbdad5002b7c6bcedf46a1d4868f14bce45f2c40080c00",
-    "outputs/decision-view.html": "3790c5833b9bbcad557626619a87c76de2f16bb4b95904d12ec3cb212fcbac7e",
+    "outputs/committee-packet.pdf": "dbc77edb6d6b4670472790cecf5f09cf4206fc81af2bcf7402f6a4aa69840c2a",
+    "outputs/credit-model.xlsx": "2c2cbc2e6a5f69d9e62d86be3bbc3074475b2476ea82543b2220a4a8dcec9c40",
+    "outputs/decision-view.html": "1dc576da3ab46f4cf218a13777838a4c4b0b0e48bce89f2a542f4f73398a5a27",
     "outputs/reviewer-scorecard.pdf": "5f4c8e4c90219aa1b3d487d0366f66bf1411f8196d9a8917ffd89f3407cd3525"
   },
   "case_id": "MARA-CR-001",
@@ -15,7 +15,7 @@
     "model_risk_count": 8,
     "monitoring_rule_count": 8,
     "scenario_count": 11,
-    "source_count": 12
+    "source_count": 13
   },
   "decision_view": {
     "collateral_call_row_count": 7,
@@ -36,13 +36,13 @@
     "local_criteria_count": 10,
     "local_criteria_verified": 10,
     "ready_to_share": false,
-    "regression_test_count": 66,
+    "regression_test_count": 69,
     "reviewer_scorecard_pages": 4
   },
   "schema_version": "1.0",
   "workbook": {
-    "audit_check_count": 171,
-    "audit_pass_count": 171,
+    "audit_check_count": 189,
+    "audit_pass_count": 189,
     "formula_count": 265,
     "sheet_count": 16
   }

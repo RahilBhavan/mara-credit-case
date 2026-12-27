@@ -1,5 +1,6 @@
 import importlib.util
 import unittest
+import json
 from pathlib import Path
 
 
@@ -18,6 +19,9 @@ class ReviewBundleTests(unittest.TestCase):
             {"id": "HG-03", "status": "PASS"},
         ]}
         guide = MODULE.build_start_here(readiness)
+        audit = json.loads((ROOT / "artifacts/demo-audit.json").read_text())
+        self.assertIn(audit["information_date"], guide)
+        self.assertIn("demo.mp4", guide)
         self.assertIn("2 of 3 human gates passed and 1 outstanding", guide)
         self.assertEqual(
             MODULE.evidence_boundary(readiness),

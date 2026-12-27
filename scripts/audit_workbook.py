@@ -10,6 +10,7 @@ import sys
 import xml.etree.ElementTree as ET
 import zipfile
 from dataclasses import dataclass
+from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
@@ -252,6 +253,32 @@ def main() -> int:
     }
     for fact_id, address in workbook_fact_cells.items():
         add_check(checks, f"W-07{fact_id[-2:]}", f"Workbook {fact_id} matches fact ledger", Decimal(ledger[fact_id]["model_or_memo_value"]), number(sheets["Financials"][address]), f"Financials!{address}")
+
+    def serial(day: str) -> Decimal:
+        return Decimal((date.fromisoformat(day) - date(1899, 12, 30)).days)
+
+    financials = sheets["Financials"]
+    for fact_id, address in workbook_fact_cells.items():
+        cell = f"G{address[1:]}"
+        add_check(checks, f"W-P{fact_id[-2:]}", f"Workbook {fact_id} period end matches fact ledger", serial(ledger[fact_id]["period_end"]), number(financials[cell]), f"Financials!{cell}")
+    model = {fact_id: Decimal(ledger[fact_id]["model_or_memo_value"]) for fact_id in workbook_fact_cells}
+    request = number(sheets["Assumptions"]["D8"])
+    calculated = {
+        "E26": model["FIN-001"] * (1 - model["FIN-002"]),
+        "E27": model["FIN-009"] + model["FIN-010"],
+        "E28": request / model["FIN-001"],
+        "E29": request / model["FIN-008"],
+    }
+    places = Decimal("0.0000000001")
+    for address, expected in calculated.items():
+        add_check(checks, f"W-F{address[1:]}", f"Financials {address} saved result matches its inputs", expected.quantize(places), number(financials[address]).quantize(places), f"Financials!{address}")
+
+    with (ROOT / "artifacts" / "source-register.csv").open(newline="", encoding="utf-8") as handle:
+        issuer_source = next(row for row in csv.DictReader(handle) if row["source_id"] == "SRC-001")
+    sources = sheets["Sources"]
+    expected_source = (issuer_source["source_url_or_assumption"], serial(issuer_source["period_end"]), serial(issuer_source["published_at"]), serial(issuer_source["retrieved_at"]))
+    actual_source = (sources["F7"].value, number(sources["G7"]), number(sources["H7"]), number(sources["I7"]))
+    add_check(checks, "W-SR01", "Workbook SRC-001 row matches source register", expected_source, actual_source, "Sources!F7:I7")
 
     liquidity = json.loads((ROOT / "artifacts/liquidity-analysis.json").read_text())
     for index, expected_row in enumerate(liquidity["rows"], start=7):

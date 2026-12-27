@@ -24,7 +24,7 @@
       "status": "VERIFIED_LOCAL"
     },
     {
-      "detail": "Workbook exists; 171/171 audit rows pass, including funding-gate and condition-register reconciliation.",
+      "detail": "Workbook exists; 189/189 audit rows pass, including funding-gate and condition-register reconciliation.",
       "evidence": [
         "outputs/credit-model.xlsx",
         "artifacts/workbook-audit.csv"
@@ -34,7 +34,7 @@
       "status": "VERIFIED_LOCAL"
     },
     {
-      "detail": "Source register contains 12 classified evidence rows.",
+      "detail": "Source register contains 13 classified evidence rows.",
       "evidence": [
         "artifacts/source-register.csv",
         "02-research/snapshots"
@@ -64,7 +64,7 @@
       "status": "VERIFIED_LOCAL"
     },
     {
-      "detail": "Narrated demo exists, its audit confirms audio and video streams within three minutes, and its deterministic source covers the required narrative beats and disclaimer.",
+      "detail": "Demo figures as of June 30, 2026. The audit checks streams and duration. Narrative checks cover the builder source and do not establish currency of the MP4.",
       "evidence": [
         "outputs/demo.mp4",
         "artifacts/demo-audit.json",
@@ -106,7 +106,7 @@
       "status": "VERIFIED_LOCAL"
     }
   ],
-  "evaluated_on": "2026-12-07",
+  "evaluated_on": "2026-12-26",
   "human_gates": [
     {
       "evidence": "Execution worksheet is available in outputs/reviewer-scorecard.pdf; governed ledger outcome is OUTSTANDING. Required evidence: Dated calculation steps, reviewer role, result, variance, conclusion, and permission to attribute the review role.",
