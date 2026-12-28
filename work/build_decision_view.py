@@ -38,12 +38,12 @@ template = r"""<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>MARA secured revolver: credit decision view</title>
-  <meta name="description" content="A $5M secured revolver request to MARA Holdings, sized from public filings: a $3.0M conditional limit, with funding blocked until diligence clears.">
+  <meta name="description" content="Hypothetical MARA revolver with fictional USDC. $3M conditional limit and $0 drawable pending nine conditions.">
   <link rel="canonical" href="https://mara.rahilbhavan.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mara.rahilbhavan.com/">
   <meta property="og:title" content="MARA secured revolver: credit decision view">
-  <meta property="og:description" content="A $5M secured revolver request to MARA Holdings, sized from public filings: a $3.0M conditional limit, with funding blocked until diligence clears.">
+  <meta property="og:description" content="Hypothetical MARA revolver with fictional USDC. $3M conditional limit and $0 drawable pending nine conditions.">
   <meta property="og:image" content="https://mara.rahilbhavan.com/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23171717'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='600' text-anchor='middle' fill='white'%3EMC%3C/text%3E%3C/svg%3E">
@@ -53,7 +53,7 @@ template = r"""<!doctype html>
 <a class="skip-link" href="#main-content">Skip to decision content</a>
 <header>
   <div class="site-nav"><a class="brand" href="#main-content" aria-label="MARA credit decision, skip to content"><span class="brand-mark" aria-hidden="true">MC</span><span>MARA <span class="brand-light">/ Credit case</span></span></a><span class="nav-context">Independent credit analysis</span><a class="nav-document" href="committee-packet.pdf">Committee packet <span aria-hidden="true">↗</span></a></div>
-  <div class="hero"><span class="hero-eyebrow">MARA-CR-001 · Decision view</span><h1>Credit decision, traced to the evidence.</h1><p>Hypothetical $5 million secured revolver, examined through its limits, collateral, conditions, and stress cases.</p><div class="hero-actions"><a class="hero-primary" href="#decisionSummary">Explore the decision <span aria-hidden="true">↗</span></a><a class="hero-secondary" href="credit-memo.pdf">Read the credit memo</a></div></div>
+  <div class="hero"><span class="hero-eyebrow">MARA-CR-001 · Decision view</span><h1>Base case · $3M conditional limit, $0 drawable.</h1><p>Nine open conditions block this hypothetical $5 million request. The 4 million USDC on Base are fictional.</p><div class="hero-actions"><a class="hero-primary" href="#decisionSummary">Explore the decision <span aria-hidden="true">↗</span></a><a class="hero-secondary" href="credit-memo.pdf">Read the credit memo</a></div></div>
 </header>
 <main id="main-content" tabindex="-1">
   <div class="boundary">MARA is not represented as a Coinbase customer. The facility, collateral, Base route, policy caps, and portfolio are fictional. This view supports an independent case study, not a real credit decision.</div>
@@ -70,7 +70,7 @@ template = r"""<!doctype html>
     <section class="card" id="decisionSummary" aria-live="polite" aria-atomic="true">
       <div class="decision"><div><span class="muted">Recommendation</span><strong id="amount"></strong><div id="decisionText" class="muted"></div></div><span id="status" class="status"></span></div>
       <div class="metrics"><div class="metric"><span>Available proceeds</span><b id="proceeds"></b></div><div class="metric"><span>Requested-draw recovery exposure</span><b id="exposure"></b></div><div class="metric"><span>Requested-draw recovery shortfall</span><b id="shortfall"></b></div><div class="metric"><span>Recommended pro forma exposure</span><b id="proFormaExposure"></b></div><div class="metric"><span>Proceeds above recommended exposure</span><b id="proFormaSurplus"></b></div><div class="metric"><span>Headroom above required coverage</span><b id="proFormaHeadroom"></b></div><div class="metric"><span>Funding gate</span><b id="fundingGate" class="gate"></b></div></div>
-      <p class="muted" id="exposureBasis"></p>
+      <p class="muted" id="exposureBasis"></p><p id="deadline"></p>
     </section>
     <section class="card">
       <h2>Scenario</h2>
@@ -97,16 +97,17 @@ template = r"""<!doctype html>
     <section class="card wide" id="collateralCallSection">
       <h2>Coverage covenant call ladder</h2>
       <p class="muted">Stress the recommended $3.0 million commitment plus accrued amount. A negative covenant headroom identifies the modeled cure needed to restore 1.25× coverage.</p>
-      <div class="metrics"><div class="metric"><span>Exact modeled breach stress</span><b id="callExactStress"></b></div><div class="metric"><span>First tested call point</span><b id="callFirstGridStress"></b></div><div class="metric"><span>Required proceeds</span><b id="callRequiredProceeds"></b></div><div class="metric"><span>Exposure including accrued</span><b id="callExposure"></b></div></div>
+      <div class="metrics"><div class="metric"><span>Approximate breach stress</span><b id="callExactStress"></b></div><div class="metric"><span>First tested call point</span><b id="callFirstGridStress"></b></div><div class="metric"><span>Required proceeds</span><b id="callRequiredProceeds"></b></div><div class="metric"><span>Exposure including accrued</span><b id="callExposure"></b></div></div>
       <div class="scenario-table"><table><caption class="sr-only">Collateral coverage stress, covenant status, cures, and compliant commitment</caption><thead><tr><th scope="col">Price stress</th><th scope="col">Available proceeds</th><th scope="col">Coverage</th><th scope="col">Status</th><th scope="col">Covenant headroom</th><th scope="col">Top-up required</th><th scope="col">Repayment required</th><th scope="col">Rounded compliant commitment</th></tr></thead><tbody id="collateralCallTable"></tbody></table></div>
       <p class="muted" id="collateralCallLimit"></p>
     </section>
     <section class="card wide" id="whatIfLab">
       <h2>Live collateral what-if lab</h2>
+      <p>Independent base sensitivity. A 24-hour delay retains the 2% discount. The minimum is 3,940,267 whole USDC. The price input uses a fraction (0.02 means 2%).</p>
       <p class="muted">Change simulated collateral and execution assumptions. The obligor, single-name, concentration, coverage, and rounding rules remain locked to the case contract.</p>
       <div class="lab-grid">
-        <label class="lab-control" for="labQuantity"><span>Accessible USDC quantity</span><output class="lab-value" id="labQuantityValue" for="labQuantity"></output><input id="labQuantity" type="range"></label>
-        <label class="lab-control" for="labStress"><span>Price decline</span><output class="lab-value" id="labStressValue" for="labStress"></output><input id="labStress" type="range"></label>
+        <label class="lab-control" for="labQuantity"><span>Accessible USDC quantity</span><output class="lab-value" id="labQuantityValue" for="labQuantity"></output><input id="labQuantity" type="number" required></label>
+        <label class="lab-control" for="labStress"><span>Price decline</span><output class="lab-value" id="labStressValue" for="labStress"></output><input id="labStress" type="number" required></label>
         <label class="lab-control" for="labDelay"><span>Additional route delay</span><output class="lab-value" id="labDelayValue" for="labDelay"></output><input id="labDelay" type="range"></label>
         <label class="lab-control" for="labExecution"><span>Execution cost</span><output class="lab-value" id="labExecutionValue" for="labExecution"></output><input id="labExecution" type="range"></label>
       </div>
@@ -279,7 +280,7 @@ const reviewerScorecard=__REVIEWER_SCORECARD__;
 const readiness=__READINESS__;
 const collateralCalls=__COLLATERAL_CALLS__;
 const labels={
- base:"Base: simulated conditions verified",
+ base:"Base: assumed collateral eligibility",
  collateral_down_30:"30% collateral price decline",
  collateral_down_50:"50% collateral price decline",
  stale_price:"Stale collateral price",
@@ -296,7 +297,7 @@ const signedMoney=v=>(Number(v)>0?"+":"")+money(v);
 const decisionLabel=value=>value==="decline"?"Decline":value==="approve_reduced"?"Conditional approval":value.replaceAll("_"," ");
 const select=document.querySelector("#scenario");
 document.querySelector("#thresholdStress").textContent=(100*Number(thresholds.max_price_decline_for_target["3000000"])).toFixed(2)+"%";
-document.querySelector("#thresholdQty").textContent=(Number(thresholds.required_collateral_quantity_for_target["3000000"])/1e6).toFixed(3)+"m USDC";
+document.querySelector("#thresholdQty").textContent=Number(thresholds.required_collateral_quantity_for_target["3000000"]).toLocaleString("en-US")+" USDC";
 document.querySelector("#thresholdCap").textContent=money(thresholds.maximum_non_collateral_limit_usd)+" ("+thresholds.maximum_non_collateral_limit_name+")";
 document.querySelector("#callExactStress").textContent=(100*Number(collateralCalls.exact_modeled_breach_price_stress_pct)).toFixed(2)+"%";
 document.querySelector("#callFirstGridStress").textContent=(100*Number(collateralCalls.first_grid_call_stress_pct)).toFixed(0)+"%";
@@ -397,7 +398,9 @@ function evaluateWhatIf(inputs){
  const executionCost=gross*executionBps/10000,delayCost=gross*delay*Number(whatIf.delay_cost_bps_per_hour)/10000;
  const available=blockers.length?0:Math.max(0,gross-executionCost-delayCost-Number(whatIf.fixed_cost_usd));
  const caps={obligor:Number(whatIf.obligor_cap_usd),collateral:Math.max(0,available/Number(whatIf.required_coverage_ratio)-Number(whatIf.accrued_amount_usd)),single_name:Number(whatIf.single_name_cap_usd),concentration:Number(whatIf.concentration_cap_usd)};
- const lowest=Object.entries(caps).sort((a,b)=>a[1]-b[1]||a[0].localeCompare(b[0]))[0];
+ let lowest=Object.entries(caps).sort((a,b)=>a[1]-b[1]||a[0].localeCompare(b[0]))[0];
+ caps.maximum_commitment=Number(whatIf.maximum_commitment_usd);
+ if(caps.maximum_commitment<lowest[1]) lowest=["maximum_commitment",caps.maximum_commitment];
  const binding=blockers.length?"hard_blocker":Number(whatIf.requested_commitment_usd)<lowest[1]?"requested":lowest[0];
  const raw=blockers.length?0:Math.min(Number(whatIf.requested_commitment_usd),...Object.values(caps));
  const increment=Number(whatIf.recommendation_increment_usd),recommended=raw===0?0:Math.floor((raw+1e-7)/increment)*increment;
@@ -405,9 +408,15 @@ function evaluateWhatIf(inputs){
  return {available_proceeds_usd:available,collateral_cap_usd:caps.collateral,recommended_amount_usd:recommended,recommended_pro_forma_exposure_usd:proForma,coverage_surplus_usd:available-proForma,covenant_headroom_usd:proForma?available-Number(whatIf.required_coverage_ratio)*proForma:null,binding_cap:binding,hard_blockers:blockers,decision:blockers.length||recommended===0?"decline":recommended>=Number(whatIf.requested_commitment_usd)?"approve":"approve_reduced"};
 }
 function renderLab(){
+ const invalid=["labQuantity","labStress"].some(id=>{const el=document.querySelector("#"+id);return el.validity && !el.validity.valid});
+ if(invalid){
+   for(const el of document.querySelectorAll("#labResult b, #whatIfLab .metric b"))el.textContent="—";
+   document.querySelector("#labDecision").textContent="Enter a whole quantity from 0 to 6,000,000 and a discount from 0 to 0.60.";
+   return;
+ }
  const inputs=labInputs(),result=evaluateWhatIf(inputs);
- document.querySelector("#labQuantityValue").textContent=(Number(inputs.quantity_usdc)/1e6).toFixed(1)+"m";
- document.querySelector("#labStressValue").textContent=(100*Number(inputs.price_stress_pct)).toFixed(0)+"%";
+ document.querySelector("#labQuantityValue").textContent=Number(inputs.quantity_usdc).toLocaleString("en-US");
+ document.querySelector("#labStressValue").textContent=(100*Number(inputs.price_stress_pct)).toFixed(6)+"%";
  document.querySelector("#labDelayValue").textContent=inputs.additional_route_delay_hours+" hours";
  document.querySelector("#labExecutionValue").textContent=inputs.execution_cost_bps+" bps";
  document.querySelector("#labRecommendation").textContent=money(result.recommended_amount_usd);document.querySelector("#labProceeds").textContent=money(result.available_proceeds_usd);document.querySelector("#labCollateralCap").textContent=money(result.collateral_cap_usd);document.querySelector("#labBinding").textContent=result.binding_cap.replaceAll("_"," ");document.querySelector("#labProForma").textContent=money(result.recommended_pro_forma_exposure_usd);document.querySelector("#labSurplus").textContent=money(result.coverage_surplus_usd);
@@ -442,7 +451,8 @@ function render(id){
  document.querySelector("#proFormaSurplus").textContent=money(r.recommended_pro_forma_coverage_surplus_usd);
  document.querySelector("#proFormaHeadroom").textContent=headroomText(r.recommended_pro_forma_covenant_headroom_usd);
  document.querySelector("#exposureBasis").textContent="Recovery exposure basis: "+r.exposure_basis+".";
- document.querySelector("#fundingGate").textContent=r.funding_gate_status.replaceAll("_"," ");
+ document.querySelector("#deadline").textContent="Synthetic cash by hour "+r.cash_deadline_hours+": "+money(r.cash_by_deadline_usd)+". Borrowing-entity repayment capacity unknown.";
+ document.querySelector("#fundingGate").textContent=money(r.drawable_usd)+" drawable · "+r.funding_gate_status.replaceAll("_"," ");
  document.querySelector("#binding").textContent=r.binding_cap.replaceAll("_"," ");
  document.querySelector("#blockers").textContent=r.hard_blockers.length?"Blocker: "+r.hard_blockers.join(", "):"No simulated hard blocker in this scenario";
  document.querySelector("#blockers").classList.toggle("clear",!r.hard_blockers.length);
@@ -467,7 +477,7 @@ function renderScenarioMatrix(){
 }
 function summary(){
  const r=scenarios.find(x=>x.scenario_id===select.value);
- return [`MARA-CR-001 — ${labels[r.scenario_id]||r.scenario_id}`,`Decision: ${r.decision}; recommended ${money(r.recommended_amount_usd)}`,`Binding constraint: ${r.binding_cap.replaceAll("_"," ")}`,`Available proceeds: ${money(r.available_proceeds_usd)}`,`Requested-draw recovery shortfall: ${money(r.shortfall_usd)}`,`Recommended pro forma exposure: ${money(r.recommended_pro_forma_exposure_usd)}; proceeds above exposure ${money(r.recommended_pro_forma_coverage_surplus_usd)}; headroom above required coverage ${headroomText(r.recommended_pro_forma_covenant_headroom_usd)}`,`Hard blockers: ${r.hard_blockers.length?r.hard_blockers.join(", "):"none in simulated case"}`,`Review status: ${r.review_status}`].join("\n");
+ return [`MARA-CR-001 — ${labels[r.scenario_id]||r.scenario_id}`,`Hypothetical USDC · drawable ${money(r.drawable_usd)} · conditional limit ${money(r.recommended_amount_usd)}`,`Binding constraint: ${r.binding_cap.replaceAll("_"," ")}`,`Available proceeds: ${money(r.available_proceeds_usd)}`,`Requested-draw recovery shortfall: ${money(r.shortfall_usd)}`,`Recommended pro forma exposure: ${money(r.recommended_pro_forma_exposure_usd)}; proceeds above exposure ${money(r.recommended_pro_forma_coverage_surplus_usd)}; headroom above required coverage ${headroomText(r.recommended_pro_forma_covenant_headroom_usd)}`,`Hard blockers: ${r.hard_blockers.length?r.hard_blockers.join(", "):"none in simulated case"}`,`Review status: ${r.review_status}`].join("\n");
 }
 async function copySummary(){
  const status=document.querySelector("#actionStatus");

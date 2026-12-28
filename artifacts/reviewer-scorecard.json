@@ -20,7 +20,7 @@
         "2% stress",
         "50 bps execution cost",
         "25 bps delay cost",
-        "$20,000 fixed cost",
+        "$20,000 fixed cost and $50,000 accrued exposure",
         "1.25x coverage"
       ],
       "review_outcome": "OUTSTANDING",

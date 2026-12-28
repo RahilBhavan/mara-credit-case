@@ -24,7 +24,7 @@
       "status": "VERIFIED_LOCAL"
     },
     {
-      "detail": "Workbook exists; 189/189 audit rows pass, including funding-gate and condition-register reconciliation.",
+      "detail": "Workbook exists; 206/206 audit rows pass, including funding-gate and condition-register reconciliation.",
       "evidence": [
         "outputs/credit-model.xlsx",
         "artifacts/workbook-audit.csv"
@@ -54,13 +54,13 @@
       "status": "VERIFIED_LOCAL"
     },
     {
-      "detail": "Validation report records method, reviewer, actual results, evidence, and explicit failure/skip semantics.",
+      "detail": "All current engine decisions must match the saved results. Release requires a subsequent full package validation.",
       "evidence": [
-        "artifacts/validation-report.md",
-        "scripts/validate_package.py"
+        "artifacts/scenario-results.json",
+        "artifacts/decision-record.json"
       ],
       "id": "CR-06",
-      "name": "Executed validation report",
+      "name": "Reproducible decisions",
       "status": "VERIFIED_LOCAL"
     },
     {
@@ -106,7 +106,7 @@
       "status": "VERIFIED_LOCAL"
     }
   ],
-  "evaluated_on": "2026-12-26",
+  "evaluated_on": "2026-12-28",
   "human_gates": [
     {
       "evidence": "Execution worksheet is available in outputs/reviewer-scorecard.pdf; governed ledger outcome is OUTSTANDING. Required evidence: Dated calculation steps, reviewer role, result, variance, conclusion, and permission to attribute the review role.",

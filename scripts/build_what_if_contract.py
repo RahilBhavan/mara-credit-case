@@ -37,6 +37,9 @@ def evaluate(contract: dict, inputs: dict) -> dict:
         "concentration": Decimal(contract["concentration_cap_usd"]),
     }
     binding = "hard_blocker" if blockers else min(caps, key=lambda name: (caps[name], name))
+    caps["maximum_commitment"] = Decimal(contract["maximum_commitment_usd"])
+    if not blockers and caps["maximum_commitment"] < caps[binding]:
+        binding = "maximum_commitment"
     if not blockers and Decimal(contract["requested_commitment_usd"]) < caps[binding]:
         binding = "requested"
     raw = ZERO if blockers else min(Decimal(contract["requested_commitment_usd"]), *caps.values())
@@ -69,6 +72,7 @@ def build() -> dict:
         "case_version": facility["case_version"],
         "evidence_class": "simulated",
         "method_limit": "Interactive sensitivity only. Results are not a credit approval, a market forecast, observed collateral, or authority to fund.",
+        "maximum_commitment_usd": policy["maximum_commitment_usd"],
         "requested_commitment_usd": facility["requested_commitment_usd"],
         "accrued_amount_usd": facility["accrued_amount_usd"],
         "required_coverage_ratio": facility["required_coverage_ratio"],
@@ -88,12 +92,14 @@ def build() -> dict:
             "controls": {"ownership": True, "first_priority": True, "legal_control": True, "route_available": True},
         },
         "bounds": {
-            "quantity_usdc": {"minimum": "0", "maximum": "6000000", "step": "100000"},
-            "price_stress_pct": {"minimum": "0", "maximum": "0.60", "step": "0.01"},
+            "quantity_usdc": {"minimum": "0", "maximum": "6000000", "step": "1"},
+            "price_stress_pct": {"minimum": "0", "maximum": "0.60", "step": "0.00000001"},
             "additional_route_delay_hours": {"minimum": "0", "maximum": "168", "step": "1"},
             "execution_cost_bps": {"minimum": "0", "maximum": "300", "step": "5"},
         },
     }
+    from credit_risk.engine import evaluate_all
+    canonical = {row["scenario_id"]:row for row in evaluate_all(CASE)}
     vectors = []
     for vector_id, changes in (
         ("base", {}),
@@ -102,7 +108,16 @@ def build() -> dict:
         ("ownership_blocker", {"controls": {**contract["defaults"]["controls"], "ownership": False}}),
     ):
         inputs = {**contract["defaults"], **changes}
-        vectors.append({"vector_id": vector_id, "inputs": inputs, "expected": evaluate(contract, inputs)})
+        expected = evaluate(contract, inputs)
+        model = canonical[{"price_down_50":"collateral_down_50", "ownership_blocker":"missing_ownership_evidence"}.get(vector_id,vector_id)]
+        for dest, key in {"available_proceeds_usd":"available_proceeds_usd",
+                          "recommended_amount_usd":"recommended_amount_usd",
+                          "binding_cap":"binding_cap", "decision":"decision",
+                          "recommended_pro_forma_exposure_usd":"recommended_pro_forma_exposure_usd",
+                          "covenant_headroom_usd":"recommended_pro_forma_covenant_headroom_usd"}.items():
+            if expected[dest] != model[key]:
+                raise ValueError(f"Scenario divergence: {vector_id} {dest}")
+        vectors.append({"vector_id":vector_id, "inputs":inputs, "expected":expected})
     contract["test_vectors"] = vectors
     return contract
 

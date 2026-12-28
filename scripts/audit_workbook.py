@@ -20,7 +20,7 @@ WORKBOOK = ROOT / "outputs" / "credit-model.xlsx"
 REPORT = ROOT / "artifacts" / "workbook-audit.csv"
 sys.path.insert(0, str(ROOT / "src"))
 
-from credit_risk.engine import evaluate_all  # noqa: E402
+from credit_risk.engine import evaluate_all, evaluate_case  # noqa: E402
 
 
 MAIN = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
@@ -81,7 +81,7 @@ def main() -> int:
     checks: list[dict[str, str]] = []
     formula_count = sum(1 for cells in sheets.values() for cell in cells.values() if cell.formula)
     add_check(checks, "W-001", "Workbook sheet set", "Assumptions,Collateral,Conditions,Control Matrix,Covenants,Escalations,Financials,Liquidity,Model Risks,Monitoring,Portfolio,Rating,Scenarios,Sensitivity,Sources,Summary", ",".join(sorted(sheets)), "xl/workbook.xml")
-    add_check(checks, "W-002", "Formula count", 265, formula_count, "xl/worksheets/*.xml")
+    add_check(checks, "W-002", "Formula count", 319, formula_count, "xl/worksheets/*.xml")
 
     rating = json.loads((ROOT / "data/case/rating.json").read_text())
     for index, expected_row in enumerate(rating["factors"], start=7):
@@ -166,7 +166,7 @@ def main() -> int:
     add_check(checks, "W-004", "Workbook condition count", len(conditions), int(number(sheets["Conditions"]["D8"])), "Conditions!D8")
     add_check(checks, "W-005", "Workbook outstanding-condition count", len(conditions), int(number(sheets["Conditions"]["D9"])), "Conditions!D9")
     add_check(checks, "W-006", "Workbook funding gate", "BLOCKED PENDING CONDITIONS", sheets["Conditions"]["D10"].value, "Conditions!D10")
-    add_check(checks, "W-007", "Workbook funding-gate formula", 'IF(D9>0,"BLOCKED PENDING CONDITIONS","CLEARED TO FUND")', sheets["Conditions"]["D10"].formula, "Conditions!D10")
+    add_check(checks, "W-007", "Workbook funding-gate formula", 'IF(OR(D9>0,Summary!D14<=0),"BLOCKED PENDING CONDITIONS","CLEARED TO FUND")', sheets["Conditions"]["D10"].formula, "Conditions!D10")
     for index, expected_row in enumerate(conditions, start=14):
         actual = "|".join([
             sheets["Conditions"][f"C{index}"].value,
@@ -201,12 +201,13 @@ def main() -> int:
         "D13": base["caps_usd"]["concentration"], "D14": base["recommended_amount_usd"],
         "D18": base["available_proceeds_usd"], "D19": base["available_proceeds_usd"],
         "D20": base["exposure_usd"], "D21": base["shortfall_usd"],
+        "D24": base["drawable_usd"], "D25": base["recommended_pro_forma_covenant_headroom_usd"],
         "D22": base["recommended_pro_forma_exposure_usd"],
         "D23": base["recommended_pro_forma_coverage_surplus_usd"],
     }
     for index, (address, expected) in enumerate(summary_expected.items(), 30):
         add_check(checks, f"W-{index:03d}", f"Summary {address} matches engine base case", Decimal(expected), number(sheets["Summary"][address]), f"Summary!{address}")
-    add_check(checks, "W-040", "Summary binding formula", 'IF(D9="YES",0,FLOOR(MIN(D8,D10:D13),\'Assumptions\'!D14))', sheets["Summary"]["D14"].formula, "Summary!D14")
+    add_check(checks, "W-040", "Summary binding formula", 'IF(D9="YES",0,FLOOR(MIN(D8,D10:D13,Assumptions!D33),Assumptions!D14))', sheets["Summary"]["D14"].formula, "Summary!D14")
 
     collateral_calls = json.loads((ROOT / "artifacts/collateral-call-ladder.json").read_text())
     for row_number, expected_row in enumerate(collateral_calls["rows"], start=38):
@@ -229,12 +230,16 @@ def main() -> int:
         add_check(checks, f"W-CC{row_number - 37:02d}", f"Collateral-call row {row_number - 37} matches governed ladder", expected, actual, f"Collateral!C{row_number}:L{row_number}")
     add_check(checks, "W-CC08", "Exact modeled breach stress", Decimal(collateral_calls["exact_modeled_breach_price_stress_pct"]), number(sheets["Collateral"]["D46"]), "Collateral!D46")
 
-    scenario_rows = {"base": 7, "collateral_down_30": 8, "route_delay_24h": 9, "route_failure": 10}
+    add_check(checks, "W-JOINT", "Joint conditional limit",
+              Decimal(evaluate_case(ROOT / "data/case", "correlated_portfolio_stress")["recommended_amount_usd"]),
+              number(sheets["Scenarios"]["P12"]), "Scenarios!P12")
+    scenario_rows = {"base": 7, "collateral_down_30": 8, "route_delay_24h": 9, "route_failure": 10, "missing_ownership_evidence": 11, "correlated_portfolio_stress": 12}
     for scenario in evaluate_all(ROOT / "data" / "case"):
         if scenario["scenario_id"] not in scenario_rows:
             continue
         row = scenario_rows[scenario["scenario_id"]]
         expected_values = {
+            f"P{row}": scenario["recommended_amount_usd"],
             f"K{row}": scenario["available_proceeds_usd"],
             f"L{row}": scenario["caps_usd"]["collateral"],
             f"M{row}": scenario["exposure_usd"],
@@ -305,7 +310,7 @@ def main() -> int:
         workbook_hash = hashlib.sha256(WORKBOOK.read_bytes()).hexdigest()
         for row in checks:
             row["workbook_sha256"] = workbook_hash
-        writer = csv.DictWriter(handle, fieldnames=["check_id", "status", "check", "expected", "actual", "evidence", "workbook_sha256"])
+        writer = csv.DictWriter(handle, lineterminator="\n", fieldnames=["check_id", "status", "check", "expected", "actual", "evidence", "workbook_sha256"])
         writer.writeheader()
         writer.writerows(checks)
     failures = [row for row in checks if row["status"] == "FAIL"]

@@ -6,7 +6,7 @@ from __future__ import annotations
 import csv
 import json
 import sys
-from decimal import Decimal, ROUND_DOWN, ROUND_HALF_UP
+from decimal import Decimal, ROUND_DOWN, ROUND_HALF_UP, ROUND_CEILING
 from pathlib import Path
 
 
@@ -51,10 +51,11 @@ def analyze() -> dict:
         max_decline = ONE - (required_proceeds + fixed_cost) / (quantity * price * post_cost_factor)
         required_quantity = (required_proceeds + fixed_cost) / base_unit_proceeds
         key = str(int(target))
-        max_price_declines[key] = str(max(ZERO, min(ONE, max_decline)).quantize(Decimal("0.000001"), rounding=ROUND_HALF_UP))
-        required_quantities[key] = str(required_quantity.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+        max_price_declines[key] = None if max_decline < ZERO else str(max_decline.quantize(Decimal("0.00000001"), rounding=ROUND_DOWN))
+        required_quantities[key] = str(required_quantity.quantize(ONE, rounding=ROUND_CEILING))
 
     non_collateral_caps = {name: Decimal(value) for name, value in base["caps_usd"].items() if name != "collateral"}
+    non_collateral_caps["maximum_commitment"] = Decimal(policy["maximum_commitment_usd"])
     limiting_name = min(non_collateral_caps, key=lambda name: (non_collateral_caps[name], name))
     max_non_collateral_limit = non_collateral_caps[limiting_name]
     requested = Decimal(facility["requested_commitment_usd"])
@@ -85,6 +86,9 @@ def analyze() -> dict:
         "base_recommendation_usd": base["recommended_amount_usd"],
         "base_available_proceeds_usd": base["available_proceeds_usd"],
         "post_cost_factor_before_price_stress": str(post_cost_factor),
+        "target_status": {k: ("policy blocked" if Decimal(k) > max_non_collateral_limit
+                              else "more collateral needed even at par" if v is None else "feasible")
+                          for k,v in max_price_declines.items()},
         "max_price_decline_for_target": max_price_declines,
         "required_collateral_quantity_for_target": required_quantities,
         "maximum_non_collateral_limit_usd": str(max_non_collateral_limit.quantize(Decimal("0.01"))),
@@ -106,10 +110,10 @@ def main() -> int:
     json_path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     rows = []
     for target, value in result["max_price_decline_for_target"].items():
-        rows.append({"metric": "max_price_decline", "target_recommendation_usd": target, "value": value, "unit": "ratio", "collateral_quantity_usdc": "", "price_stress_pct": "", "binding_cap": ""})
+        rows.append({"metric": "max_price_decline", "target_recommendation_usd": target, "value": value, "unit": "ratio", "collateral_quantity_usdc": "", "price_stress_pct": "", "target_status": result["target_status"][target]})
     for target, value in result["required_collateral_quantity_for_target"].items():
-        rows.append({"metric": "required_collateral_quantity", "target_recommendation_usd": target, "value": value, "unit": "USDC", "collateral_quantity_usdc": "", "price_stress_pct": "", "binding_cap": ""})
-    rows.append({"metric": "maximum_non_collateral_limit", "target_recommendation_usd": "", "value": result["maximum_non_collateral_limit_usd"], "unit": "USD", "collateral_quantity_usdc": "", "price_stress_pct": "", "binding_cap": ""})
+        rows.append({"metric": "required_collateral_quantity", "target_recommendation_usd": target, "value": value, "unit": "USDC", "collateral_quantity_usdc": "", "price_stress_pct": "", "target_status": result["target_status"][target]})
+    rows.append({"metric": "maximum_non_collateral_limit", "target_recommendation_usd": "", "value": result["maximum_non_collateral_limit_usd"], "unit": "USD", "collateral_quantity_usdc": "", "price_stress_pct": "", "binding_cap": result["maximum_non_collateral_limit_name"]})
     for row in result["decision_surface"]["cells"]:
         rows.append({
             "metric": "decision_surface_recommendation", "target_recommendation_usd": "",
@@ -118,7 +122,7 @@ def main() -> int:
             "price_stress_pct": row["price_stress_pct"], "binding_cap": row["binding_cap"],
         })
     with csv_path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=["metric", "target_recommendation_usd", "value", "unit", "collateral_quantity_usdc", "price_stress_pct", "binding_cap"])
+        writer = csv.DictWriter(handle, lineterminator="\n", fieldnames=["metric", "target_recommendation_usd", "value", "unit", "collateral_quantity_usdc", "price_stress_pct", "binding_cap", "target_status"])
         writer.writeheader()
         writer.writerows(rows)
     print(f"Threshold analysis: {len(rows)} metrics -> {json_path.relative_to(ROOT)}, {csv_path.relative_to(ROOT)}")

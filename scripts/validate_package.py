@@ -299,10 +299,12 @@ def check_threshold_analysis() -> list[Result]:
     path = ROOT / "artifacts" / "threshold-analysis.json"
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
-        declines = {key: decimal(value) for key, value in payload["max_price_decline_for_target"].items()}
+        declines = {key: decimal(value) if value is not None else Decimal("-1") for key, value in payload["max_price_decline_for_target"].items()}
         quantities = {key: decimal(value) for key, value in payload["required_collateral_quantity_for_target"].items()}
         required_targets = {"2000000", "3000000", "4000000", "5000000"}
         problems = []
+        if payload.get("target_status", {}).get("5000000") != "policy blocked" or declines.get("4000000") != -1:
+            problems.append("infeasible target displayed as achievable")
         if set(declines) != required_targets or set(quantities) != required_targets:
             problems.append("target set is incomplete")
         ordered = ["2000000", "3000000", "4000000", "5000000"]
@@ -336,7 +338,14 @@ def check_threshold_analysis() -> list[Result]:
 
 def check_machine_readable_files() -> list[Result]:
     results: list[Result] = []
-    csv_paths = sorted(path for path in ROOT.rglob("*.csv") if "prior-plans" not in path.parts)
+    # Keep local environments and previously rendered sites out of validation.
+    import os
+    excluded = {".git", ".venv", "venv", "node_modules", "research-dist", "published", "_site", "browser-evidence"}
+    paths = []
+    for parent, dirs, names in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in excluded]
+        paths.extend(Path(parent) / name for name in names if name.endswith((".csv", ".json")))
+    csv_paths = sorted(path for path in paths if path.suffix == ".csv" and "prior-plans" not in path.parts)
     csv_failures = []
     for path in csv_paths:
         try:
@@ -347,7 +356,7 @@ def check_machine_readable_files() -> list[Result]:
             csv_failures.append(f"{path.relative_to(ROOT)}: {exc}")
     results.append(result("D-01", "FAIL" if csv_failures else "PASS", "Project CSV files parse with unique headers",
                           "; ".join(csv_failures) if csv_failures else f"Parsed {len(csv_paths)} CSV file(s).", ROOT))
-    json_paths = sorted(ROOT.rglob("*.json"))
+    json_paths = sorted(path for path in paths if path.suffix == ".json")
     json_failures = []
     for path in json_paths:
         try:
@@ -467,6 +476,8 @@ def check_decision_record() -> list[Result]:
             problems.append("lot proceeds do not sum to total available proceeds")
         condition_ids = {row.get("condition_id") for row in payload.get("condition_register", [])}
         outstanding = set(payload.get("outstanding_blocking_conditions", []))
+        if payload.get("drawable_usd") != "0.00" or outstanding != condition_ids:
+            problems.append("base case requires zero drawable and all nine conditions open")
         if len(condition_ids) != 9 or None in condition_ids:
             problems.append("condition register does not contain nine unique IDs")
         if payload.get("decision") != "decline" and outstanding and payload.get("funding_gate_status") != "blocked_pending_conditions":
@@ -717,7 +728,7 @@ def check_scenario_attribution() -> list[Result]:
             problems.append("attribution does not cover all eleven engine scenarios")
         if {row.get("severity_rank") for row in rows} != set(range(1, 12)):
             problems.append("severity ranks are not unique and complete")
-        expected_summary = {"scenario_count": 11, "same_limit_count": 2, "reduced_limit_count": 5, "decline_count": 4, "hard_blocker_scenario_count": 3, "maximum_recommendation_loss_usd": "3000000.00"}
+        expected_summary = {"scenario_count": 11, "same_limit_count": 1, "reduced_limit_count": 6, "decline_count": 4, "hard_blocker_scenario_count": 3, "maximum_recommendation_loss_usd": "3000000.00"}
         if payload.get("summary") != expected_summary:
             problems.append(f"attribution summary differs: {payload.get('summary')}")
         if any(not row.get("primary_driver") or not row.get("resolution_evidence") for row in rows):
@@ -1083,7 +1094,7 @@ def check_outputs() -> list[Result]:
                     "lineageTable", "lineageLimit", "Decision lineage", "Committee claim",
                     "diligenceTable", "diligenceLimit", "Diligence execution plan", "Affected claims",
                     "assumptionTable", "assumptionLimit", "Assumption governance", "Challenge trigger",
-                    "collateralCallSection", "collateralCallTable", "Coverage covenant call ladder", "Exact modeled breach stress",
+                    "collateralCallSection", "collateralCallTable", "Coverage covenant call ladder", "Approximate breach stress",
                     "controlMatrixSection", "controlMatrixTable", "End-to-end control matrix", "Controls with outstanding conditions",
                     "readinessSection", "humanGateTable", "Review readiness and human gates", "reviewer-scorecard.pdf",
                 )
@@ -1284,14 +1295,21 @@ def render(results: list[Result]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--receipt",type=Path)
     parser.add_argument("--write-report", action="store_true", help="write artifacts/validation-report.md")
     args = parser.parse_args()
     results = check_structure() + check_source_register() + check_fact_ledger() + check_workbook_audit() + check_integrity_manifest() + check_threshold_analysis() + check_machine_readable_files() + check_cross_artifact_consistency() + check_decision_record() + check_condition_register() + check_covenant_plan() + check_escalation_playbook() + check_what_if_contract() + check_scenario_attribution() + check_decision_lineage() + check_diligence_plan() + check_assumption_register() + check_model_risk_register() + check_reviewer_evidence_ledger() + check_collateral_call_ladder() + check_committee_packet_audit() + check_control_matrix() + check_reviewer_scorecard() + check_rating_analysis() + check_monitoring_plan() + check_liquidity_analysis() + check_reviewer_brief_contract() + check_demo_audit() + check_readiness_report() + check_package_metrics() + check_outputs() + check_labels() + check_scenarios()
     report = render(results)
     if args.write_report:
         (ROOT / "artifacts/validation-report.md").write_text(report, encoding="utf-8")
+    if args.receipt:
+        args.receipt.write_text(json.dumps({
+            "results":{item.check_id:item.status for item in results},
+            "package_sha256":hashlib.sha256((ROOT/"artifacts/package-integrity.json").read_bytes()).hexdigest(),
+            "status":"pass" if results and all(r.status=="PASS" for r in results) else "blocked"
+        },indent=2)+"\n")
     sys.stdout.write(report)
-    return 1 if any(item.status == "FAIL" for item in results) else 0
+    return 1 if any(item.status != "PASS" for item in results) else 0
 
 
 if __name__ == "__main__":

@@ -25,3 +25,4 @@ venv/
 _site/
 .vercel
 .env*
+/research-dist/

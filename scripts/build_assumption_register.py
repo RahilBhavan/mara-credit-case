@@ -51,7 +51,7 @@ def main() -> int:
     JSON_OUTPUT.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     fields = ["assumption_id", "assumption", "evidence_class", "materiality", "validation_status", "owner_role", "workbook_inputs", "source_claim", "validation_method", "challenge_trigger", "downstream_lineage_nodes"]
     with CSV_OUTPUT.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer = csv.DictWriter(handle, lineterminator="\n", fieldnames=fields)
         writer.writeheader()
         for row in payload["assumptions"]:
             writer.writerow({field: "|".join(row[field]) if field == "downstream_lineage_nodes" else row[field] for field in fields})

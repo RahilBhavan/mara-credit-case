@@ -90,7 +90,7 @@
       "workbook_inputs": "Assumptions!D32"
     },
     {
-      "assumption": "Illustrative shared-risk concentration capacity",
+      "assumption": "Illustrative USDC concentration capacity",
       "assumption_id": "ASM-C006",
       "challenge_trigger": "Portfolio composition, aggregation taxonomy, concentration threshold, or proposed exposure changes.",
       "downstream_lineage_nodes": [
@@ -101,10 +101,10 @@
       "evidence_class": "assumed",
       "materiality": "high",
       "owner_role": "Portfolio risk",
-      "source_claim": "$4m shared-route concentration cap",
-      "validation_method": "Reconcile asset, sector, custody, and route aggregation to current portfolio reports and policy.",
+      "source_claim": "$4m USDC exposure concentration cap",
+      "validation_method": "Verify funded USDC share. Assess custody, sector and route separately.",
       "validation_status": "unvalidated",
-      "workbook_inputs": "Assumptions!D34:D35"
+      "workbook_inputs": "Assumptions!D34 and Portfolio!D7:D9"
     },
     {
       "assumption": "Ownership, priority, control, custody, and route requirements",

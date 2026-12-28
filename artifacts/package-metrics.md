@@ -5,9 +5,9 @@ Generated from the current package artifacts. Do not edit these counts by hand.
 | Surface | Current measure |
 |---|---:|
 | Workbook sheets | 16 |
-| Workbook formulas | 265 |
-| Workbook audit checks passed | 189 / 189 |
-| Regression tests discovered | 69 |
+| Workbook formulas | 319 |
+| Workbook audit checks passed | 206 / 206 |
+| Regression tests discovered | 79 |
 | Scenarios | 11 |
 | Registered sources | 13 |
 | Blocking conditions | 9 |

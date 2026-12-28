@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## v1.2.0 · Private candidate · 2026-12-28
+
+- Hold the 2% discount constant during delay stress. The 24-hour case now gives $2.9M and $0 bank cash by hour 24. Keep the at-par sensitivity separate.
+- Require 3,940,267 whole USDC at the base price and costs. Disclose infeasible targets.
+- Separate current balance from full-request recovery. Enforce the maximum commitment, dated evidence and the USDC portfolio rule in the workbook and engine.
+- Add the independent research page, tagged memo, sale comparison, repayment template and cross-browser checks. Borrower repayment capacity remains unknown. External review is pending.
+
+## Earlier changes
 
 - Issuer facts now come from the Form 10-Q for September 30, 2026. The README lists which conclusions changed.
 - The committee packet no longer prints "negative" before a positive after-put liquidity figure.

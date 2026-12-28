@@ -107,7 +107,7 @@ def main() -> int:
     payload = {
         "schema_version": "1.0",
         "case_id": "MARA-CR-001",
-        "case_version": "1.1.0",
+        "case_version": json.loads((ROOT/"data/case/facility.json").read_text())["case_version"],
         "hash_algorithm": "sha256",
         "files": {
             name: {"bytes": (ROOT / name).stat().st_size, "sha256": digest(ROOT / name)}

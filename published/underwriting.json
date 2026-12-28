@@ -1,0 +1,119 @@
+{
+  "basis": "Synthetic sensitivities. Whole USDC sale at the base stressed price and costs. No live bid.",
+  "repayment_status": "unknown",
+  "cash_low_13_weeks_usd": null,
+  "month_12_cash_after_bullet_usd": null,
+  "missing": [
+    "borrowing-entity cash map",
+    "weekly flows",
+    "debt service",
+    "pricing and utilization",
+    "executable depth",
+    "bank receipt"
+  ],
+  "sale_quantity_usdc": 3104920,
+  "unpledged_after_sale_usdc": 895080,
+  "deadline_hours": "24",
+  "cases": {
+    "base": {
+      "recommended_amount_usd": "3000000.00",
+      "binding_cap": "collateral",
+      "available_proceeds_usd": "3870600.00",
+      "cash_by_deadline_usd": "3870600.00",
+      "full_request_gap_at_deadline_usd": "1179400.00",
+      "scenario_drivers": {
+        "additional_route_delay_hours": "0",
+        "delayed_route": "base_to_bank",
+        "extra_execution_cost_bps": "0",
+        "price_shock_pct": "0.02",
+        "unavailable_routes": []
+      }
+    },
+    "delay_11h": {
+      "recommended_amount_usd": "3000000.00",
+      "binding_cap": "collateral",
+      "available_proceeds_usd": "3816700.00",
+      "cash_by_deadline_usd": "3816700.00",
+      "full_request_gap_at_deadline_usd": "1233300.00",
+      "scenario_drivers": {
+        "additional_route_delay_hours": "11",
+        "delayed_route": "base_to_bank",
+        "extra_execution_cost_bps": "0",
+        "price_shock_pct": "0.02",
+        "unavailable_routes": []
+      }
+    },
+    "delay_12h": {
+      "recommended_amount_usd": "2900000.00",
+      "binding_cap": "collateral",
+      "available_proceeds_usd": "3811800.00",
+      "cash_by_deadline_usd": "3811800.00",
+      "full_request_gap_at_deadline_usd": "1238200.00",
+      "scenario_drivers": {
+        "additional_route_delay_hours": "12",
+        "delayed_route": "base_to_bank",
+        "extra_execution_cost_bps": "0",
+        "price_shock_pct": "0.02",
+        "unavailable_routes": []
+      }
+    },
+    "delay_24h": {
+      "recommended_amount_usd": "2900000.00",
+      "binding_cap": "collateral",
+      "available_proceeds_usd": "3753000.00",
+      "cash_by_deadline_usd": "0.00",
+      "full_request_gap_at_deadline_usd": "5050000.00",
+      "scenario_drivers": {
+        "additional_route_delay_hours": "24",
+        "delayed_route": "base_to_bank",
+        "extra_execution_cost_bps": "0",
+        "price_shock_pct": "0.02",
+        "unavailable_routes": []
+      }
+    },
+    "at_par_delay_24h": {
+      "recommended_amount_usd": "3000000.00",
+      "binding_cap": "collateral",
+      "available_proceeds_usd": "3830000.00",
+      "cash_by_deadline_usd": "0.00",
+      "full_request_gap_at_deadline_usd": "5050000.00",
+      "scenario_drivers": {
+        "additional_route_delay_hours": "24",
+        "delayed_route": "base_to_bank",
+        "extra_execution_cost_bps": "0",
+        "price_shock_pct": "0",
+        "unavailable_routes": []
+      }
+    },
+    "depth_75pct": {
+      "recommended_amount_usd": "2200000.00",
+      "binding_cap": "collateral",
+      "available_proceeds_usd": "2897950.00",
+      "cash_by_deadline_usd": "2897950.00",
+      "full_request_gap_at_deadline_usd": "2152050.00",
+      "scenario_drivers": {
+        "accessible_quantity_pct": "0.75",
+        "additional_route_delay_hours": "0",
+        "delayed_route": "base_to_bank",
+        "extra_execution_cost_bps": "0",
+        "price_shock_pct": "0.02",
+        "unavailable_routes": []
+      }
+    },
+    "joint_without_concentration_override": {
+      "recommended_amount_usd": "2000000.00",
+      "binding_cap": "obligor",
+      "available_proceeds_usd": "2661000.00",
+      "cash_by_deadline_usd": "0.00",
+      "full_request_gap_at_deadline_usd": "5050000.00",
+      "scenario_drivers": {
+        "additional_route_delay_hours": "24",
+        "delayed_route": "base_to_bank",
+        "extra_execution_cost_bps": "50",
+        "obligor_cap_usd_override": "2000000",
+        "price_shock_pct": "0.30",
+        "unavailable_routes": []
+      }
+    }
+  }
+}

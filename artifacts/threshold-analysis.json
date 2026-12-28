@@ -2,7 +2,7 @@
   "base_available_proceeds_usd": "3870600.00",
   "base_recommendation_usd": "3000000.00",
   "case_id": "MARA-CR-001",
-  "case_version": "1.1.0",
+  "case_version": "1.2.0",
   "decision_surface": {
     "cells": [
       {
@@ -347,18 +347,24 @@
   "full_request_feasible_under_current_caps": false,
   "interpretation": "Thresholds hold execution, delay, fixed cost, coverage, and all non-target drivers constant. They are sensitivities, not forecasts.",
   "max_price_decline_for_target": {
-    "2000000": "0.349496",
-    "3000000": "0.034635",
-    "4000000": "0.000000",
-    "5000000": "0.000000"
+    "2000000": "0.34949622",
+    "3000000": "0.03463476",
+    "4000000": null,
+    "5000000": null
   },
   "maximum_non_collateral_limit_name": "concentration",
   "maximum_non_collateral_limit_usd": "4000000.00",
   "post_cost_factor_before_price_stress": "0.9925",
   "required_collateral_quantity_for_target": {
-    "2000000": "2655117.46",
-    "3000000": "3940266.28",
-    "4000000": "5225415.10",
-    "5000000": "6510563.92"
+    "2000000": "2655118",
+    "3000000": "3940267",
+    "4000000": "5225416",
+    "5000000": "6510564"
+  },
+  "target_status": {
+    "2000000": "feasible",
+    "3000000": "feasible",
+    "4000000": "more collateral needed even at par",
+    "5000000": "policy blocked"
   }
 }

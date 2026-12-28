@@ -31,16 +31,14 @@ class EngineTests(unittest.TestCase):
             Decimal(base["available_proceeds_usd"]),
         )
 
-    def test_higher_funded_exposure_cannot_reduce_shortfall(self):
+    def test_funded_balance_above_request_fails(self):
         base = evaluate_case(CASE_DIR)
         root = self._modified_case(
             "facility.json",
             lambda facility: facility.update({"funded_exposure_usd": "7000000"}),
         )
-        increased = evaluate_case(root)
-        self.assertGreaterEqual(
-            Decimal(increased["shortfall_usd"]), Decimal(base["shortfall_usd"])
-        )
+        with self.assertRaisesRegex(ValueError, "Funded balance"):
+            evaluate_case(root)
 
     def test_unknown_enforceability_blocks_and_grants_no_credit(self):
         root = self._modified_case(
@@ -129,11 +127,56 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(len(result["outstanding_blocking_conditions"]), 9)
         root = self._modified_case(
             "conditions.json",
-            lambda rows: [row.update({"evidence_status": "verified"}) for row in rows],
+            lambda rows: [row.update({"evidence_status": "verified", "expires_on": "2099-01-01"}) for row in rows],
         )
+        self.assertEqual(evaluate_case(root)["drawable_usd"], "0.00")
+        conditions = json.loads((root/"conditions.json").read_text())
+        for row in conditions:
+            row.update(document_id="SIM-"+row["condition_id"], verifier="SIM-TEST",
+                       lot_id="SIM-USDC-BASE-01", account="SIM-CUSTODY-01")
+        (root/"conditions.json").write_text(json.dumps(conditions))
+        lots = json.loads((root/"collateral.json").read_text())
+        for day, account in [("2026-12-27","SIM-CUSTODY-01"), ("2026-12-28","SIM-WRONG")]:
+            lots[0].update(quote_date=day, quote_reference="SIM-PRICE", account=account)
+            (root/"collateral.json").write_text(json.dumps(lots))
+            self.assertEqual(evaluate_case(root)["drawable_usd"], "0.00")
+        lots[0]["account"]="SIM-CUSTODY-01"
+        (root/"collateral.json").write_text(json.dumps(lots))
         cleared = evaluate_case(root, "base")
         self.assertEqual(cleared["funding_gate_status"], "cleared_to_fund")
         self.assertEqual(cleared["outstanding_blocking_conditions"], [])
+
+        self.assertEqual(cleared["drawable_usd"], "3000000.00")
+        self.assertEqual(evaluate_case(root, "route_failure")["drawable_usd"], "0.00")
+
+    def test_each_hard_condition_fails_closed(self):
+        from datetime import date
+        from credit_risk.engine import funding_blockers
+        rows = json.loads((CASE_DIR / "conditions.json").read_text())
+        for row in rows:
+            row.update(evidence_status="verified", expires_on="2027-01-01")
+        today = date(2026, 12, 28)
+        self.assertFalse(funding_blockers(rows, today))
+        for i, row in enumerate(rows):
+            others = rows[:i] + rows[i+1:]
+            for change in (None, {"blocking": False}, {"evidence_status": "outstanding"},
+                           {"expires_on": None}, {"expires_on": "invalid"},
+                           {"expires_on": "2026-12-27"}, {"expires_on": "2026-12-28"}):
+                with self.subTest(condition=row["condition_id"], change=change):
+                    trial = others if change is None else others + [row | change]
+                    self.assertEqual(funding_blockers(trial, today), [row["condition_id"]])
+            self.assertTrue(funding_blockers(rows + [row], today))
+
+    def test_headroom_and_joint_stress(self):
+        for cost, limit in [(78100, "3000000.00"), (78101, "2900000.00")]:
+            root = self._modified_case("collateral.json",
+                lambda lots: lots[0].update(fixed_cost_usd=str(cost)))
+            self.assertEqual(evaluate_case(root)["recommended_amount_usd"], limit)
+        joint = evaluate_case(CASE_DIR, "correlated_portfolio_stress")
+        self.assertEqual(joint["binding_cap"], "concentration")
+        self.assertEqual(joint["collateral_lots"][0]["effective_delay_hours"], "26")
+        self.assertEqual(joint["shortfall_usd"], "2389000.00")
+        self.assertEqual(joint["drawable_usd"], "0.00")
 
     def test_route_delay_reduces_only_matching_route_proceeds(self):
         base = evaluate_case(CASE_DIR, "base")

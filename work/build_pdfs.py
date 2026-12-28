@@ -227,14 +227,14 @@ def build_credit_memo():
         p("MARA Holdings, Inc. | Case MARA-CR-001 | Quarter ended September 30, 2026", SUBTITLE),
         label("Hypothetical exercise. MARA is not represented as a Coinbase customer. The facility, collateral, Base location, policy limits, rating, and portfolio are fictional."),
         h("Recommendation"),
-        p("<b>Conditionally approve a maximum $3.0 million commitment</b> on the fictional $5.0 million, 12-month request. Do not fund until ownership, first-priority lien, enforceable control, and the Base-to-cash route are evidenced. If any item remains unresolved, decline."),
+        p("<b>Conditionally approve a maximum $3.0 million commitment</b> on the fictional $5.0 million, 12-month request. $0 drawable. All nine conditions remain open, including ownership, priority, control and the bank route. If any item remains unresolved, decline."),
         data_table(
             [
                 ["Cap", "Amount", "Basis"],
                 ["Obligor", "$7.500m", "Illustrative public-information judgment"],
                 ["Collateral", "$3.046m", "$3.8706m proceeds / 1.25x coverage - $0.05m accrued"],
                 ["Single-name", "$6.000m", "Illustrative policy"],
-                ["Concentration", "$4.000m", "Illustrative shared-risk capacity"],
+                ["Concentration", "$4.000m", "Illustrative USDC share limit"],
                 ["Recommended", "$3.000m", "Rounded below the binding collateral cap"],
             ],
             [1.25 * inch, 1.15 * inch, 4.9 * inch],
@@ -292,7 +292,7 @@ def build_opposing_memo():
     story = [
         p("Opposing memorandum", TITLE),
         p("MARA-CR-001 | Alternative recommendation: decline pending private diligence", SUBTITLE),
-        label("Hypothetical exercise. The $3.0 million recommendation is an illustrative model result, not evidence that a real facility is safe."),
+        label("Hypothetical USDC facility. Nine conditions block funding. The $3 million conditional limit permits a $0 draw."),
         h("Do not manufacture a collateral constraint"),
         p("The conditional recommendation is precise but not yet persuasive. Its binding cap comes from an invented 4.0 million USDC lot and invented costs. The waterfall demonstrates a method; it does not establish an economically appropriate limit for MARA."),
         h("Scale points toward a different question"),
@@ -322,7 +322,7 @@ def build_reviewer_brief():
     story = [
         p("Reviewer brief", TITLE),
         p("MARA-CR-001 | One disputed decision | Self-review only", SUBTITLE),
-        label("All lending terms are fictional. MARA is not represented as a Coinbase customer."),
+        label("Fictional facility and USDC. Nine outstanding conditions leave $0 drawable. No customer relationship is asserted."),
         Spacer(1, 4),
         Table(
             [[p("Conditional recommendation", SMALL), p("$3.0m", CALLOUT), p("Requested", SMALL), p("$5.0m", CALLOUT)]],

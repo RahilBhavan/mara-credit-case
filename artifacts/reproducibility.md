@@ -17,7 +17,7 @@ The current hand-worked collateral case uses:
 - delay cost: $9,800;
 - fixed cost: $20,000;
 - required coverage: 1.25x;
-- approved amount: rounded down to $3,000,000.
+- conditional limit: rounded down to $3,000,000. All nine checks remain open and $0 is drawable.
 
 ## Rebuild the illustrative result
 
@@ -40,7 +40,7 @@ The canonical full build is:
 python3 scripts/build_package.py
 ```
 
-This executes evidence extraction, public-data liquidity analysis, condition-register and rating-bridge generation, the base decision, monitoring-plan generation, all scenarios, PDF and workbook generation, the interactive view, workbook audit, regression tests, readiness reporting, integrity-manifest creation, package validation, and portable review-bundle creation in dependency order. Use `--with-demo` on macOS when the narrated, captioned video also needs regeneration.
+This executes evidence extraction, public-data liquidity analysis, condition-register and rating-bridge generation, the base decision, monitoring-plan generation, all scenarios, PDF generation and reuse of the checked-in workbook, the interactive view, workbook audit, regression tests, readiness reporting, integrity-manifest creation, package validation, and portable review-bundle creation in dependency order. Use `--with-demo` on macOS when the narrated, captioned video also needs regeneration.
 
 The final step creates `../outputs/review-package.zip`. It contains `START-HERE.md`, the principal reviewer outputs, supporting audit artifacts, and `BUNDLE-MANIFEST.json`. The builder reopens the ZIP, checks its central directory, and recomputes every embedded SHA-256 digest before reporting success.
 

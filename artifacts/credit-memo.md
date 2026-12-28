@@ -6,7 +6,7 @@
 
 **Decision:** Conditionally approve a maximum **$3.0 million** commitment, subject to the pre-funding conditions below; otherwise decline.
 
-> This is a hypothetical exercise using public issuer information. MARA is not represented as a Coinbase customer. The facility, collateral, Base location, covenants, portfolio, policy limits, and internal rating are fictional. The results below are illustrative calculations, not outputs of a completed or tested model.
+> This is a hypothetical exercise using public issuer information. MARA is not represented as a Coinbase customer. The facility, collateral, Base location, covenants, portfolio, policy limits, and internal rating are fictional. Nine conditions block funding. The modeled drawable amount is $0.
 
 ## Request and recommendation
 
@@ -19,7 +19,7 @@ The $3.0 million limit is below the illustrative collateral cap of $3.046 millio
 | Obligor | $7.5m | Fictional policy judgment; no calibrated probability of default (ASM-C004) |
 | Collateral | $3.046m | Fictional waterfall shown below (ASM-C002, ASM-C003) |
 | Single-name | $6.0m | Fictional policy limit (ASM-C005) |
-| Concentration | $4.0m | Fictional shared-route limit (ASM-C006) |
+| Concentration | $4.0m | Fictional USDC exposure limit (ASM-C006) |
 | **Recommended commitment** | **$3.0m** | Rounded below the binding collateral cap |
 
 ## Credit view
@@ -62,7 +62,7 @@ The waterfall applies only if ownership, lien priority, legal control, custody, 
 2. Test a read-only route from custody through liquidation and settlement to the contractual repayment rail; do not require a wallet transaction for this project.
 3. Receive a 13-week cash forecast, use-of-proceeds schedule, legal-entity cash map, and complete debt-service schedule supporting primary repayment.
 4. Cap commitment at $3.0 million, require collateral coverage of at least 1.25x under the stated waterfall, and prohibit substitution without a new case version.
-5. Confirm the fictional single-name and shared-route limits before funding; any hard-limit breach reduces the commitment.
+5. Confirm the fictional single-name and USDC exposure limits before funding; any hard-limit breach reduces the commitment.
 
 ## Principal risks and monitoring
 
@@ -72,9 +72,15 @@ The post-close design contains eight owned rules with stated thresholds, frequen
 - **Collateral-access risk:** maintain at least 1.25x coverage, continuous verified ownership/priority/control, and a monthly Base-to-cash route test completed within four hours. Failure blocks draws or assigns zero collateral credit.
 - **Wrong-way and concentration risk:** require nonnegative USDC concentration headroom before each draw and lender consent for any additional secured debt or lien. A breach rejects the draw and triggers portfolio, credit, and legal review.
 
+## Sale alternative and timing
+
+Under the same fictional price, fees and delay, selling 3,104,920 whole USDC raises $3 million and leaves 895,080 USDC unencumbered. Obtain a competing unsecured quote and quantify the value of keeping the tokens before incurring interest and restrictions. The $50,000 allowance does not establish a borrowing rate. The forecast, pricing, cutoff and executable depth remain unknown.
+
+At a 2% discount the minimum whole-token pledge is 3,940,267 USDC. A 24-hour delay beyond the two-hour route yields $3,753,000 at hour 26. The conditional limit falls to $2.9 million and no recovery arrives by the assumed hour-24 deadline. A separate par-price sensitivity supports $3 million.
+
 ## Reversal evidence
 
-Increase toward the $5.0 million request only if a refreshed cash forecast and debt schedule support repayment without collateral, or if additional eligible collateral raises the binding cap without breaching another policy limit. Decline if ownership, priority, control, or repayment-route evidence cannot be obtained; if the cash forecast does not support debt service; or if correlated stress makes the $3.0 million limit inconsistent with the fictional portfolio limits.
+Require a refreshed cash forecast and debt schedule supporting repayment before any increase. A larger pledge alone cannot overcome the $4 million USDC concentration ceiling. Decline if ownership, priority, control, or repayment-route evidence cannot be obtained; if the cash forecast does not support debt service; or if correlated stress makes the $3.0 million limit inconsistent with the fictional portfolio limits.
 
 ## Sources
 

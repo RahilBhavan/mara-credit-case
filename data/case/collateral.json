@@ -1,6 +1,7 @@
 [
   {
     "lot_id": "SIM-USDC-BASE-01",
+    "account": "SIM-CUSTODY-01",
     "evidence_class": "simulated",
     "asset": "USDC",
     "quantity": "4000000",

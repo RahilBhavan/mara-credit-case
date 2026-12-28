@@ -9,8 +9,8 @@ class ScenarioAttributionTests(unittest.TestCase):
         rows = payload["rows"]
         self.assertEqual(payload["summary"], {
             "scenario_count": 11,
-            "same_limit_count": 2,
-            "reduced_limit_count": 5,
+            "same_limit_count": 1,
+            "reduced_limit_count": 6,
             "decline_count": 4,
             "hard_blocker_scenario_count": 3,
             "maximum_recommendation_loss_usd": "3000000.00",

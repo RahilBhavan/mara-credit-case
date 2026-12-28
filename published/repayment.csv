@@ -1,0 +1,16 @@
+Period,Opening unrestricted USD,Receipts USD,Payments incl scheduled debt USD,Bullet incl accrual USD,Closing cash USD,Evidence reference
+Week 1,,,,,"=IF(COUNT(B2:E2)=4,B2+C2-D2-E2,""Unknown"")",
+Week 2,"=IF(ISNUMBER(F2),F2,"""")",,,,"=IF(COUNT(B3:E3)=4,B3+C3-D3-E3,""Unknown"")",
+Week 3,"=IF(ISNUMBER(F3),F3,"""")",,,,"=IF(COUNT(B4:E4)=4,B4+C4-D4-E4,""Unknown"")",
+Week 4,"=IF(ISNUMBER(F4),F4,"""")",,,,"=IF(COUNT(B5:E5)=4,B5+C5-D5-E5,""Unknown"")",
+Week 5,"=IF(ISNUMBER(F5),F5,"""")",,,,"=IF(COUNT(B6:E6)=4,B6+C6-D6-E6,""Unknown"")",
+Week 6,"=IF(ISNUMBER(F6),F6,"""")",,,,"=IF(COUNT(B7:E7)=4,B7+C7-D7-E7,""Unknown"")",
+Week 7,"=IF(ISNUMBER(F7),F7,"""")",,,,"=IF(COUNT(B8:E8)=4,B8+C8-D8-E8,""Unknown"")",
+Week 8,"=IF(ISNUMBER(F8),F8,"""")",,,,"=IF(COUNT(B9:E9)=4,B9+C9-D9-E9,""Unknown"")",
+Week 9,"=IF(ISNUMBER(F9),F9,"""")",,,,"=IF(COUNT(B10:E10)=4,B10+C10-D10-E10,""Unknown"")",
+Week 10,"=IF(ISNUMBER(F10),F10,"""")",,,,"=IF(COUNT(B11:E11)=4,B11+C11-D11-E11,""Unknown"")",
+Week 11,"=IF(ISNUMBER(F11),F11,"""")",,,,"=IF(COUNT(B12:E12)=4,B12+C12-D12-E12,""Unknown"")",
+Week 12,"=IF(ISNUMBER(F12),F12,"""")",,,,"=IF(COUNT(B13:E13)=4,B13+C13-D13-E13,""Unknown"")",
+Week 13,"=IF(ISNUMBER(F13),F13,"""")",,,,"=IF(COUNT(B14:E14)=4,B14+C14-D14-E14,""Unknown"")",
+After week 13 to maturity,"=IF(ISNUMBER(F14),F14,"""")",,,,"=IF(COUNT(B15:E15)=4,B15+C15-D15-E15,""Unknown"")",
+13-week low including opening,"=IF(COUNT(F2:F14)=13,MIN(B2,F2:F14),""Unknown"")"

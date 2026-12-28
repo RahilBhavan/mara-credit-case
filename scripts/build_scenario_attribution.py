@@ -55,6 +55,7 @@ def build() -> dict:
             "proceeds_delta_vs_base_usd": str((proceeds - base_proceeds).quantize(Decimal("0.01"))),
             "binding_cap": scenario["binding_cap"],
             "primary_driver": primary_driver,
+            "changed_inputs": {k:v for k,v in scenario["scenario_drivers"].items() if base["scenario_drivers"].get(k) != v},
             "hard_blockers": scenario["hard_blockers"],
             "resolution_evidence": resolution_evidence,
         })
@@ -82,12 +83,12 @@ def build() -> dict:
 def main() -> int:
     payload = build()
     JSON_OUTPUT.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    fields = ["scenario_id", "severity_rank", "decision", "change_class", "recommended_amount_usd", "recommendation_delta_vs_base_usd", "available_proceeds_usd", "proceeds_delta_vs_base_usd", "binding_cap", "primary_driver", "hard_blockers", "resolution_evidence"]
+    fields = ["scenario_id", "severity_rank", "decision", "change_class", "recommended_amount_usd", "recommendation_delta_vs_base_usd", "available_proceeds_usd", "proceeds_delta_vs_base_usd", "binding_cap", "primary_driver", "changed_inputs", "hard_blockers", "resolution_evidence"]
     with CSV_OUTPUT.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer = csv.DictWriter(handle, lineterminator="\n", fieldnames=fields)
         writer.writeheader()
         for row in payload["rows"]:
-            writer.writerow({**row, "hard_blockers": "|".join(row["hard_blockers"])})
+            writer.writerow({**row, "changed_inputs": json.dumps(row["changed_inputs"],sort_keys=True), "hard_blockers": "|".join(row["hard_blockers"])})
     print(f"Scenario attribution: {payload['summary']['scenario_count']} scenarios; declines={payload['summary']['decline_count']}")
     return 0
 

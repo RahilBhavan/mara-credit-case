@@ -21,3 +21,20 @@ jobs:
         run: PYTHONPATH=src python -m unittest discover -s tests
       - name: Validate package
         run: python scripts/validate_package.py
+      - name: Rebuild case and independently recalculate workbook
+        env:
+          DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: '1'
+        run: |
+          pip install aspose-cells-python==26.12.0 playwright==1.66.1 beautifulsoup4==4.15.0
+          python scripts/build_package.py
+          python scripts/recalculate_model.py
+      - name: Verify standalone site, downloads, keyboard and one-page memo
+        run: |
+          python -m playwright install --with-deps chromium firefox
+          npm install --ignore-scripts --no-save --no-package-lock axe-core@4.14.1
+          python diligence/test_check.py
+          (cd published && sha256sum -c SHA256SUMS)
+          python scripts/build_research.py
+          cmp published/index.html research-dist/index.html
+          cmp published/credit-model.xlsx research-dist/credit-model.xlsx
+          python scripts/check_research.py browser-evidence research-dist

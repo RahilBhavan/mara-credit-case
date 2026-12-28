@@ -1,5 +1,7 @@
 # Feedback log
 
+**Correction · 2026-12-28** — The September 20 automated review below reported $3,096,480. That is the total exposure supported by $3,870,600 at 1.25×. Deduct the assumed $50,000 accrual once to obtain $3,046,480 of principal capacity (Summary D11). The conditional limit remains $3,000,000 after rounding down. All nine conditions remain open, so drawable cash is $0. The simulated USDC and proposed facility are fictional. See [the calculation](decision-record.json).
+
 **Status:** Self-review opened; no external feedback received
 
 Silence is not validation. Record an external reviewer only after they actually respond, and do not identify or quote them publicly without permission.

@@ -5,11 +5,27 @@
 
 **Live:** https://mara.rahilbhavan.com/
 
-[![Decision view: the $3.0 million conditional limit, set by the $3.05 million collateral cap, which is the lowest of four caps](docs/screenshot.png)](https://mara.rahilbhavan.com/)
+[![Decision view: the $3.0 million conditional limit, set by the $3.05 million collateral cap, which is the lowest of four caps](published/social-card.png)](https://mara.rahilbhavan.com/)
 
 This is a hypothetical credit committee case. It sizes a $5.0 million, 12-month secured revolver to MARA Holdings. The borrower facts come from MARA's public filings. The facility and the collateral are fictional. A tested Python decision engine runs 11 collateral and liquidity stress scenarios. The package includes a 16-sheet Excel model, committee memos, an HTML decision view and a validator that checks that all of these agree.
 
+## Research build
+
+The independent one-page research memo and site use the same engine data. From the repository root, install the pinned requirements plus Playwright 1.66.1, then run `python scripts/build_research.py` using Chromium 158.0.8127.88 on PATH or set CHROMIUM to its executable. Open `research-dist/index.html`. The reviewed snapshot in `published/` serves both Vercel and GitHub Pages. [One-page memo](published/mara-credit-case.pdf) · [Workbook](published/credit-model.xlsx) · [Technical view](https://mara.rahilbhavan.com/decision-view.html). Use a clean output directory.
+
+[Workbook and engine notes](research/REPRODUCE.md) explain the expiry checks and the synthetic joint case. For an optional second calculation engine, install aspose-cells-python 26.12.0 in an isolated environment and run `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 python scripts/recalculate_model.py`. This test checks cached values in memory and never writes a replacement workbook. It does not substitute for human review.
+
+## What changes at hour 14?
+
+Version 1.2.0 holds the synthetic 2% discount constant during delay shocks. The two-hour base route plus eleven extra hours supports $3M. Add one further hour and the conditional limit falls to $2.9M. At 26 hours the eventual proceeds are $3,753,000 but no bank cash arrives by the assumed 24-hour deadline. Use `research-dist/underwriting.json` for the separately labeled at-par and 75% depth cases. No measured bid depth or liquidation time is available.
+
+The engine tests a single simulated lot. The 40% concentration rule covers USDC exposure only. Repayment capacity stays unknown. The assumed $7.5M borrower cap is independent of issuer cash. Obtain the 13-week low, entity transfer restrictions, maturity funding and evidence that borrowing beats a sale before relying on it.
+
+Run `python scripts/build_package.py` before exporting the brief. Use an empty RESEARCH_OUTPUT directory for each candidate. The browser check takes an evidence directory and the site path. Use the pinned CI dependencies and commands in .github/workflows/ci.yml. After checking the new export, replace the published snapshot with its contents and verify its checksums. Keep completed [diligence inputs](diligence/README.md) outside the repository. The public case remains hypothetical with independent review outstanding.
+
 ## Results
+
+**Cash available to draw today in the case is $0.** The [conditions register](artifacts/condition-register.csv) shows what blocks funding. Even if those conditions clear, the proposed limit has only **$58,100 of stressed proceeds above the coverage requirement** ($3,870,600 less 1.25 × $3,050,000). Holding other inputs fixed, another $58,101 of costs would push the rounded limit down to $2.9 million. [Decision inputs](artifacts/decision-record.json)
 
 The case approves a conditional **$3.0 million** limit against the **$5.0 million** request (source: `artifacts/decision-record.json`). Funding stays blocked until nine pre-funding conditions clear. These include verified ownership, a first-priority lien, enforceable control of the collateral and a tested route from the collateral to repayment cash. If any of these stays unknown, the answer is decline.
 
@@ -20,7 +36,7 @@ The limit is the lowest of four caps, rounded down to the nearest $100,000:
 | Obligor | $7.50M | Illustrative standalone capacity for the borrower |
 | **Collateral** | **$3.05M (binding)** | $3,870,600 stressed proceeds ÷ 1.25x coverage, less $50,000 accrued = $3,046,480 |
 | Single-name | $6.00M | Illustrative policy limit for one name |
-| Concentration | $4.00M | Shared custody route and sector capacity in the fictional portfolio |
+| Concentration | $4.00M | 40% USDC share of the expanded synthetic portfolio |
 
 - At the $3.0 million limit, pro forma exposure is $3.05 million and coverage is 1.27x.
 - A fully drawn $5.0 million request would leave a $1,179,400 recovery shortfall.
@@ -72,7 +88,7 @@ The package outputs are in `outputs/`:
 - **Engine** (`src/credit_risk/engine.py`): standard-library Python with `Decimal` arithmetic. It reads the case inputs in `data/case/`, runs the collateral waterfall and the four caps for each scenario, and writes `artifacts/decision-record.json` and `artifacts/scenario-results.*`.
 - **Evidence**: six public sources are frozen with SHA-256 hashes under `02-research/snapshots/`. `scripts/extract_filing_facts.py` pulls the issuer facts from the filing XBRL and reconciles them to the memo values.
 - **Builders**: the scripts in `scripts/` and `work/` generate the registers, PDFs, decision view and review bundle from the engine output.
-- **Tests** (`tests/`): 69 unit tests. They include monotonicity checks (more stress never raises the limit) and hard-blocker checks.
+- **Tests** (`tests/`): 79 unit tests. They include monotonicity checks (more stress never raises the limit) and hard-blocker checks.
 - **Validator** (`scripts/validate_package.py`): 49 checks that reconcile the engine, workbook, memos, hashes and outputs. Each check reports PASS, FAIL or SKIP.
 
 ## Run it
@@ -88,7 +104,7 @@ python3 scripts/build_package.py
 
 On 26 Dec 2026 with Python 3.11, all 69 tests passed and the validator reported 49 PASS, 0 FAIL, 0 SKIP. `scripts/build_package.py` rewrites every artifact in dependency order, then runs the tests and the validator. That run also finished without errors.
 
-The workbook builder is not in this repository, so `build_package.py` skips that step and keeps the committed `outputs/credit-model.xlsx`. The validator and `scripts/audit_workbook.py` check its formulas and values. The decision-view audit needs Node.js. On macOS with `ffmpeg`, add `--with-demo` to rebuild the narrated video. No step needs credentials or paid data.
+The workbook is a checked-in template. `scripts/sync_model.py` updates the decision formulas in place and the audit checks the resulting cells against the case. Preserve the template when rebuilding. The validator and `scripts/audit_workbook.py` check its formulas and values. The decision-view audit needs Node.js. On macOS with `ffmpeg`, add `--with-demo` to rebuild the narrated video. No step needs credentials or paid data.
 
 To evaluate one scenario from the command line:
 

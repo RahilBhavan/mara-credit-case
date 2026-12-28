@@ -14,21 +14,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def skip_reason(command: list[str]) -> str | None:
-    if command[0] != "node":
-        return None
-    if command[1] == "work/build_workbook.mjs" and not (ROOT / command[1]).exists():
-        return "workbook step skipped; the committed outputs/credit-model.xlsx is the source of truth"
-    if shutil.which("node") is None:
-        return "node is not installed; keeping the committed output"
-    return None
-
-
 def run(label: str, command: list[str], env: dict[str, str]) -> None:
-    reason = skip_reason(command)
-    if reason:
-        print(f"\n[{label}] SKIPPED: {reason}", flush=True)
-        return
+    if command[0] == "node" and not shutil.which("node"):
+        raise SystemExit("Node is required to verify the current decision view")
     print(f"\n[{label}] {' '.join(command)}", flush=True)
     subprocess.run(command, cwd=ROOT, env=env, check=True)
 
@@ -61,7 +49,7 @@ def main() -> int:
         ("what-if contract", [py, "scripts/build_what_if_contract.py"]),
         ("PDF package", [py, "work/build_pdfs.py"]),
         ("committee packet", [py, "work/build_committee_packet.py"]),
-        ("workbook", ["node", "work/build_workbook.mjs"]),
+        ("workbook", [py, "scripts/sync_model.py"]),
         ("workbook metadata", [py, "scripts/scrub_workbook_metadata.py"]),
         ("workbook audit", [py, "scripts/audit_workbook.py"]),
         ("regression tests", [py, "-m", "unittest", "discover", "-s", "tests", "-v"]),

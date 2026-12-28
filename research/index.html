@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARA credit case · $3M conditional limit, $0 drawable | Rahil Bhavan</title>
+<link rel="canonical" href="https://mara.rahilbhavan.com/">
+<meta property="og:url" content="https://mara.rahilbhavan.com/">
+<meta property="og:image" content="https://mara.rahilbhavan.com/social-card.png">
+<meta property="og:image:alt" content="Hypothetical MARA revolver. $3 million conditional limit and $0 drawable.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Nine open conditions block funding in a hypothetical MARA case. Test the synthetic USDC collateral and trace the $3 million conditional limit.">
+<meta property="og:title" content="Hypothetical MARA credit case · $3M conditional, $0 drawable">
+<meta property="og:description" content="The fictional USDC pledge leaves only $58,100 above required coverage. Nine conditions block funding.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#decisionSummary">Skip to decision</a>
+<header><div class="brand"><span aria-hidden="true">rb.</span> Rahil Bhavan</div><small>Credit research · 28 Dec 2026</small></header>
+<main id="decisionSummary">
+<div class="hero"><section>
+<div class="tag">MARA Holdings · Hypothetical revolver</div>
+<h1>$3 million limit. <span>$0 drawable.</span></h1>
+<p>Cut the $5 million request to a conditional $3 million. Withhold funding. Nine checks remain open, including control of the USDC and proof the borrower can repay.</p>
+<p class="limit"><b>Case assumptions.</b> The facility, 4 million USDC on Base and policy caps are fictional. MARA’s filings establish neither a pledge nor its borrowing capacity.</p>
+</section>
+<figure><figcaption>From request to cash · Synthetic case, USD</figcaption>
+<!--bars-->
+</figure></div>
+<nav aria-label="Research materials"><a class="primary" download href="mara-credit-case.pdf">One-page memo ↓</a><a href="#stress">Test a stress case</a><a download href="credit-model.xlsx">Excel model ↓</a><a href="#evidence">Check the numbers</a><a href="decision-view.html#whatIfLab">Collateral calculator ↗</a></nav>
+<div class="details">
+<section><h2>Only $58,100 to spare</h2>
+<p>At a 2% discount, the simulated USDC is worth $3,920,000. Execution costs $19,600, two hours of delay cost $9,800 and fixed costs add $20,000. The remaining $3,870,600 supports $3,096,480 of exposure at 1.25× coverage.</p>
+<p>Less $50,000 accrued, the cap is $3,046,480. Round down to $3 million. Covering $3.05 million at 1.25× requires $3,812,500. Another $58,101 of costs cuts the limit to $2.9 million.</p>
+</section>
+<section class="screen"><h2>What binds the limit?</h2>
+<p>The lowest cap sets the ceiling. Round down in $100,000 steps. These limits reflect assumed policy and collateral terms.</p>
+<dl><div><dt>Collateral</dt><dd>$3,046,480</dd></div><div><dt>USDC concentration</dt><dd>$4,000,000</dd></div><div><dt>Single borrower policy</dt><dd>$6,000,000</dd></div><div><dt>Assumed borrower cap</dt><dd>$7,500,000</dd></div></dl>
+</section></div>
+<section class="print"><h2>Twelve extra hours cut the limit by $100,000</h2>
+<p>At a 2% discount, each hour costs $4,900 under the assumed delay charge. Eleven extra hours preserve $3 million. Twelve cut it to $2.9 million. With 24 extra hours, $3,753,000 arrives at hour 26 and misses the assumed 24-hour deadline.</p>
+<h2>Why borrow against cash-like assets?</h2>
+<p>Selling <!--sale--> USDC under the same stress raises $3 million without a bullet repayment. Require a reason to retain the tokens, a 13-week entity forecast, a maturity funding plan and proof of a controlled sale to bank cash. Decline if those checks fail.</p>
+<p class="source">Synthetic costs · 50 bp execution and 12.5 bp per hour. No live quote or verified pledge. Independent lender review pending.</p>
+<p class="source"><!--sources--></p></section>
+<div class="details screen" id="stress">
+<section>
+<div class="tag">Synthetic recovery test</div>
+<h2>When does the cash arrive?</h2>
+<label for="scenario">Choose a scenario</label>
+<select id="scenario"><!--options--></select>
+<div id="explanation"><!--initial-note--></div>
+<p class="source">The clock starts at liquidation. The assumed deadline is 24 hours. Timing, execution and market depth have not been observed.</p>
+<a id="export" href="scenario-results.csv" download>Download scenario data ↓</a>
+<noscript>The initial case is shown. All cases are in the downloadable CSV.</noscript>
+</section>
+<section><h2>Recovery and exposure</h2>
+<div id="result" role="status" aria-atomic="true"><!--initial--></div>
+<p class="source">Both gaps compare eventual proceeds with hypothetical debt, including $50,000 accrued. The original limit and full request are alternative draws. No funds have moved.</p>
+</section></div>
+<div class="details screen">
+<section><h2>One hour changes the limit</h2>
+<p>Keep the discount at 2%. Each extra hour consumes $4,900 of the $58,100 cushion under the assumed 12.5 basis points per hour.</p>
+<dl><!--timing--></dl>
+<p class="source">At par, 24 extra hours still support $3 million. That comparison changes both price and timing.</p>
+<p>The minimum pledge for $3 million is <b><!--minimum--> whole USDC</b>. If only 75% of the lot can be sold, the modeled limit falls to <!--depth-->. The rest receives no credit.</p>
+</section>
+<section><h2>Sell or borrow?</h2>
+<p><b>Sell.</b> At the same discount and costs, selling <!--sale--> USDC raises $3 million and leaves <!--left--> tokens free. A direct sale avoids the maturity payment.</p>
+<p><b>Borrow.</b> Pledging all four million tokens preserves exposure but ties up the lot. Require a documented benefit greater than interest, fees and restricted liquidity. The $50,000 accrual is a fixed stress allowance. Actual pricing and utilization are unknown.</p>
+<p><b>Compare another line.</b> Request an unsecured quote and compare all-in costs and covenants. No quote is available. Defer the facility while the case for borrowing remains unproven.</p>
+</section></div>
+<div class="details screen">
+<section><h2>Can the borrower repay?</h2>
+<p><b>Unknown.</b> The $7.5 million borrower cap is an assumption. Require weekly receipts, payments and unrestricted opening cash at the borrowing entity. Then test the remaining months through the 12-month bullet.</p>
+<dl><div><dt>13-week minimum cash</dt><dd>Unknown</dd></div><div><dt>Cash after maturity</dt><dd>Unknown</dd></div></dl>
+<p class="source">Enter documented cash flows and explicit zeroes where applicable. Keep the final bullet separate from scheduled payments.</p><p class="source"><a href="repayment.csv" download>Blank repayment worksheet ↓</a><a href="underwriting.json">Decision inputs</a></p>
+</section>
+<section><h2>What could defeat recovery?</h2>
+<p>Obtain executable bids for the actual lot. Compare a secondary sale with direct redemption, including eligibility, fees, cutoffs and the time funds reach the correct bank account. A chain confirmation alone leaves that question open.</p>
+<p>The concentration limit caps USDC-backed exposure at 40% of the enlarged synthetic portfolio. It excludes sector and custody overlap. Require separate checks for both before funding.</p>
+</section></div>
+<div class="details screen">
+<section><h2>Nine conditions still open</h2>
+<p>The sizing model assumes eligibility. Each condition needs current evidence before any draw. Decline if ownership, priority, control or the bank route fails diligence.</p>
+<!--conditions--></section>
+<section><h2>What MARA reported</h2>
+<p><b>30 September 2026.</b> MARA reported $946.5 million of cash and cash equivalents and 34,012 BTC. Its bitcoin sits outside the synthetic collateral pool.</p>
+<p><b>After quarter end, through 9 November.</b> MARA sold 13,597 BTC for about $1.1 billion and used $750 million of those proceeds to repay secured loans. Returned BTC had already been counted in holdings.</p>
+<p>The September liquidity screen excludes both flows and the subsequent Long Ridge closing. It cannot establish cash available to the borrowing entity today.</p>
+<p class="source"><a href="issuer-fact-ledger.csv">Filing ledger ↓</a><a href="liquidity-analysis.csv">Liquidity screen ↓</a></p>
+<h2 id="evidence">Check the numbers</h2>
+<p class="source"><a href="decision-record.json">Base decision</a><a href="scenario-results.csv">All scenarios ↓</a><a href="condition-register.csv">Evidence required ↓</a><a href="technical.zip" download>Inputs and Python engine ↓</a></p>
+<p class="source"><!--sources--></p>
+<p class="source"><a href="release.json">Build and review status</a><a href="SHA256SUMS">File checksums</a></p><p>Historical case · <!--version-->. AI-assisted implementation and checks. Independent lender review remains open.</p>
+</section></div></main>
+<footer><span>Independent research · Synthetic credit case</span><a href="#decisionSummary">Back to decision ↑</a></footer>
+<script>
+const scenarios = /*results*/;
+const picker = document.getElementById('scenario');
+const output = document.getElementById('export');
+function display(id) {
+  if (!Object.hasOwn(scenarios,id)) id=picker.value;
+  const row=scenarios[id];
+  picker.value=id;
+  document.getElementById('result').innerHTML=row.panel;
+  document.getElementById('explanation').innerHTML=row.note;
+  output.download=id+'.json';
+  output.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(row.data,null,2));
+}
+const url=new URL(location.href);
+display(url.searchParams.get('scenario'));
+picker.addEventListener('change', () => {
+  display(picker.value);
+  url.searchParams.set('scenario',picker.value);
+  url.hash='stress';
+  try { history.replaceState(null,'',url) } catch { /* Offline views may forbid URL changes. */ }
+});
+if (['#whatIfLab','#scenarioMatrixSection','#collateralCallSection','#controlMatrixSection','#modelRiskSection','#readinessSection'].includes(location.hash)) {
+  location.replace('decision-view.html'+location.search+location.hash);
+}
+</script></body></html>

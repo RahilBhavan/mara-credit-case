@@ -1,7 +1,7 @@
 """Transparent, standard-library-only credit decision engine.
 
 Reported issuer facts are loaded independently from fictional deal inputs. Money
-and rates use Decimal throughout so identical inputs produce identical outputs.
+and rates use Decimal throughout for sizing. Funding checks use the evaluation date.
 """
 
 from __future__ import annotations
@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+from datetime import date
 from decimal import Decimal, ROUND_DOWN, ROUND_HALF_UP
 from pathlib import Path
 from typing import Any
@@ -32,7 +33,13 @@ SCENARIO_KEYS = {
 
 
 def _decimal(value: Any) -> Decimal:
-    return Decimal(str(value))
+    try:
+        number = Decimal(str(value))
+    except ArithmeticError as exc:
+        raise ValueError("Invalid numeric input") from exc
+    if not number.is_finite():
+        raise ValueError("Non-finite input")
+    return number
 
 
 def _money(value: Decimal) -> Decimal:
@@ -160,17 +167,86 @@ def _collateral_proceeds(
     return _money(total), rows, sorted(blockers)
 
 
+REQUIRED_IDS = frozenset(("CP-01", "CP-02", "CP-03", "CP-04",
+                          "DD-01", "DD-02", "DD-03", "DD-04", "PF-01"))
+
+
+def funding_blockers(rows, as_of: date, *, lot_id=None, account=None) -> list[str]:
+    """Expiry is exclusive. Simulated collateral eligibility never clears diligence."""
+    pending = set(REQUIRED_IDS)
+    seen = set()
+    for row in rows:
+        key = row.get("condition_id")
+        if key in seen or key not in REQUIRED_IDS:
+            pending.add("invalid_register")
+            continue
+        seen.add(key)
+        try:
+            current = date.fromisoformat(row["expires_on"]) > as_of
+        except (KeyError, ValueError, TypeError):
+            current = False
+        if lot_id is not None:
+            current = current and all(isinstance(row.get(field), str) and row[field].strip()
+                                      for field in ("document_id","verifier"))
+            if key.startswith("CP-"):
+                current = current and row.get("lot_id") == lot_id and row.get("account") == account
+        if (current and row.get("blocking") is True
+                and row.get("evidence_status") == "verified"):
+            pending.remove(key)
+    return sorted(pending)
+
+
+def evidence_gaps(rows, facility, lot):
+    as_of = date.fromisoformat(facility["evaluation_date"])
+    gaps = funding_blockers(rows, as_of, lot_id=lot["lot_id"], account=lot["account"])
+    # The historical sizing quote is synthetic. A simulated clearance still needs
+    # a dated observation for this lot, independently of the legal register.
+    try:
+        quoted = date.fromisoformat(lot["quote_date"])
+    except (ValueError, KeyError, TypeError):
+        quoted = None
+    if quoted != as_of or not lot.get("quote_reference"):
+        gaps = sorted(set(gaps) | {"CP-04"})
+    return gaps
+
+
 def evaluate_case(case_dir: str | Path, scenario_id: str = "base") -> dict[str, Any]:
     """Evaluate one scenario and return a stable, JSON-compatible decision record."""
     case = _read_case(Path(case_dir))
-    scenario = next(
-        (row for row in case["scenarios"] if row["scenario_id"] == scenario_id), None
-    )
+    return _evaluate(case, _index(case).get(scenario_id), scenario_id)
+
+
+def _index(case):
+    """Validate the entire snapshot before calculating any scenario."""
+    facility, policy = case["facility"], case["policy"]
+    if len(case["collateral"]) != 1:
+        raise ValueError("This case requires exactly one collateral lot")
+    for row in [facility, policy, *case["collateral"], *case["scenarios"], *case["portfolio"]["exposures"]]:
+        for key, value in row.items():
+            if key.endswith(("_usd", "_bps", "_hours", "_usd_override", "_pct", "_ratio",
+                             "_bps_per_hour")) or key in ("quantity", "collateral_asset_concentration_limit"):
+                number = _decimal(value)
+                if number < 0 or ((key.endswith("_pct") or key == "collateral_asset_concentration_limit") and number > ONE):
+                    raise ValueError(f"Out of range: {key}")
+    if min(_decimal(facility["required_coverage_ratio"]), _decimal(policy["recommendation_increment_usd"])) <= ZERO:
+        raise ValueError("Coverage and increment must be positive")
+    if _decimal(facility["funded_exposure_usd"]) > _decimal(facility["requested_commitment_usd"]):
+        raise ValueError("Funded balance exceeds request")
+    if not case["collateral"][0].get("account"):
+        raise ValueError("Missing custody account identifier")
+    for group, key in (("scenarios","scenario_id"), ("collateral","lot_id")):
+        ids = [r[key] for r in case[group]]
+        if len(ids) != len(set(ids)) or not all(ids):
+            raise ValueError(f"Missing or duplicate {key}")
+    for row in case["scenarios"]:
+        if set(row) - SCENARIO_KEYS:
+            raise ValueError(f"Unknown scenario keys: {set(row) - SCENARIO_KEYS}")
+    return {row["scenario_id"]:row for row in case["scenarios"]}
+
+
+def _evaluate(case, scenario, scenario_id):
     if scenario is None:
         raise ValueError(f"unknown scenario_id: {scenario_id}")
-    unknown_keys = sorted(set(scenario) - SCENARIO_KEYS)
-    if unknown_keys:
-        raise ValueError(f"unknown scenario key(s) in {scenario_id}: {', '.join(unknown_keys)}")
 
     issuer = case["issuer"]
     facility = case["facility"]
@@ -199,27 +275,28 @@ def evaluate_case(case_dir: str | Path, scenario_id: str = "base") -> dict[str, 
     caps = {name: _money(max(ZERO, value)) for name, value in caps.items()}
     requested = _decimal(facility["requested_commitment_usd"])
     binding_cap = min(caps, key=lambda name: (caps[name], name))
-    if requested < caps[binding_cap]:
+    ceiling = _decimal(policy["maximum_commitment_usd"])
+    if ceiling < caps[binding_cap]:
+        binding_cap = "maximum_commitment"
+    if requested < min(ceiling, *caps.values()):
         binding_cap = "requested"
-    raw_recommended = ZERO if blockers else min(requested, *caps.values())
+    raw_recommended = ZERO if blockers else min(requested, ceiling, *caps.values())
     increment = _decimal(policy["recommendation_increment_usd"])
     recommended = (
         ZERO
         if raw_recommended == ZERO
         else (raw_recommended / increment).quantize(ZERO, rounding=ROUND_DOWN) * increment
     )
-    exposure = _decimal(facility["funded_exposure_usd"]) + _decimal(
-        facility["accrued_amount_usd"]
-    )
+    funded = _decimal(facility["funded_exposure_usd"])
+    exposure = requested + accrued
+    deadline = _decimal(facility["cash_deadline_hours"])
+    timely = sum((_decimal(row["available_proceeds_usd"]) for row in lot_results
+                  if _decimal(row["effective_delay_hours"]) <= deadline), ZERO)
     shortfall = max(ZERO, exposure - available)
     decision = "decline" if blockers or recommended == ZERO else (
         "approve" if recommended >= requested else "approve_reduced"
     )
-    outstanding_conditions = sorted(
-        row["condition_id"]
-        for row in condition_register
-        if row["blocking"] and row["evidence_status"] != "verified"
-    )
+    outstanding_conditions = evidence_gaps(condition_register, facility, case["collateral"][0])
     funding_gate_status = (
         "declined" if decision == "decline"
         else "blocked_pending_conditions" if outstanding_conditions
@@ -247,7 +324,16 @@ def evaluate_case(case_dir: str | Path, scenario_id: str = "base") -> dict[str, 
             str(_money(available - coverage * pro_forma_exposure)) if pro_forma_exposure else None
         ),
         "hard_blockers": blockers,
-        "conditions": list(facility.get("conditions", [])),
+        "conditions": [row["requirement"] for row in condition_register],
+        "quote_status": "same-day simulation" if case["collateral"][0].get("quote_date")==facility["evaluation_date"] and case["collateral"][0].get("quote_reference") else "unverified",
+        "repayment_capacity": "unknown: current entity forecast and debt service unverified",
+        "evaluation_date": facility["evaluation_date"],
+        "funded_balance_usd": str(_money(funded)),
+        "cash_deadline_hours": str(deadline),
+        "cash_by_deadline_usd": str(_money(timely)),
+        "full_request_gap_at_deadline_usd": str(_money(max(ZERO, exposure-timely))),
+        "maximum_commitment_usd": str(ceiling),
+        "drawable_usd": str(_money(max(ZERO, recommended-funded))) if funding_gate_status == "cleared_to_fund" else "0.00",
         "condition_register": condition_register,
         "outstanding_blocking_conditions": outstanding_conditions,
         "funding_gate_status": funding_gate_status,
@@ -266,7 +352,7 @@ def evaluate_case(case_dir: str | Path, scenario_id: str = "base") -> dict[str, 
         "calculation_trace": {
             "available_proceeds_formula": "sum(max(0, stressed_gross - execution_cost - delay_cost - fixed_cost)) for eligible lots; blocked lots receive zero",
             "collateral_cap_formula": "available_proceeds / required_coverage_ratio - accrued_amount",
-            "decision_formula": "min(requested, obligor_cap, collateral_cap, single_name_cap, concentration_cap), or zero on hard blocker",
+            "decision_formula": "min(requested, maximum_commitment, obligor_cap, collateral_cap, single_name_cap, concentration_cap), or zero on hard blocker",
             "rounding_formula": "round down to recommendation_increment_usd",
             "required_coverage_ratio": str(coverage),
             "raw_recommended_amount_usd": str(_money(raw_recommended)),
@@ -292,6 +378,7 @@ def write_csv(result: dict[str, Any], path: str | Path) -> None:
         ("decision", result["decision"]),
         ("requested_amount_usd", result["requested_amount_usd"]),
         ("recommended_amount_usd", result["recommended_amount_usd"]),
+        ("drawable_usd", result["drawable_usd"]),
         ("available_proceeds_usd", result["available_proceeds_usd"]),
         ("shortfall_usd", result["shortfall_usd"]),
         ("binding_cap", result["binding_cap"]),
@@ -307,9 +394,8 @@ def write_csv(result: dict[str, Any], path: str | Path) -> None:
 
 def evaluate_all(case_dir: str | Path) -> list[dict[str, Any]]:
     """Evaluate every declared scenario in fixture order."""
-    root = Path(case_dir)
-    scenarios = _load(root / "scenarios.json")
-    return [evaluate_case(root, row["scenario_id"]) for row in scenarios]
+    case = _read_case(Path(case_dir))
+    return [_evaluate(case, row, name) for name, row in _index(case).items()]
 
 
 def write_scenario_csv(results: list[dict[str, Any]], path: str | Path) -> None:
@@ -320,6 +406,11 @@ def write_scenario_csv(results: list[dict[str, Any]], path: str | Path) -> None:
         "decision",
         "requested_amount_usd",
         "recommended_amount_usd",
+        "drawable_usd",
+        "funding_gate_status",
+        "cash_deadline_hours",
+        "cash_by_deadline_usd",
+        "full_request_gap_at_deadline_usd",
         "available_proceeds_usd",
         "exposure_usd",
         "shortfall_usd",
@@ -330,7 +421,7 @@ def write_scenario_csv(results: list[dict[str, Any]], path: str | Path) -> None:
         "hard_blockers",
     ]
     with target.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer = csv.DictWriter(handle, lineterminator="\n", fieldnames=fields)
         writer.writeheader()
         for result in results:
             writer.writerow(

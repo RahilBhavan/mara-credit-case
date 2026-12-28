@@ -7,7 +7,7 @@
 
 Would you support a **conditional $3.0 million limit** on a hypothetical $5.0 million, 12-month MARA working-capital facility when the binding constraint is a fictional collateral schedule and primary-repayment diligence remains incomplete?
 
-All facility, collateral, Base, portfolio, policy, and rating terms are fictional. MARA is not represented as a Coinbase customer.
+The facility, USDC collateral, Base route, portfolio, limits and rating are fictional. Nine open conditions leave $0 drawable. MARA is not represented as a Coinbase customer.
 
 ## Illustrative result
 
@@ -16,7 +16,7 @@ All facility, collateral, Base, portfolio, policy, and rating terms are fictiona
 | Obligor | $7.5m | Assumed policy judgment |
 | **Collateral** | **$3.046m** | 4.0m fictional USDC, 2% stress, explicit costs, 1.25x coverage on limit plus accrued |
 | Single-name | $6.0m | Assumed limit |
-| Concentration | $4.0m | Assumed shared-route limit |
+| Concentration | $4.0m | Assumed USDC exposure limit |
 | **Recommendation** | **$3.0m** | Rounded below collateral cap; conditions must be met before funding |
 
 Public issuer context is mixed: MARA reported $946.5 million of cash and cash equivalents, $2.8 billion fair value across 34,012 bitcoin, and $3.0 billion of debt at September 30, 2026 (SRC-001). Its 2025 filing reported $802.7 million of net operating cash use (SRC-002). Reported bitcoin is **not** treated as facility collateral.

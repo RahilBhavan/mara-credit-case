@@ -65,7 +65,7 @@ def cover_pdf() -> bytes:
     decision = Table(
         [
             [Paragraph("Recommendation", heading), Paragraph("$3.0 million conditional limit", ParagraphStyle("decision", parent=heading, fontSize=15, textColor=BLUE))],
-            [Paragraph("Requested", body), Paragraph("$5.0 million / 12 months", body)],
+            [Paragraph("Requested", body), Paragraph("$5.0 million / 12 months. Fictional USDC. Nine open conditions, $0 drawable.", body)],
             [Paragraph("Binding constraint", body), Paragraph("Collateral cap: $3,046,480 before rounding", body)],
             [Paragraph("Exposure views", body), Paragraph(f"Full request: $1.1794m recovery shortfall. Recommended limit: ${cushion:,.0f} of proceeds above exposure and ${headroom:,.0f} of headroom above {coverage}x coverage.", body)],
             [Paragraph("Hard-stop rule", body), Paragraph("Decline if ownership, priority, enforceable control, price freshness, or the repayment route is unavailable.", body)],
@@ -115,7 +115,7 @@ def cover_pdf() -> bytes:
     threshold_rows = [
         ["Threshold", "Result", "Meaning"],
         ["Preserve $3.0m limit", f"{100 * float(thresholds['max_price_decline_for_target']['3000000']):.2f}% max decline", "Beyond this, the collateral cap rounds below $3.0m"],
-        ["Support $3.0m limit", f"{float(thresholds['required_collateral_quantity_for_target']['3000000']) / 1_000_000:.3f}m USDC", "Minimum quantity under base cost and coverage assumptions"],
+        ["Support $3.0m limit", f"{float(thresholds['required_collateral_quantity_for_target']['3000000']):,.0f} USDC", "Minimum quantity under base cost and coverage assumptions"],
         ["Non-collateral ceiling", "$4.0m", "Current concentration cap prevents the full $5.0m request"],
     ]
     threshold_table = Table(threshold_rows, colWidths=[1.65 * inch, 1.45 * inch, 3.6 * inch], repeatRows=1)

@@ -1,2 +1,5 @@
-# Keep generated CSV bytes (CRLF from the csv module) so integrity hashes hold in a clone
+# Keep generated CSV bytes so integrity hashes hold in a clone
 *.csv -text
+*.pdf binary
+
+published/*.csv whitespace=cr-at-eol

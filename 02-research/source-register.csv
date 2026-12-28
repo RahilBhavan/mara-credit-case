@@ -10,5 +10,5 @@ ASM-C002,"4m USDC on Base at $1.00 in proposed lender-controlled structure",simu
 ASM-C003,"2% price stress; 50bp execution cost; $9800 delay cost; $20000 fixed cost; 1.25x coverage",assumed,case-MARA-CR-001,Fictional collateral policy,,2026-09-20,2026-09-20,percent basis points and USD,"Sensitivity inputs not calibrated to observed stress or Coinbase policy",illustrative,,
 ASM-C004,"$7.5m obligor cap and grade 3 / Watchful",assumed,case-MARA-CR-001,Fictional obligor policy judgment,,2026-09-20,2026-09-20,USD and ordinal grade,"No calibrated PD or complete private diligence",disputed,,
 ASM-C005,$6m single-name cap,assumed,case-MARA-CR-001,Fictional policy limit,,2026-09-20,2026-09-20,USD,Not Coinbase policy,illustrative,,
-ASM-C006,$4m shared-route concentration cap,assumed,case-MARA-CR-001,Fictional policy and portfolio,,2026-09-20,2026-09-20,USD,"No actual portfolio exposures; not Coinbase policy",illustrative,,
+ASM-C006,$4m USDC exposure concentration cap,assumed,case-MARA-CR-001,Fictional policy and portfolio,,2026-09-20,2026-09-20,USD,"No actual portfolio exposures; not Coinbase policy",illustrative,,
 ASM-C007,"Ownership first priority legal control custody and repayment route required before funding",assumed,case-MARA-CR-001,Fictional approval condition,,2026-09-20,2026-09-20,text,"Requires legal and operational evidence not present",hard-blocker,,

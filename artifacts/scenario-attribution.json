@@ -1,12 +1,13 @@
 {
   "case_id": "MARA-CR-001",
-  "case_version": "1.1.0",
+  "case_version": "1.2.0",
   "method_limit": "Attribution is a deterministic explanation of declared scenario outputs. It is not a probability, forecast, causal estimate, or new decision rule.",
   "rows": [
     {
       "available_proceeds_usd": "3870600.00",
       "binding_cap": "collateral",
       "change_class": "same_limit",
+      "changed_inputs": {},
       "decision": "approve_reduced",
       "hard_blockers": [],
       "primary_driver": "reference_case",
@@ -21,6 +22,9 @@
       "available_proceeds_usd": "2759000.00",
       "binding_cap": "collateral",
       "change_class": "reduced_limit",
+      "changed_inputs": {
+        "price_shock_pct": "0.30"
+      },
       "decision": "approve_reduced",
       "hard_blockers": [],
       "primary_driver": "collateral_market_value",
@@ -35,6 +39,9 @@
       "available_proceeds_usd": "1965000.00",
       "binding_cap": "collateral",
       "change_class": "reduced_limit",
+      "changed_inputs": {
+        "price_shock_pct": "0.50"
+      },
       "decision": "approve_reduced",
       "hard_blockers": [],
       "primary_driver": "collateral_market_value",
@@ -49,6 +56,13 @@
       "available_proceeds_usd": "0.00",
       "binding_cap": "hard_blocker",
       "change_class": "decline",
+      "changed_inputs": {
+        "forced_exclusion_reasons": {
+          "SIM-USDC-BASE-01": [
+            "price_stale"
+          ]
+        }
+      },
       "decision": "decline",
       "hard_blockers": [
         "SIM-USDC-BASE-01:price_stale"
@@ -65,6 +79,9 @@
       "available_proceeds_usd": "0.00",
       "binding_cap": "collateral",
       "change_class": "decline",
+      "changed_inputs": {
+        "accessible_quantity_pct": "0"
+      },
       "decision": "decline",
       "hard_blockers": [],
       "primary_driver": "collateral_availability",
@@ -76,29 +93,35 @@
       "severity_rank": 4
     },
     {
-      "available_proceeds_usd": "3830000.00",
+      "available_proceeds_usd": "3753000.00",
       "binding_cap": "collateral",
-      "change_class": "same_limit",
+      "change_class": "reduced_limit",
+      "changed_inputs": {
+        "additional_route_delay_hours": "24"
+      },
       "decision": "approve_reduced",
       "hard_blockers": [],
       "primary_driver": "route_timing_cost",
-      "proceeds_delta_vs_base_usd": "-40600.00",
-      "recommendation_delta_vs_base_usd": "0.00",
-      "recommended_amount_usd": "3000000.00",
+      "proceeds_delta_vs_base_usd": "-117600.00",
+      "recommendation_delta_vs_base_usd": "-100000.00",
+      "recommended_amount_usd": "2900000.00",
       "resolution_evidence": "Complete a timed route test and evidence proceeds, fees, and destination.",
       "scenario_id": "route_delay_24h",
       "severity_rank": 10
     },
     {
-      "available_proceeds_usd": "3110000.00",
+      "available_proceeds_usd": "3047400.00",
       "binding_cap": "collateral",
       "change_class": "reduced_limit",
+      "changed_inputs": {
+        "additional_route_delay_hours": "168"
+      },
       "decision": "approve_reduced",
       "hard_blockers": [],
       "primary_driver": "route_timing_cost",
-      "proceeds_delta_vs_base_usd": "-760600.00",
-      "recommendation_delta_vs_base_usd": "-600000.00",
-      "recommended_amount_usd": "2400000.00",
+      "proceeds_delta_vs_base_usd": "-823200.00",
+      "recommendation_delta_vs_base_usd": "-700000.00",
+      "recommended_amount_usd": "2300000.00",
       "resolution_evidence": "Use a faster approved route, add collateral, or reduce the commitment.",
       "scenario_id": "canonical_withdrawal_168h",
       "severity_rank": 9
@@ -107,6 +130,11 @@
       "available_proceeds_usd": "0.00",
       "binding_cap": "hard_blocker",
       "change_class": "decline",
+      "changed_inputs": {
+        "unavailable_routes": [
+          "base_to_bank"
+        ]
+      },
       "decision": "decline",
       "hard_blockers": [
         "SIM-USDC-BASE-01:repayment_route_unavailable"
@@ -123,6 +151,13 @@
       "available_proceeds_usd": "0.00",
       "binding_cap": "hard_blocker",
       "change_class": "decline",
+      "changed_inputs": {
+        "forced_exclusion_reasons": {
+          "SIM-USDC-BASE-01": [
+            "ownership_not_verified"
+          ]
+        }
+      },
       "decision": "decline",
       "hard_blockers": [
         "SIM-USDC-BASE-01:ownership_not_verified"
@@ -139,6 +174,9 @@
       "available_proceeds_usd": "3870600.00",
       "binding_cap": "obligor",
       "change_class": "reduced_limit",
+      "changed_inputs": {
+        "obligor_cap_usd_override": "2000000"
+      },
       "decision": "approve_reduced",
       "hard_blockers": [],
       "primary_driver": "obligor_capacity",
@@ -153,6 +191,13 @@
       "available_proceeds_usd": "2661000.00",
       "binding_cap": "concentration",
       "change_class": "reduced_limit",
+      "changed_inputs": {
+        "additional_route_delay_hours": "24",
+        "concentration_cap_usd_override": "1000000",
+        "extra_execution_cost_bps": "50",
+        "obligor_cap_usd_override": "2000000",
+        "price_shock_pct": "0.30"
+      },
       "decision": "approve_reduced",
       "hard_blockers": [],
       "primary_driver": "portfolio_concentration",
@@ -169,8 +214,8 @@
     "decline_count": 4,
     "hard_blocker_scenario_count": 3,
     "maximum_recommendation_loss_usd": "3000000.00",
-    "reduced_limit_count": 5,
-    "same_limit_count": 2,
+    "reduced_limit_count": 6,
+    "same_limit_count": 1,
     "scenario_count": 11
   }
 }

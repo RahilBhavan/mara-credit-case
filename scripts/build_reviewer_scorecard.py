@@ -90,7 +90,7 @@ def render_pdf(payload: dict[str, object]) -> None:
     doc = SimpleDocTemplate(str(PDF_OUT), pagesize=letter, leftMargin=0.58 * inch, rightMargin=0.58 * inch, topMargin=0.5 * inch, bottomMargin=0.62 * inch, title="MARA-CR-001 independent reviewer scorecard", author="Credit Risk project")
     summary = payload["summary"]
     ready = summary["passed_count"] == summary["gate_count"]
-    story = [Paragraph("Independent reviewer gate scorecard", title), Paragraph("MARA-CR-001 | Governed evidence status and execution worksheets", subtitle)]
+    story = [Paragraph("Independent reviewer gate scorecard", title), Paragraph("MARA-CR-001 | Fictional USDC revolver | Nine open conditions | $0 drawable", subtitle)]
     status = Table([["Current state", "Local acceptance", "Human gates", "Ready to share"], ["Ledger synchronized", "10 of 10 verified", f"{summary['passed_count']} of {summary['gate_count']} passed", "YES" if ready else "NO"]], colWidths=[1.8 * inch] * 4)
     status.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, 0), NAVY), ("TEXTCOLOR", (0, 0), (-1, 0), colors.white), ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"), ("FONTNAME", (0, 1), (-1, 1), "Helvetica-Bold"), ("TEXTCOLOR", (0, 1), (-1, 1), BLUE), ("ALIGN", (0, 0), (-1, -1), "CENTER"), ("FONTSIZE", (0, 0), (-1, -1), 8), ("GRID", (0, 0), (-1, -1), 0.35, LINE), ("TOPPADDING", (0, 0), (-1, -1), 6), ("BOTTOMPADDING", (0, 0), (-1, -1), 6)]))
     story.extend([status, Spacer(1, 9), Paragraph(payload["method_limit"], body), Paragraph("Instructions", heading), Paragraph("Assign each page to a reviewer who meets the stated role. The reviewer completes the questions, records evidence, marks each criterion, and signs or identifies themselves. Record the governed result with scripts/record_reviewer_gate.py and transfer the response into artifacts/feedback-log.md. Rebuilding this scorecard never changes reviewer evidence or readiness status.", body), PageBreak()])
@@ -121,7 +121,7 @@ def main() -> int:
     MD_OUT.write_text(render_markdown(payload) + "\n")
     with CSV_OUT.open("w", newline="", encoding="utf-8") as handle:
         fields = ["gate_id", "name", "reviewer_role", "objective", "required_inputs", "review_questions", "pass_criteria", "required_evidence", "current_status", "review_outcome", "reviewed_on", "reviewer_role_recorded", "evidence_paths"]
-        writer = csv.DictWriter(handle, fieldnames=fields); writer.writeheader()
+        writer = csv.DictWriter(handle, lineterminator="\n", fieldnames=fields); writer.writeheader()
         for gate in payload["gates"]: writer.writerow({**gate, "required_inputs": " | ".join(gate["required_inputs"]), "review_questions": " | ".join(gate["review_questions"]), "pass_criteria": " | ".join(gate["pass_criteria"]), "evidence_paths": " | ".join(gate["evidence_paths"])})
     render_pdf(payload)
     reader = PdfReader(PDF_OUT); text = " ".join("\n".join(page.extract_text() or "" for page in reader.pages).split())

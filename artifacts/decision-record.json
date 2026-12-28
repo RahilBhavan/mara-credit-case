@@ -4,7 +4,7 @@
   "calculation_trace": {
     "available_proceeds_formula": "sum(max(0, stressed_gross - execution_cost - delay_cost - fixed_cost)) for eligible lots; blocked lots receive zero",
     "collateral_cap_formula": "available_proceeds / required_coverage_ratio - accrued_amount",
-    "decision_formula": "min(requested, obligor_cap, collateral_cap, single_name_cap, concentration_cap), or zero on hard blocker",
+    "decision_formula": "min(requested, maximum_commitment, obligor_cap, collateral_cap, single_name_cap, concentration_cap), or zero on hard blocker",
     "raw_recommended_amount_usd": "3046480.00",
     "recommendation_increment_usd": "100000.00",
     "required_coverage_ratio": "1.25",
@@ -18,7 +18,9 @@
     "single_name": "6000000.00"
   },
   "case_id": "MARA-CR-001",
-  "case_version": "1.1.0",
+  "case_version": "1.2.0",
+  "cash_by_deadline_usd": "3870600.00",
+  "cash_deadline_hours": "24",
   "collateral_lots": [
     {
       "accessible_quantity": "4000000",
@@ -145,13 +147,19 @@
     }
   ],
   "conditions": [
-    "beneficial ownership is verified",
-    "first-priority lien and control agreement are enforceable",
-    "Base-to-liquidation-to-bank repayment route passes an end-to-end test",
-    "13-week cash forecast and debt-service schedule support repayment",
-    "single-name and shared-risk concentration capacity is confirmed"
+    "Verify beneficial ownership of the proposed collateral lot.",
+    "Confirm no prior lien and first-priority perfected security.",
+    "Establish enforceable lender control over the collateral and custody account.",
+    "Test the Base-to-liquidation-to-bank repayment route end to end.",
+    "Obtain and reconcile a current 13-week borrowing-entity cash forecast.",
+    "Document facility purpose and a controlled use-of-proceeds schedule.",
+    "Map legal-entity cash ownership and transfer restrictions.",
+    "Reconcile the complete debt-service and maturity schedule.",
+    "Confirm current single-name and shared-risk concentration capacity."
   ],
   "decision": "approve_reduced",
+  "drawable_usd": "0.00",
+  "evaluation_date": "2026-12-28",
   "evidence_boundary": {
     "collateral_inputs_class": "simulated",
     "facility_inputs_class": "assumed",
@@ -160,9 +168,12 @@
   },
   "exposure_basis": "requested fully drawn recovery case plus accrued amount; not the recommended pro forma exposure",
   "exposure_usd": "5050000.00",
+  "full_request_gap_at_deadline_usd": "1179400.00",
+  "funded_balance_usd": "0.00",
   "funding_gate_status": "blocked_pending_conditions",
   "hard_blockers": [],
   "illustrative_rating": "3 / Watchful",
+  "maximum_commitment_usd": "10000000",
   "outstanding_blocking_conditions": [
     "CP-01",
     "CP-02",
@@ -175,6 +186,7 @@
     "PF-01"
   ],
   "preparer": "Credit Risk project builder",
+  "quote_status": "unverified",
   "rating_factors": [
     {
       "deterioration_trigger": "Available borrowing-entity liquidity is materially below the public headline amount.",
@@ -278,6 +290,7 @@
   "recommended_pro_forma_covenant_headroom_usd": "58100.00",
   "recommended_pro_forma_coverage_surplus_usd": "820600.00",
   "recommended_pro_forma_exposure_usd": "3050000.00",
+  "repayment_capacity": "unknown: current entity forecast and debt service unverified",
   "requested_amount_usd": "5000000.00",
   "reversal_trigger": "Increase only after a refreshed borrowing-entity cash forecast and debt schedule support repayment without collateral, or after additional eligible collateral raises the binding cap without another policy breach; decline if ownership, priority, control, price freshness, or the repayment route is not evidenced.",
   "review_status": "self-reviewed; independent practitioner review outstanding",

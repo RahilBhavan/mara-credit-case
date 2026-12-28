@@ -17,13 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Stage site
-        run: |
-          mkdir -p _site
-          cp outputs/decision-view.html _site/index.html
-          cp outputs/reviewer-scorecard.pdf outputs/credit-memo.pdf outputs/committee-packet.pdf docs/social-card.png _site/
+      - name: Check published files
+        run: cd published && sha256sum -c SHA256SUMS
       - uses: actions/upload-pages-artifact@v5
-        with: { path: _site }
+        with: { path: published }
   deploy:
     needs: build
     runs-on: ubuntu-latest

@@ -55,6 +55,11 @@ def criterion(identifier: str, name: str, evidence: list[str], passed: bool, det
 
 
 def build() -> dict[str, object]:
+    import sys
+    sys.path.insert(0,str(ROOT/"src"))
+    from credit_risk.engine import evaluate_all
+    current = evaluate_all(ROOT/"data/case")
+    current_scenarios = json.loads((ARTIFACTS/"scenario-results.json").read_text())
     workbook_audit = csv_rows("artifacts/workbook-audit.csv")
     scenarios = csv_rows("artifacts/scenario-results.csv")
     source_rows = csv_rows("artifacts/source-register.csv")
@@ -102,10 +107,10 @@ def build() -> dict[str, object]:
             f"Scenario suite contains {len(scenario_ids)} cases, including all required decision signals.",
         ),
         criterion(
-            "CR-06", "Executed validation report",
-            ["artifacts/validation-report.md", "scripts/validate_package.py"],
-            present("artifacts/validation-report.md") and text_has("artifacts/validation-report.md", "actual result", "evidence", "reviewer", "fail", "skip"),
-            "Validation report records method, reviewer, actual results, evidence, and explicit failure/skip semantics.",
+            "CR-06", "Reproducible decisions",
+            ["artifacts/scenario-results.json", "artifacts/decision-record.json"],
+            current == current_scenarios and json_payload("artifacts/decision-record.json") == next(r for r in current if r["scenario_id"]=="base"),
+            "All current engine decisions must match the saved results. Release requires a subsequent full package validation.",
         ),
         criterion(
             "CR-07", "Three-minute-or-less walkthrough",
