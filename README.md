@@ -3,25 +3,17 @@
 [![CI](https://github.com/RahilBhavan/mara-credit-case/actions/workflows/ci.yml/badge.svg)](https://github.com/RahilBhavan/mara-credit-case/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Live:** https://mara.rahilbhavan.com/
+**Live:** <a href="https://credit.rahilbhavan.com">credit.rahilbhavan.com</a> · <a href="https://mara.rahilbhavan.com/">interactive case</a>
 
-[![Decision view: the $3.0 million conditional limit, set by the $3.05 million collateral cap, which is the lowest of four caps](published/social-card.png)](https://mara.rahilbhavan.com/)
+[![Four ceilings over one hypothetical credit line. The collateral ceiling, $3.05 million, is the lowest, so the conditional limit is $3.0 million. $0 can be drawn now because nine conditions are open.](docs/hero.png)](https://credit.rahilbhavan.com)
 
-This is a hypothetical credit committee case. It sizes a $5.0 million, 12-month secured revolver to MARA Holdings. The borrower facts come from MARA's public filings. The facility and the collateral are fictional. A tested Python decision engine runs 11 collateral and liquidity stress scenarios. The package includes a 16-sheet Excel model, committee memos, an HTML decision view and a validator that checks that all of these agree.
+This is a hypothetical credit committee case. It sizes a $5.0 million, 12-month secured revolver to MARA Holdings and sets a conditional $3.0 million limit, with $0 drawable while nine funding conditions are open. The borrower facts come from MARA's public filings; the facility, the collateral and the policy caps are fictional. A tested Python engine runs 11 stress scenarios and feeds a 16-sheet Excel model, the committee memos and the site.
 
-## Research build
-
-The independent one-page research memo and site use the same engine data. From the repository root, install the pinned requirements plus Playwright 1.66.1, then run `python scripts/build_research.py` using Chromium 158.0.8127.88 on PATH or set CHROMIUM to its executable. Open `research-dist/index.html`. The reviewed snapshot in `published/` serves both Vercel and GitHub Pages. [One-page memo](published/mara-credit-case.pdf) · [Workbook](published/credit-model.xlsx) · [Technical view](https://mara.rahilbhavan.com/decision-view.html). Use a clean output directory.
-
-[Workbook and engine notes](research/REPRODUCE.md) explain the expiry checks and the synthetic joint case. For an optional second calculation engine, install aspose-cells-python 26.12.0 in an isolated environment and run `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 python scripts/recalculate_model.py`. This test checks cached values in memory and never writes a replacement workbook. It does not substitute for human review.
-
-## What changes at hour 14?
-
-Version 1.2.0 holds the synthetic 2% discount constant during delay shocks. The two-hour base route plus eleven extra hours supports $3M. Add one further hour and the conditional limit falls to $2.9M. At 26 hours the eventual proceeds are $3,753,000 but no bank cash arrives by the assumed 24-hour deadline. Use `research-dist/underwriting.json` for the separately labeled at-par and 75% depth cases. No measured bid depth or liquidation time is available.
-
-The engine tests a single simulated lot. The 40% concentration rule covers USDC exposure only. Repayment capacity stays unknown. The assumed $7.5M borrower cap is independent of issuer cash. Obtain the 13-week low, entity transfer restrictions, maturity funding and evidence that borrowing beats a sale before relying on it.
-
-Run `python scripts/build_package.py` before exporting the brief. Use an empty RESEARCH_OUTPUT directory for each candidate. The browser check takes an evidence directory and the site path. Use the pinned CI dependencies and commands in .github/workflows/ci.yml. After checking the new export, replace the published snapshot with its contents and verify its checksums. Keep completed [diligence inputs](diligence/README.md) outside the repository. The public case remains hypothetical with independent review outstanding.
+| Read it in | Open |
+|---|---|
+| 30 seconds | [Research note with the interactive figure](https://credit.rahilbhavan.com) |
+| 3 minutes | [One-page memo (PDF)](https://www.rahilbhavan.com/research/credit/memo.pdf) |
+| 30 minutes | [Full case](https://mara.rahilbhavan.com/), [decision record](artifacts/decision-record.json) and [scenario results](artifacts/scenario-results.csv) |
 
 ## Results
 
@@ -52,7 +44,13 @@ The borrower facts come from MARA's Form 10-Q for the period ended 30 September 
 
 The case does not treat MARA's reported bitcoin as collateral for this facility.
 
-## What the September 30 filing changed
+### What changes at hour 14?
+
+Version 1.2.0 holds the synthetic 2% discount constant during delay shocks. The two-hour base route plus eleven extra hours supports $3M. Add one further hour and the conditional limit falls to $2.9M. At 26 hours the eventual proceeds are $3,753,000 but no bank cash arrives by the assumed 24-hour deadline. Use `research-dist/underwriting.json` for the separately labeled at-par and 75% depth cases. No measured bid depth or liquidation time is available.
+
+The engine tests a single simulated lot. The 40% concentration rule covers USDC exposure only. Repayment capacity stays unknown. The assumed $7.5M borrower cap is independent of issuer cash. Obtain the 13-week low, entity transfer restrictions, maturity funding and evidence that borrowing beats a sale before relying on it.
+
+### What the September 30 filing changed
 
 June 30 figures come from the previous 10-Q (`02-research/snapshots/2026-09-20/`). September 30 figures are in `artifacts/issuer-fact-ledger.csv`.
 
@@ -72,7 +70,7 @@ June 30 figures come from the previous 10-Q (`02-research/snapshots/2026-09-20/`
 - **The limit could not move.** The caps and rating scores are assumed inputs, and none is calculated from MARA's balance sheet. The scores were rechecked on December 26, 2026 and kept, which is a model's judgment. One point worse on liquidity or on leverage gives 3.35, still 3 / Watchful. One point worse on both gives 3.60, which is 4 / Weak.
 - **Still unknown:** MARA's cash and bitcoin after the purchase, and whether the $48.1 million of notes due December 1, 2026 were repaid. The filings reviewed through the November 30 closing report do not confirm either. The SEC submissions list checked December 26 showed no later 10-Q or 8-K.
 
-## Outputs
+### Outputs
 
 The package outputs are in `outputs/`:
 
@@ -102,7 +100,7 @@ python3 scripts/validate_package.py
 python3 scripts/build_package.py
 ```
 
-On 26 Dec 2026 with Python 3.11, all 69 tests passed and the validator reported 49 PASS, 0 FAIL, 0 SKIP. `scripts/build_package.py` rewrites every artifact in dependency order, then runs the tests and the validator. That run also finished without errors.
+On 28 Dec 2026 with Python 3.11, all 79 tests passed and the validator reported 49 PASS, 0 FAIL, 0 SKIP. `scripts/build_package.py` rewrites every artifact in dependency order, then runs the tests and the validator. That run also finished without errors.
 
 The workbook is a checked-in template. `scripts/sync_model.py` updates the decision formulas in place and the audit checks the resulting cells against the case. Preserve the template when rebuilding. The validator and `scripts/audit_workbook.py` check its formulas and values. The decision-view audit needs Node.js. On macOS with `ffmpeg`, add `--with-demo` to rebuild the narrated video. No step needs credentials or paid data.
 
@@ -112,13 +110,24 @@ To evaluate one scenario from the command line:
 PYTHONPATH=src python3 -m credit_risk --case-dir data/case --scenario collateral_down_30
 ```
 
+### Rebuild the research page and memo
+
+The independent one-page research memo and site use the same engine data. From the repository root, install the pinned requirements plus Playwright 1.66.1, then run `python scripts/build_research.py` using Chromium 158.0.8127.88 on PATH or set CHROMIUM to its executable. Open `research-dist/index.html`. The reviewed snapshot in `published/` serves both Vercel and GitHub Pages. [One-page memo](published/mara-credit-case.pdf) · [Workbook](published/credit-model.xlsx) · [Technical view](https://mara.rahilbhavan.com/decision-view.html). Use a clean output directory.
+
+[Workbook and engine notes](research/REPRODUCE.md) explain the expiry checks and the synthetic joint case. For an optional second calculation engine, install aspose-cells-python 26.12.0 in an isolated environment and run `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 python scripts/recalculate_model.py`. This test checks cached values in memory and never writes a replacement workbook. It does not substitute for human review.
+
+Run `python scripts/build_package.py` before exporting the brief. Use an empty RESEARCH_OUTPUT directory for each candidate. The browser check takes an evidence directory and the site path. Use the pinned CI dependencies and commands in .github/workflows/ci.yml. After checking the new export, replace the published snapshot with its contents and verify its checksums. Keep completed [diligence inputs](diligence/README.md) outside the repository. The public case remains hypothetical with independent review outstanding.
+
 ## Repository layout
 
 - `01-brief/` to `06-execution/`: the project records, in order: brief, research and frozen sources, design, deliverable specifications, validation and the original build plan.
 - `artifacts/`: generated registers, analyses, audits and reports.
 - `data/case/`: case inputs for the facility, collateral, policy, scenarios and issuer facts.
-- `docs/`: the README screenshot and the social card.
+- `docs/`: the README figure, an earlier screenshot and the social card.
+- `diligence/`: the scripts and guide for checking diligence inputs.
 - `outputs/`: the memos, workbook, decision view, demo video and review package. The demo video still shows June 30 figures.
+- `published/`: the checksummed site snapshot that Vercel and GitHub Pages serve.
+- `research/`: the research page source and reproduction notes.
 - `scripts/`: the artifact builders, the filing-fact extractor, the audits and the validator.
 - `src/credit_risk/`: the decision engine and its command-line entry point.
 - `tests/`: the unit tests.
