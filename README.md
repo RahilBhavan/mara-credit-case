@@ -1,7 +1,7 @@
-# MARA credit case: sizing a hypothetical $5.0M secured revolver from public filings
+# MARA credit case: $3 million limit, $0 drawable
 
 [![CI](https://github.com/RahilBhavan/mara-credit-case/actions/workflows/ci.yml/badge.svg)](https://github.com/RahilBhavan/mara-credit-case/actions/workflows/ci.yml)
-[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-142e28)](LICENSE)
 
 **Live:** <a href="https://credit.rahilbhavan.com">credit.rahilbhavan.com</a> · <a href="https://mara.rahilbhavan.com/">interactive case</a>
 
@@ -9,7 +9,7 @@
 
 This is a hypothetical credit committee case. It sizes a $5.0 million, 12-month secured revolver to MARA Holdings and sets a conditional $3.0 million limit, with $0 drawable while nine funding conditions are open. The borrower facts come from MARA's public filings; the facility, the collateral and the policy caps are fictional. A tested Python engine runs 11 stress scenarios and feeds a 16-sheet Excel model, the committee memos and the site.
 
-| Read it in | Open |
+| Read it in | Start here |
 |---|---|
 | 30 seconds | [Research note with the interactive figure](https://credit.rahilbhavan.com) |
 | 3 minutes | [One-page memo (PDF)](https://www.rahilbhavan.com/research/credit/memo.pdf) |
